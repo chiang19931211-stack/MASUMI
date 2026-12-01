@@ -83,7 +83,26 @@ details.item > summary .num { font-family: 'Michroma'; font-size: 18px; color: v
 details.item > summary .t { flex: 1; font-weight: 500; }
 details.item > summary .t small { color: var(--steel); font-weight: 400; margin-left: 8px; }
 details.item[open] > summary { border-bottom: 1px solid #e2e2e2; }
-details.item .body { padding: 20px 24px; display: grid; grid-template-columns: 200px 1fr; gap: 24px; }
+details.item .body { padding: 20px 24px; display: grid; grid-template-columns: 230px 1fr; gap: 24px; }
+
+/* 封面 / 側欄圖片位置調整 */
+.pos-wrap { display: grid; gap: 10px; }
+.pos-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #e3e3e3; padding: 3px; border-radius: 8px; }
+.pos-tabs button { font: inherit; font-size: 11.5px; border: 0; background: transparent; color: var(--granite); padding: 5px 4px; border-radius: 6px; cursor: pointer; transition: .15s; }
+.pos-tabs button.on { background: var(--slate); color: #fff; font-weight: 500; }
+.pos-stage {
+  position: relative; width: 100%; aspect-ratio: 3 / 4.1; border-radius: 10px; overflow: hidden;
+  background: var(--silver); border: 1px solid #ccc; cursor: grab; touch-action: none; user-select: none;
+}
+.pos-stage.modal-ratio { aspect-ratio: 3 / 4.6; }
+.pos-stage:active { cursor: grabbing; }
+.pos-stage img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+.pos-badge {
+  position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 99px;
+  background: rgba(30, 34, 42, .72); color: #fff; font-size: 11px; pointer-events: none;
+}
+.pos-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pos-actions .btn { flex: 1; }
 
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
 .ex { position: relative; aspect-ratio: 1; border-radius: 8px; background: var(--silver) center/cover; }

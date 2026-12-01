@@ -295,12 +295,30 @@
       </div>`],
 
     commissions: ['委託項目', () => `
-      <p class="hint" style="margin:0 0 16px">每個項目會以「01、02…」編號卡片呈現，點開可看詳細說明與範例圖。作品集分類也依此設定。</p>
-      ${S.commissions.map((c, i) => `<details class="item" ${c._open ? 'open' : ''} data-open="${i}">
-        <summary><span class="num">${pad(i + 1)}</span><span class="thumb" style="background-image:url('${esc(imgSrc(c.cover))}')"></span>
+      <p class="hint" style="margin:0 0 16px">每個項目會以「01、02…」編號卡片呈現，點開可看詳細說明與範例圖。可直接拖曳左側預覽圖來調整「卡片封面」與「點開側欄」的圖片位置。</p>
+      ${S.commissions.map((c, i) => {
+        const pt = c._posTab === 'modal' ? 'modal' : 'cover';
+        const curPos = pt === 'modal' ? (c.modalPos || c.coverPos || '50% 50%') : (c.coverPos || '50% 50%');
+        return `<details class="item" ${c._open ? 'open' : ''} data-open="${i}">
+        <summary><span class="num">${pad(i + 1)}</span><span class="thumb" style="background-image:url('${esc(imgSrc(c.cover))}');background-position:${esc(c.coverPos || '50% 50%')}"></span>
           <span class="t">${esc(c.title) || '(未命名)'}<small>${esc(c.en)} · ${esc(c.price)}</small></span>${ops('commissions', i, S.commissions.length)}</summary>
         <div class="body">
-          <div>${imgField('封面圖（直式 3:4 最佳）', `commissions.${i}.cover`, 'tall')}</div>
+          <div class="pos-wrap">
+            <label style="font-size:12.5px;color:var(--granite);font-weight:500">封面與側欄位置（拖曳圖片調整）</label>
+            <div class="pos-tabs">
+              <button type="button" class="${pt === 'cover' ? 'on' : ''}" data-act="pos-tab" data-i="${i}" data-pt="cover">卡片封面</button>
+              <button type="button" class="${pt === 'modal' ? 'on' : ''}" data-act="pos-tab" data-i="${i}" data-pt="modal">點開側欄</button>
+            </div>
+            <div class="pos-stage ${pt === 'modal' ? 'modal-ratio' : ''}" data-pos-i="${i}" data-pos-key="${pt === 'modal' ? 'modalPos' : 'coverPos'}">
+              ${c.cover ? `<img src="${esc(imgSrc(c.cover))}" alt="" style="object-position:${esc(curPos)}" />` : ''}
+              <span class="pos-badge">${c.cover ? '拖曳調整 · ' + esc(curPos) : '尚未上傳圖片'}</span>
+            </div>
+            <div class="pos-actions">
+              <button type="button" class="btn ghost sm" data-img="commissions.${i}.cover">上傳 / 更換圖片</button>
+              ${c.cover ? `<button type="button" class="btn ghost sm" data-act="pos-reset" data-i="${i}" data-pt="${pt}">置中</button>` : ''}
+              ${c.cover ? `<button type="button" class="btn danger sm" data-clear="commissions.${i}.cover">移除</button>` : ''}
+            </div>
+          </div>
           <div>
             <div class="grid2">${field('中文名稱', `commissions.${i}.title`)}${field('英文名稱', `commissions.${i}.en`)}</div>
             ${field('價格', `commissions.${i}.price`, 'text', 'NT$ 1,000 起')}
@@ -310,31 +328,9 @@
               ${(c.examples || []).map((u, k) => `<div class="ex" style="background-image:url('${esc(imgSrc(u))}')"><button class="del" data-act="del-ex" data-i="${i}" data-k="${k}">✕</button></div>`).join('')}
               <button class="ex-add" data-act="add-ex" data-i="${i}">＋ 上傳範例<br>(可多選)</button></div></div>
           </div>
-        </div></details>`).join('')}
+        </div></details>`;
+      }).join('')}
       <button class="btn primary" data-act="add-commission">＋ 新增委託項目</button>`],
-
-    works: ['作品集', () => {
-      const list = S.works.map((w, i) => ({ w, i })).filter(x => workFilter === 'all' || x.w.category === workFilter);
-      const catOpts = sel => S.commissions.map(c => `<option value="${esc(c.id)}" ${sel === c.id ? 'selected' : ''}>${esc(c.title)}</option>`).join('');
-      return `
-      <div class="works-tools">
-        <button class="btn primary" data-act="batch-works">＋ 批次上傳作品</button>
-        <span>新作品分類：</span><select id="newCat">${catOpts(workFilter !== 'all' ? workFilter : S.commissions[0]?.id)}</select>
-        <span style="margin-left:auto">篩選：</span><select id="workFilter"><option value="all">全部（${S.works.length}）</option>${S.commissions.map(c => `<option value="${esc(c.id)}" ${workFilter === c.id ? 'selected' : ''}>${esc(c.title)}（${S.works.filter(w => w.category === c.id).length}）</option>`).join('')}</select>
-      </div>
-      <p class="hint">排序越前面，在網站上越先顯示。點擊圖片可更換。</p>
-      <div class="works-grid">${list.map(({ w, i }) => `<div class="w-card">
-        <div class="w-img" data-img="works.${i}.image" style="background-image:url('${esc(imgSrc(w.image))}')"></div>
-        <div class="w-body">
-          <input type="text" data-path="works.${i}.title" value="${esc(w.title)}" placeholder="作品名稱" />
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <select data-path="works.${i}.category">${catOpts(w.category)}</select>
-            <input type="text" data-path="works.${i}.date" value="${esc(w.date)}" placeholder="2026-01" /></div>
-          <textarea data-path="works.${i}.desc" placeholder="說明（選填）">${esc(w.desc)}</textarea>
-          <div class="w-ops"><span></span>${ops('works', i, S.works.length)}</div>
-        </div></div>`).join('')}</div>
-      ${list.length ? '' : '<div class="empty-tip">尚無作品，點擊「批次上傳作品」開始新增</div>'}`;
-    }],
 
     settings: ['設定', () => mode === 'local' ? `
       <div class="card"><h3>修改本機後台密碼</h3>
@@ -399,31 +395,30 @@
         if (S.profile.avatar) openCropper(imgSrc(S.profile.avatar));
         return;
       }
+      case 'pos-tab': {
+        S.commissions[i]._posTab = el.dataset.pt;
+        S.commissions[i]._open = true;
+        render(); return;
+      }
+      case 'pos-reset': {
+        const key = el.dataset.pt === 'modal' ? 'modalPos' : 'coverPos';
+        S.commissions[i][key] = '50% 50%';
+        S.commissions[i]._open = true;
+        break;
+      }
       case 'up': [list[i - 1], list[i]] = [list[i], list[i - 1]]; break;
       case 'down': [list[i + 1], list[i]] = [list[i], list[i + 1]]; break;
       case 'del': {
-        if (el.dataset.list === 'commissions') {
-          const c = list[i], n = S.works.filter(w => w.category === c.id).length;
-          if (!confirm(`確定刪除「${c.title}」？${n ? `\n此分類下有 ${n} 件作品，將改到第一個分類，可再手動調整。` : ''}`)) return;
-          const next = list.find((x, k) => k !== i);
-          S.works.forEach(w => { if (w.category === c.id) w.category = next ? next.id : ''; });
-        } else if (!confirm('確定刪除？')) return;
+        if (!confirm('確定刪除？')) return;
         list.splice(i, 1); break;
       }
       case 'add-social': S.socials.push({ type: 'threads', label: '', url: '' }); break;
       case 'add-notice': S.notices.push(''); break;
-      case 'add-commission': S.commissions.push({ id: uid('c'), title: '新委託項目', en: 'NEW', price: 'NT$ ', cover: '', desc: '', details: [], examples: [], _open: true }); break;
+      case 'add-commission': S.commissions.push({ id: uid('c'), title: '新委託項目', en: 'NEW', price: 'NT$ ', cover: '', coverPos: '50% 50%', desc: '', details: [], examples: [], _open: true }); break;
       case 'del-ex': S.commissions[i].examples.splice(+el.dataset.k, 1); break;
       case 'add-ex': {
         const urls = await uploadMany(await pickFiles(true)); if (!urls.length) return;
         (S.commissions[i].examples ||= []).push(...urls); S.commissions[i]._open = true; break;
-      }
-      case 'batch-works': {
-        const cat = $('#newCat')?.value || '';
-        const files = await pickFiles(true); const urls = await uploadMany(files); if (!urls.length) return;
-        const d = new Date(), date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
-        S.works.unshift(...urls.map((u, k) => ({ id: uid('w'), title: (files[k]?.name || '').replace(/\.[^.]+$/, ''), category: cat, image: u, date, desc: '' })));
-        break;
       }
       case 'change-pw': {
         try {
@@ -437,12 +432,48 @@
     setDirty(true); render();
   });
 
+  /* ---------- 封面 / 側欄圖片拖曳調整位置 ---------- */
+  let posDrag = null;
+  function parsePos(str) {
+    const m = String(str || '50% 50%').match(/(-?\d+(?:\.\d+)?)%\s+(-?\d+(?:\.\d+)?)%/);
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : [50, 50];
+  }
+  panel.addEventListener('pointerdown', e => {
+    const st = e.target.closest('.pos-stage');
+    if (!st) return;
+    const i = +st.dataset.posI, key = st.dataset.posKey, c = S.commissions[i];
+    if (!c || !c.cover) return;
+    const [sx, sy] = parsePos(c[key] || c.coverPos || '50% 50%');
+    posDrag = { st, i, key, startX: e.clientX, startY: e.clientY, sx, sy, w: st.clientWidth || 200, h: st.clientHeight || 260 };
+    st.setPointerCapture(e.pointerId);
+  });
+  panel.addEventListener('pointermove', e => {
+    if (!posDrag) return;
+    const dx = ((e.clientX - posDrag.startX) / posDrag.w) * 100;
+    const dy = ((e.clientY - posDrag.startY) / posDrag.h) * 100;
+    const nx = Math.max(0, Math.min(100, Math.round(posDrag.sx - dx)));
+    const ny = Math.max(0, Math.min(100, Math.round(posDrag.sy - dy)));
+    const val = `${nx}% ${ny}%`;
+    S.commissions[posDrag.i][posDrag.key] = val;
+    const img = posDrag.st.querySelector('img');
+    if (img) img.style.objectPosition = val;
+    const badge = posDrag.st.querySelector('.pos-badge');
+    if (badge) badge.textContent = '拖曳調整 · ' + val;
+    if (posDrag.key === 'coverPos') {
+      const thumb = posDrag.st.closest('details.item')?.querySelector('summary .thumb');
+      if (thumb) thumb.style.backgroundPosition = val;
+    }
+    setDirty(true);
+  });
+  panel.addEventListener('pointerup', () => { posDrag = null; });
+  panel.addEventListener('pointercancel', () => { posDrag = null; });
+
   document.querySelectorAll('.nav [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; window.scrollTo(0, 0); render(); });
 
   $('#saveBtn').onclick = async () => {
     const btn = $('#saveBtn'); btn.disabled = true;
     try {
-      const clean = JSON.parse(JSON.stringify(S, (k, v) => k === '_open' ? undefined : v));
+      const clean = JSON.parse(JSON.stringify(S, (k, v) => (k === '_open' || k === '_posTab') ? undefined : v));
       if (mode === 'local') {
         await localApi('/api/data', { method: 'PUT', body: JSON.stringify(clean) });
         setDirty(false);

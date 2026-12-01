@@ -89,7 +89,7 @@
     <article class="m-card" tabindex="0" data-i="${i}">
       <div class="m-thumb">
         <span class="m-num">${pad(i + 1)}</span>
-        <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" />
+        <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" style="object-position:${esc(c.coverPos || '50% 50%')}" />
         <span class="m-more">VIEW MORE</span>
       </div>
       <div class="m-name">${esc(c.en || c.title)}</div>
@@ -101,8 +101,9 @@
   function openC(i) {
     const c = C[i]; if (!c) return;
     const ex = c.examples || [];
+    const mPos = c.modalPos || c.coverPos || '50% 50%';
     $('#cmBody').innerHTML = `
-      <div class="cm-cover"><img src="${esc(assetUrl(c.cover))}" alt="" /><span class="m-num">${pad(i + 1)}</span></div>
+      <div class="cm-cover"><img src="${esc(assetUrl(c.cover))}" alt="" style="object-position:${esc(mPos)}" /><span class="m-num">${pad(i + 1)}</span></div>
       <div class="cm-info">
         <h3>${esc(c.en || c.title)}</h3>${c.en ? `<div class="zh">${esc(c.title)}</div>` : ''}
         <div class="cm-price">${esc(c.price)}</div>
@@ -119,36 +120,11 @@
   $('#menuGrid').addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('.m-card'); if (c) openC(+c.dataset.i); } });
   modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeC(); });
 
-  /* ---- 作品牆 ---- */
-  const W = D.works || [];
-  const catName = id => (C.find(c => c.id === id) || {}).title || '';
-  const usedCats = C.filter(c => W.some(w => w.category === c.id));
-  let current = 'all', shown = [];
-  $('#filters').innerHTML = `<button class="on" data-c="all">全部 ALL</button>` +
-    usedCats.map(c => `<button data-c="${esc(c.id)}">${esc(c.title)}</button>`).join('');
-  function renderGallery() {
-    shown = current === 'all' ? W : W.filter(w => w.category === current);
-    $('#gallery').innerHTML = shown.map((w, i) => `
-      <div class="g-item" data-i="${i}" style="animation-delay:${Math.min(i, 12) * 50}ms">
-        <img src="${esc(assetUrl(w.image))}" alt="${esc(w.title)}" loading="lazy" />
-        <div class="g-cap"><b>${esc(w.title)}</b>${esc(catName(w.category))}${w.date ? ' · ' + esc(w.date) : ''}</div>
-      </div>`).join('');
-    $('#galleryEmpty').hidden = shown.length > 0;
-  }
-  $('#filters').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    current = b.dataset.c;
-    $('#filters').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    renderGallery();
-  });
-  $('#gallery').addEventListener('click', e => { const g = e.target.closest('.g-item'); if (g) openLB(shown, +g.dataset.i); });
-  renderGallery();
-
-  /* ---- 燈箱 ---- */
+  /* ---- 燈箱（供委託範例圖放大瀏覽） ---- */
   const lb = $('#lightbox'); let L = [], li = 0;
   function showLB() {
     const w = L[li]; $('#lbImg').src = assetUrl(w.image);
-    $('#lbCap').textContent = [w.title, [catName(w.category), w.date].filter(Boolean).join(' · '), w.desc].filter(Boolean).join('\n');
+    $('#lbCap').textContent = w.title || '';
     lb.querySelectorAll('.nav').forEach(n => n.hidden = L.length < 2);
   }
   function openLB(list, i) { L = list; li = i; showLB(); lb.hidden = false; document.body.style.overflow = 'hidden'; }
