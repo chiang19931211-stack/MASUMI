@@ -17,6 +17,24 @@
     "❌不接：獸人(我怕畫爛不是排斥) 、兒童色情、沒禮貌的人",
     "⭕有接：夢女、AI男、VTuber(若要做商用價錢另議，要先提出)"
   ],
-  "commissions": [],
+  "commissions": [
+    {
+      "id": "cmx4unw2nx8k",
+      "title": "黑白插圖",
+      "en": "",
+      "price": "NT$ 1000~2200UP",
+      "cover": "uploads/1796138969901-7a807d24.png",
+      "desc": "⚠️會依照人物複雜程度、配件等因素調整報價\n\n單人半身　NTD 1000 UP\n雙人半身　NTD 1500 UP\n單人全身　NTD 1700 UP\n雙人全身　NTD 2100 UP\n\n多人物半身／人　＋NTD 200\n多人全身／人　＋NTD 400\n\n背景物件　＋NTD 100～1,000 UP\n⚠️背景一律默認單色（可選色或不加）\n\n⚠️劇情互動／指定複雜動作　＋NTD 300～500",
+      "details": [
+        "工期依照實際排單時間而定",
+        "約莫3-4周"
+      ],
+      "examples": [
+        "uploads/1796138981090-078f43ee.png",
+        "uploads/1796138994446-bdee3b86.png",
+        "uploads/1796139027951-3ba4b080.png"
+      ]
+    }
+  ],
   "works": []
 }
