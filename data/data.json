@@ -1,0 +1,210 @@
+﻿{
+    "profile":  {
+                    "name":  "CHIANG",
+                    "nameSub":  "將將將將",
+                    "role":  "追星社畜",
+                    "avatar":  "uploads/samples/avatar.svg",
+                    "status":  "open",
+                    "statusText":  ""
+                },
+    "socials":  [
+                    {
+                        "type":  "threads",
+                        "label":  "@your_id",
+                        "url":  "https://www.threads.net/"
+                    },
+                    {
+                        "type":  "x",
+                        "label":  "chiang_c2",
+                        "url":  "https://x.com/chiang_c2"
+                    },
+                    {
+                        "type":  "website",
+                        "label":  "your_id",
+                        "url":  "https://instagram.com/"
+                    },
+                    {
+                        "type":  "discord",
+                        "label":  "chiang_c2",
+                        "url":  ""
+                    }
+                ],
+    "notices":  [
+                    "委託前請先詳閱所有須知，下單即視為同意。",
+                    "採先付款後開工，可分期（50% 訂金 + 50% 尾款）。",
+                    "草稿階段可免費修改 2 次，線稿後僅接受小幅調整。",
+                    "完成作品可能用於個人作品集展示，如需保密請事先告知。",
+                    "禁止將作品用於 AI 訓練、轉售或未經授權的商業用途。"
+                ],
+    "commissions":  [
+                        {
+                            "id":  "headshot",
+                            "title":  "大頭貼",
+                            "en":  "HEADSHOT",
+                            "price":  "NT$ 800 起",
+                            "cover":  "uploads/samples/c1.svg",
+                            "desc":  "胸口以上的角色頭像，適合社群頭貼使用。",
+                            "details":  [
+                                            "尺寸 2000×2000 px",
+                                            "簡單背景",
+                                            "工期約 7–14 天"
+                                        ],
+                            "examples":  [
+                                             "uploads/samples/w1.svg",
+                                             "uploads/samples/w2.svg"
+                                         ]
+                        },
+                        {
+                            "id":  "halfbody",
+                            "title":  "半身",
+                            "en":  "HALF BODY",
+                            "price":  "NT$ 1,500 起",
+                            "cover":  "uploads/samples/c2.svg",
+                            "desc":  "腰部以上半身構圖，可含簡單動作與表情。",
+                            "details":  [
+                                            "尺寸 A4 300dpi",
+                                            "單色/漸層背景",
+                                            "工期約 14–21 天"
+                                        ],
+                            "examples":  [
+                                             "uploads/samples/w3.svg"
+                                         ]
+                        },
+                        {
+                            "id":  "fullbody",
+                            "title":  "全身",
+                            "en":  "FULL BODY",
+                            "price":  "NT$ 2,500 起",
+                            "cover":  "uploads/samples/c3.svg",
+                            "desc":  "完整全身立繪，適合角色設定與展示。",
+                            "details":  [
+                                            "尺寸 A4 300dpi",
+                                            "透明/簡單背景",
+                                            "工期約 21–30 天"
+                                        ],
+                            "examples":  [
+                                             "uploads/samples/w4.svg",
+                                             "uploads/samples/w5.svg"
+                                         ]
+                        },
+                        {
+                            "id":  "chibi",
+                            "title":  "Q 版",
+                            "en":  "CHIBI",
+                            "price":  "NT$ 600 起",
+                            "cover":  "uploads/samples/c4.svg",
+                            "desc":  "可愛 Q 版角色，適合貼圖、周邊製作。",
+                            "details":  [
+                                            "尺寸 1500×1500 px",
+                                            "透明背景",
+                                            "工期約 7 天"
+                                        ],
+                            "examples":  [
+                                             "uploads/samples/w6.svg"
+                                         ]
+                        },
+                        {
+                            "id":  "illust",
+                            "title":  "插圖",
+                            "en":  "ILLUSTRATION",
+                            "price":  "NT$ 5,000 起",
+                            "cover":  "uploads/samples/c5.svg",
+                            "desc":  "含完整場景背景的一張插畫，可多人。",
+                            "details":  [
+                                            "尺寸依需求",
+                                            "完整背景",
+                                            "工期約 30–45 天"
+                                        ],
+                            "examples":  [
+                                             "uploads/samples/w7.svg"
+                                         ]
+                        }
+                    ],
+    "works":  [
+                  {
+                      "id":  "w1",
+                      "title":  "Work 01",
+                      "category":  "headshot",
+                      "image":  "uploads/samples/w1.svg",
+                      "date":  "2026-01",
+                      "desc":  ""
+                  },
+                  {
+                      "id":  "w2",
+                      "title":  "Work 02",
+                      "category":  "halfbody",
+                      "image":  "uploads/samples/w2.svg",
+                      "date":  "2026-02",
+                      "desc":  ""
+                  },
+                  {
+                      "id":  "w3",
+                      "title":  "Work 03",
+                      "category":  "fullbody",
+                      "image":  "uploads/samples/w3.svg",
+                      "date":  "2026-03",
+                      "desc":  ""
+                  },
+                  {
+                      "id":  "w4",
+                      "title":  "Work 04",
+                      "category":  "chibi",
+                      "image":  "uploads/samples/w4.svg",
+                      "date":  "2026-04",
+                      "desc":  ""
+                  },
+                  {
+                      "id":  "w5",
+                      "title":  "Work 05",
+                      "category":  "illust",
+                      "image":  "uploads/samples/w5.svg",
+                      "date":  "2026-05",
+                      "desc":  ""
+                  },
+                  {
+                      "id":  "w6",
+                      "title":  "Work 06",
+                      "category":  "headshot",
+                      "image":  "uploads/samples/w6.svg",
+                      "date":  "2026-06",
+                      "desc":  ""
+                  },
+                  {
+                      "id":  "w7",
+                      "title":  "Work 07",
+                      "category":  "halfbody",
+                      "image":  "uploads/samples/w7.svg",
+                      "date":  "2026-07",
+                      "desc":  ""
+                  },
+                  {
+                      "id":  "w8",
+                      "title":  "Work 08",
+                      "category":  "fullbody",
+                      "image":  "uploads/samples/w8.svg",
+                      "date":  "2026-08",
+                      "desc":  ""
+                  },
+                  {
+                      "id":  "w9",
+                      "title":  "Work 09",
+                      "category":  "chibi",
+                      "image":  "uploads/samples/w9.svg",
+                      "date":  "2026-09",
+                      "desc":  ""
+                  },
+                  {
+                      "id":  "w10",
+                      "title":  "Work 10",
+                      "category":  "illust",
+                      "image":  "uploads/samples/w10.svg",
+                      "date":  "2026-10",
+                      "desc":  ""
+                  }
+              ],
+    "banner":  {
+                   "image":  "uploads/samples/banner.svg",
+                   "year":  "2026",
+                   "noise":  "medium"
+               }
+}

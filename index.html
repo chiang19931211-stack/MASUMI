@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commission</title>
+  <meta name="description" content="插畫委託 · 作品集" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="layout">
+    <!-- ===== 左側：個人資料 ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="side-inner">
+        <h2 class="side-title">PROFILE</h2>
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div>
+          <img id="avatar" class="avatar" alt="avatar" />
+        </div>
+        <h1 class="p-name" id="pName"></h1>
+        <div class="p-sub" id="pSub"></div>
+        <div class="p-role" id="pRole"></div>
+        <div class="status" id="pStatus"><span class="dot"></span><span></span></div>
+
+        <ul class="socials" id="socials"></ul>
+
+        <h3 class="side-title small">NOTICE <span>委託須知</span></h3>
+        <ol class="notices" id="notices"></ol>
+
+        <svg class="side-deco" viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M5 110 C 40 20, 90 20, 70 70 S 20 100, 60 60 S 140 30, 150 90" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M170 30 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M188 80 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- ===== 右側主內容 ===== -->
+    <main class="main">
+      <nav class="topnav">
+        <div class="brand" id="brand"></div>
+        <div class="links">
+          <a href="#menu">MENU</a><a href="#works">WORKS</a>
+        </div>
+      </nav>
+
+      <!-- 上方大型橫幅圖＋電視機雜訊效果 -->
+      <section class="banner" id="banner" data-noise="medium" aria-label="首頁橫幅">
+        <img id="bannerImg" class="banner-img" alt="首頁橫幅" />
+        <canvas id="tvNoise" class="tv-noise" aria-hidden="true"></canvas>
+        <div class="tv-scanlines" aria-hidden="true"></div>
+        <div class="tv-vignette" aria-hidden="true"></div>
+      </section>
+
+      <!-- 委託項目 -->
+      <section class="section" id="menu">
+        <div class="sec-head">
+          <span class="sec-tag" id="brandTag"></span>
+          <h2 class="sec-title">MENU</h2>
+          <p class="sec-sub">委託項目 · 點擊查看詳細內容與範例</p>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+
+      <!-- 過往作品 -->
+      <section class="section" id="works">
+        <div class="sec-head">
+          <h2 class="sec-title">WORKS</h2>
+          <p class="sec-sub">過往委託作品</p>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="gallery" id="gallery"></div>
+        <p class="empty" id="galleryEmpty" hidden>此分類尚無作品</p>
+      </section>
+
+      <footer class="footer"><span id="footName"></span> · Commission <span id="footYear"></span><br />All artworks © reserved. 禁止轉載及 AI 訓練使用。</footer>
+    </main>
+  </div>
+
+  <!-- 委託詳細 Modal -->
+  <div class="modal" id="cModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-bg" data-close></div>
+    <div class="modal-box">
+      <button class="x" data-close aria-label="關閉">✕</button>
+      <div class="cm-body" id="cmBody"></div>
+    </div>
+  </div>
+
+  <!-- 燈箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+    <button class="x" data-lb="close" aria-label="關閉">✕</button>
+    <button class="nav prev" data-lb="prev" aria-label="上一張">‹</button>
+    <figure><img id="lbImg" alt="" /><figcaption id="lbCap"></figcaption></figure>
+    <button class="nav next" data-lb="next" aria-label="下一張">›</button>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>後台管理 | Commission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- 登入 -->
+  <div class="login" id="login">
+    <div class="login-box">
+      <div class="logo">ADMIN</div>
+      <p>委託網站後台管理</p>
+
+      <div class="mode-tabs" id="modeTabs">
+        <button type="button" data-mode="github" class="on">GitHub 模式</button>
+        <button type="button" data-mode="local">本機模式</button>
+      </div>
+
+      <!-- GitHub 登入表單 -->
+      <form id="ghForm" class="login-form">
+        <input type="text" id="ghRepo" placeholder="GitHub 倉庫（例：username/repo）" required />
+        <input type="text" id="ghBranch" placeholder="分支名稱（預設 main）" value="main" required />
+        <input type="password" id="ghToken" placeholder="GitHub Personal Access Token" autocomplete="off" required />
+        <label class="chk"><input type="checkbox" id="ghRemember" /> 記住此裝置（僅存於本機瀏覽器）</label>
+        <button class="btn primary" type="submit" id="ghSubmit">連線並登入</button>
+        <p class="mini-hint">Token 僅需該倉庫的 <b>Contents: Read and write</b> 權限，不會傳送至第三方伺服器。</p>
+      </form>
+
+      <!-- 本機登入表單 -->
+      <form id="localForm" class="login-form" hidden>
+        <input type="password" id="pw" placeholder="請輸入本機後台密碼" autocomplete="current-password" required />
+        <button class="btn primary" type="submit">登入</button>
+      </form>
+
+      <div class="err" id="loginErr"></div>
+    </div>
+  </div>
+
+  <!-- 主介面 -->
+  <div class="app" id="app" hidden>
+    <aside class="nav">
+      <div class="logo">ADMIN</div>
+      <div class="mode-badge" id="modeBadge"></div>
+      <button data-tab="profile" class="on">個人資料</button>
+      <button data-tab="banner">首頁橫幅</button>
+      <button data-tab="socials">社群連結</button>
+      <button data-tab="notices">委託須知</button>
+      <button data-tab="commissions">委託項目</button>
+      <button data-tab="works">作品集</button>
+      <button data-tab="settings">設定</button>
+      <div class="nav-foot">
+        <a class="btn ghost" href="./" target="_blank">↗ 預覽網站</a>
+        <button class="btn ghost" id="logout">登出</button>
+      </div>
+    </aside>
+    <main class="content">
+      <header class="bar">
+        <h1 id="tabTitle"></h1>
+        <div class="bar-r">
+          <span class="dirty" id="dirty" hidden>● 尚有未儲存的變更</span>
+          <button class="btn primary" id="saveBtn">儲存變更</button>
+        </div>
+      </header>
+      <div id="panel" class="panel"></div>
+    </main>
+  </div>
+
+  <!-- 頭貼裁切彈窗 -->
+  <div class="crop-modal" id="cropModal" role="dialog" aria-modal="true" hidden>
+    <div class="crop-bg" data-crop-close></div>
+    <div class="crop-box">
+      <h3>裁切頭貼</h3>
+      <p class="hint" style="margin:0 0 14px">拖曳圖片調整位置，使用滑桿或滾輪縮放範圍。</p>
+      <div class="crop-stage" id="cropStage">
+        <canvas id="cropCanvas" width="300" height="300"></canvas>
+        <div class="crop-ring" aria-hidden="true"></div>
+      </div>
+      <div class="crop-ctrl">
+        <span>縮放</span>
+        <input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1" />
+        <span id="cropZoomVal">100%</span>
+      </div>
+      <div class="crop-actions">
+        <button type="button" class="btn ghost sm" id="cropReset">重設</button>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn ghost" data-crop-close>取消</button>
+          <button type="button" class="btn primary" id="cropApply">套用並上傳</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="filePicker" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+  <div class="toast" id="toast"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

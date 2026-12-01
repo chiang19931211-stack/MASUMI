@@ -1,0 +1,4 @@
+data/config.json
+data/data.json.bak
+.DS_Store
+Thumbs.db
