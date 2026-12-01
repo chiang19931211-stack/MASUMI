@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-start "" http://localhost:3000
+start "" http://localhost:3000/admin.html
 node server.js
 pause
