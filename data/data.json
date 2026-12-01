@@ -55,7 +55,8 @@
         "uploads/1796138994446-bdee3b86.png",
         "uploads/1796139027951-3ba4b080.png"
       ],
-      "modalPos": "39% 51%"
+      "modalPos": "39% 51%",
+      "coverPos": "56% 50%"
     },
     {
       "id": "cmx4utpi6bzy",
@@ -78,7 +79,8 @@
         "uploads/1796139916470-387d0220.png",
         "uploads/1796142056153-771806f8.png"
       ],
-      "modalPos": "98% 50%"
+      "modalPos": "91% 50%",
+      "coverPos": "100% 51%"
     }
   ],
   "works": []
