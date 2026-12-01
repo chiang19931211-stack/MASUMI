@@ -50,26 +50,12 @@ a { color: inherit; text-decoration: none; }
     var(--charcoal) 16px 19px, transparent 19px 23px
   );
 }
-.barcode-divider {
-  width: min(280px, 75%); height: 10px; margin: 18px auto 0; opacity: .55;
-  background: repeating-linear-gradient(90deg,
-    var(--charcoal) 0 2px, transparent 2px 4px,
-    var(--slate) 4px 7px, transparent 7px 10px,
-    var(--charcoal) 10px 11px, transparent 11px 13px,
-    var(--charcoal) 13px 14px, transparent 14px 19px,
-    var(--granite) 19px 23px, transparent 23px 26px,
-    var(--charcoal) 26px 27px, transparent 27px 29px
-  );
-}
-.footer-barcode {
-  width: min(220px, 60%); height: 12px; margin: 0 auto 14px; opacity: .4;
-  background: repeating-linear-gradient(90deg,
-    var(--charcoal) 0 1px, transparent 1px 3px,
-    var(--charcoal) 3px 6px, transparent 6px 8px,
-    var(--slate) 8px 9px, transparent 9px 13px,
-    var(--charcoal) 13px 15px, transparent 15px 17px,
-    var(--charcoal) 17px 18px, transparent 18px 22px
-  );
+.glitch-bar { width: 84px; height: 16px; color: var(--charcoal); opacity: .72; display: block; }
+.barcode-divider-svg { width: min(280px, 76%); height: 18px; margin: 16px auto 0; color: var(--charcoal); opacity: .58; display: block; }
+.footer-code {
+  display: inline-block; margin-bottom: 10px; padding: 2px 10px;
+  border: 1px solid var(--silver); background: rgba(255, 255, 255, .45);
+  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .2em; color: var(--slate);
 }
 
 /* ===== 左側欄 ===== */
@@ -146,16 +132,16 @@ a { color: inherit; text-decoration: none; }
   background: var(--slate); padding: 0 5px; line-height: 1.5; border-radius: 2px;
 }
 
-/* Y2K 範例圖風格條碼故障矩陣 */
-.y2k-matrix {
-  margin-top: 30px; padding-top: 16px; border-top: 1px dashed var(--silver);
-  color: var(--charcoal); opacity: .78; transition: opacity .3s;
+/* 輕量化變形條碼切片 */
+.y2k-strip {
+  margin-top: 26px; padding-top: 14px; border-top: 1px dashed var(--silver);
+  color: var(--charcoal); opacity: .72; transition: opacity .3s;
 }
-.y2k-matrix:hover { opacity: 1; }
-.y2k-matrix svg { width: 100%; height: auto; display: block; }
+.y2k-strip:hover { opacity: 1; }
+.y2k-strip svg { width: 100%; height: auto; display: block; }
 .matrix-meta {
   display: flex; justify-content: space-between; margin-top: 6px;
-  font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .12em; color: var(--steel);
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: .14em; color: var(--steel);
 }
 
 /* ===== 主內容 ===== */
