@@ -11,7 +11,28 @@
     "year": "",
     "noise": "medium"
   },
-  "socials": [],
+  "socials": [
+    {
+      "type": "threads",
+      "label": "Threads",
+      "url": "https://www.threads.com/z.chiang_c2"
+    },
+    {
+      "type": "x",
+      "label": "推特",
+      "url": "https://x.com/chiang_c2"
+    },
+    {
+      "type": "discord",
+      "label": "chiang_c2",
+      "url": ""
+    },
+    {
+      "type": "email",
+      "label": "masumikidaira@gmail.com",
+      "url": ""
+    }
+  ],
   "notices": [
     "⚠️會有拒接情況\n原因可能如下：\n我判斷自身能力不足\n未提供完整資料(如模糊的圖片、角色資訊不完整\n溝通上無法達成共識",
     "❌不接：獸人(我怕畫爛不是排斥) 、兒童色情、沒禮貌的人",
