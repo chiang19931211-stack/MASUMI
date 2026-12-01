@@ -7,21 +7,31 @@
   <meta name="description" content="插畫委託 · 作品集" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+  <div class="y2k-grid" aria-hidden="true"></div>
 
   <div class="layout">
     <!-- ===== 左側：個人資料 ===== -->
     <aside class="sidebar" id="sidebar">
       <div class="side-inner">
-        <h2 class="side-title">PROFILE</h2>
+        <div class="side-head">
+          <h2 class="side-title">PROFILE</h2>
+          <span class="sys-code">ID // 001</span>
+        </div>
+
         <div class="avatar-wrap">
+          <span class="cross tl" aria-hidden="true">+</span>
+          <span class="cross tr" aria-hidden="true">+</span>
+          <span class="cross bl" aria-hidden="true">+</span>
+          <span class="cross br" aria-hidden="true">+</span>
           <div class="avatar-ring"></div>
           <img id="avatar" class="avatar" alt="avatar" />
         </div>
+
         <h1 class="p-name" id="pName"></h1>
         <div class="p-sub" id="pSub"></div>
         <div class="p-role" id="pRole"></div>
@@ -32,42 +42,84 @@
         <h3 class="side-title small">NOTICE <span>委託須知</span></h3>
         <ol class="notices" id="notices"></ol>
 
-        <svg class="side-deco" viewBox="0 0 200 120" aria-hidden="true">
-          <path d="M5 110 C 40 20, 90 20, 70 70 S 20 100, 60 60 S 140 30, 150 90" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M170 30 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-          <path d="M188 80 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-        </svg>
+        <!-- Y2K 條碼故障矩陣裝飾（參考範例圖） -->
+        <div class="y2k-matrix" aria-hidden="true">
+          <svg viewBox="0 0 220 132" fill="currentColor">
+            <!-- Row 1 -->
+            <rect x="4" y="2" width="2" height="12"/><rect x="8" y="2" width="1" height="12"/><rect x="11" y="2" width="2" height="12"/><rect x="15" y="2" width="3" height="12"/><rect x="20" y="2" width="1" height="12"/><rect x="23" y="2" width="2" height="12"/><rect x="27" y="2" width="1" height="12"/><rect x="30" y="2" width="2" height="12"/>
+            <rect x="46" y="2" width="2" height="12"/><rect x="50" y="2" width="4" height="12"/><rect x="56" y="2" width="2" height="12"/>
+            <rect x="74" y="2" width="3" height="12"/><rect x="79" y="2" width="1" height="12"/>
+            <rect x="96" y="2" width="2" height="12"/><rect x="100" y="2" width="1" height="12"/><rect x="103" y="2" width="2" height="12"/><rect x="107" y="2" width="5" height="12"/><rect x="114" y="2" width="2" height="12"/><rect x="118" y="2" width="8" height="12"/><rect x="129" y="2" width="9" height="12"/><rect x="141" y="2" width="2" height="12"/><rect x="145" y="2" width="1" height="12"/><rect x="148" y="2" width="2" height="12"/><rect x="152" y="2" width="1" height="12"/><rect x="155" y="2" width="2" height="12"/><rect x="159" y="2" width="2" height="12"/><rect x="163" y="2" width="1" height="12"/><rect x="166" y="2" width="2" height="12"/><rect x="170" y="2" width="1" height="12"/><rect x="173" y="2" width="2" height="12"/><rect x="177" y="2" width="2" height="12"/>
+            <!-- Glitch step -->
+            <rect x="35" y="14" width="2" height="10"/><rect x="39" y="14" width="2" height="10"/>
+            <!-- Row 2 -->
+            <rect x="4" y="24" width="1" height="20"/><rect x="7" y="24" width="2" height="20"/><rect x="11" y="24" width="1" height="20"/><rect x="14" y="24" width="2" height="20"/><rect x="18" y="24" width="1" height="20"/><rect x="21" y="24" width="2" height="20"/><rect x="25" y="24" width="2" height="20"/><rect x="29" y="24" width="1" height="20"/><rect x="32" y="24" width="2" height="20"/>
+            <rect x="132" y="24" width="2" height="20"/><rect x="136" y="24" width="2" height="20"/><rect x="152" y="24" width="10" height="20"/><rect x="166" y="24" width="6" height="20"/>
+            <!-- Row 3 (Dense barcode block) -->
+            <rect x="4" y="44" width="2" height="36"/><rect x="8" y="44" width="1" height="36"/><rect x="11" y="44" width="2" height="36"/><rect x="15" y="44" width="1" height="36"/><rect x="18" y="44" width="2" height="36"/><rect x="22" y="44" width="1" height="36"/><rect x="25" y="44" width="2" height="36"/><rect x="29" y="44" width="4" height="36"/><rect x="35" y="44" width="2" height="36"/><rect x="39" y="44" width="6" height="36"/><rect x="47" y="44" width="2" height="36"/><rect x="51" y="44" width="1" height="36"/><rect x="54" y="44" width="2" height="36"/><rect x="58" y="44" width="1" height="36"/><rect x="61" y="44" width="2" height="36"/><rect x="65" y="44" width="2" height="36"/><rect x="69" y="44" width="1" height="36"/><rect x="72" y="44" width="2" height="36"/><rect x="76" y="44" width="5" height="36"/><rect x="83" y="44" width="2" height="36"/><rect x="87" y="44" width="1" height="36"/><rect x="90" y="44" width="2" height="36"/><rect x="94" y="44" width="1" height="36"/><rect x="97" y="44" width="2" height="36"/><rect x="101" y="44" width="1" height="36"/><rect x="104" y="44" width="2" height="36"/><rect x="108" y="44" width="2" height="36"/>
+            <rect x="132" y="44" width="4" height="36"/><rect x="138" y="44" width="2" height="36"/><rect x="142" y="44" width="1" height="36"/><rect x="145" y="44" width="2" height="36"/><rect x="149" y="44" width="1" height="36"/><rect x="152" y="44" width="2" height="36"/><rect x="156" y="44" width="5" height="36"/><rect x="163" y="44" width="2" height="36"/><rect x="167" y="44" width="4" height="36"/><rect x="173" y="44" width="2" height="36"/>
+            <!-- Row 4 -->
+            <rect x="24" y="80" width="2" height="12"/><rect x="28" y="80" width="1" height="12"/><rect x="31" y="80" width="2" height="12"/><rect x="35" y="80" width="1" height="12"/><rect x="38" y="80" width="2" height="12"/><rect x="42" y="80" width="3" height="12"/><rect x="47" y="80" width="1" height="12"/><rect x="50" y="80" width="2" height="12"/><rect x="54" y="80" width="4" height="12"/><rect x="60" y="80" width="5" height="12"/><rect x="74" y="80" width="2" height="12"/><rect x="82" y="80" width="2" height="12"/><rect x="90" y="80" width="2" height="12"/><rect x="98" y="80" width="2" height="12"/><rect x="108" y="80" width="2" height="12"/><rect x="120" y="80" width="2" height="12"/><rect x="132" y="80" width="2" height="12"/><rect x="148" y="80" width="2" height="12"/><rect x="156" y="80" width="2" height="12"/><rect x="178" y="80" width="3" height="12"/><rect x="186" y="80" width="2" height="12"/><rect x="190" y="80" width="4" height="12"/><rect x="196" y="80" width="2" height="12"/>
+            <!-- Row 5 -->
+            <rect x="4" y="92" width="2" height="22"/><rect x="8" y="92" width="1" height="22"/><rect x="11" y="92" width="8" height="22"/><rect x="21" y="92" width="3" height="22"/><rect x="26" y="92" width="8" height="22"/>
+            <rect x="70" y="92" width="2" height="22"/><rect x="74" y="92" width="1" height="22"/><rect x="77" y="92" width="2" height="22"/><rect x="81" y="92" width="1" height="22"/><rect x="84" y="92" width="2" height="22"/><rect x="88" y="92" width="4" height="22"/><rect x="94" y="92" width="2" height="22"/><rect x="98" y="92" width="1" height="22"/><rect x="101" y="92" width="2" height="22"/><rect x="105" y="92" width="1" height="22"/><rect x="108" y="92" width="2" height="22"/><rect x="112" y="92" width="1" height="22"/><rect x="115" y="92" width="2" height="22"/><rect x="119" y="92" width="2" height="22"/><rect x="123" y="92" width="2" height="22"/>
+            <rect x="160" y="92" width="4" height="22"/><rect x="166" y="92" width="4" height="22"/>
+            <!-- Row 6 -->
+            <rect x="14" y="114" width="2" height="12"/><rect x="18" y="114" width="4" height="12"/><rect x="28" y="114" width="6" height="12"/><rect x="38" y="114" width="8" height="12"/><rect x="52" y="114" width="10" height="12"/><rect x="72" y="114" width="4" height="12"/><rect x="86" y="114" width="2" height="12"/><rect x="96" y="114" width="2" height="12"/><rect x="114" y="114" width="8" height="12"/><rect x="126" y="114" width="6" height="12"/><rect x="148" y="114" width="2" height="12"/><rect x="152" y="114" width="4" height="12"/><rect x="160" y="114" width="2" height="12"/><rect x="166" y="114" width="6" height="12"/><rect x="176" y="114" width="2" height="12"/><rect x="182" y="114" width="4" height="12"/><rect x="190" y="114" width="8" height="12"/>
+          </svg>
+          <div class="matrix-meta"><span>SIGNAL // Y2K</span><span>01-01-2000</span></div>
+        </div>
       </div>
     </aside>
 
     <!-- ===== 右側主內容 ===== -->
     <main class="main">
       <nav class="topnav">
-        <div class="brand" id="brand"></div>
+        <div class="brand-wrap">
+          <div class="brand" id="brand"></div>
+          <div class="mini-barcode" aria-hidden="true"></div>
+        </div>
         <div class="links">
-          <a href="#menu">MENU</a>
+          <a href="#menu" class="y2k-pill"><span class="pill-dot"></span>MENU</a>
         </div>
       </nav>
 
-      <!-- 上方大型橫幅圖＋電視機雜訊效果 -->
-      <section class="banner" id="banner" data-noise="medium" aria-label="首頁橫幅">
-        <img id="bannerImg" class="banner-img" alt="首頁橫幅" />
-        <canvas id="tvNoise" class="tv-noise" aria-hidden="true"></canvas>
-        <div class="tv-scanlines" aria-hidden="true"></div>
-        <div class="tv-vignette" aria-hidden="true"></div>
-      </section>
+      <!-- 上方大型橫幅圖＋電視機雜訊效果＋Y2K 觀景框 -->
+      <div class="banner-frame">
+        <div class="frame-bar top">
+          <span>CH-01 // SIGNAL_FEED</span>
+          <span class="bar-lines" aria-hidden="true"></span>
+          <span>REC ●</span>
+        </div>
+        <section class="banner" id="banner" data-noise="medium" aria-label="首頁橫幅">
+          <img id="bannerImg" class="banner-img" alt="首頁橫幅" />
+          <canvas id="tvNoise" class="tv-noise" aria-hidden="true"></canvas>
+          <div class="tv-scanlines" aria-hidden="true"></div>
+          <div class="tv-vignette" aria-hidden="true"></div>
+        </section>
+        <div class="frame-bar bottom">
+          <span>[ 404F68 // MONO ]</span>
+          <span>STATIC_MODE</span>
+        </div>
+      </div>
 
       <!-- 委託項目 -->
       <section class="section" id="menu">
         <div class="sec-head">
           <span class="sec-tag" id="brandTag"></span>
+          <div class="sec-kicker">// COMMISSION_INDEX</div>
           <h2 class="sec-title">MENU</h2>
           <p class="sec-sub">委託項目 · 點擊查看詳細內容與範例</p>
+          <div class="barcode-divider" aria-hidden="true"></div>
         </div>
         <div class="menu-grid" id="menuGrid"></div>
       </section>
 
-      <footer class="footer"><span id="footName"></span> · Commission <span id="footYear"></span><br />All artworks © reserved. 禁止轉載及 AI 訓練使用。</footer>
+      <footer class="footer">
+        <div class="footer-barcode" aria-hidden="true"></div>
+        <div><span id="footName"></span> · Commission <span id="footYear"></span></div>
+        <div>All artworks © reserved. 禁止轉載及 AI 訓練使用。</div>
+      </footer>
     </main>
   </div>
 
@@ -75,6 +127,10 @@
   <div class="modal" id="cModal" role="dialog" aria-modal="true" hidden>
     <div class="modal-bg" data-close></div>
     <div class="modal-box">
+      <div class="modal-topbar">
+        <span>FILE // COMMISSION_DETAIL</span>
+        <div class="mini-barcode" aria-hidden="true"></div>
+      </div>
       <button class="x" data-close aria-label="關閉">✕</button>
       <div class="cm-body" id="cmBody"></div>
     </div>
