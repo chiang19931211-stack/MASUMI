@@ -9,6 +9,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { execFile } = require('child_process');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
@@ -184,6 +185,21 @@ async function api(req, res, url) {
       fs.writeFileSync(CONF, JSON.stringify({ salt, hash: hashPw(String(newPassword), salt) }, null, 2));
       tokens.clear();
       return send(res, 200, { ok: true });
+    }
+    if (url === '/api/publish' && m === 'POST') {
+      const runGit = args => new Promise((resolve, reject) => {
+        execFile('git', args, { cwd: ROOT, windowsHide: true }, (err, stdout, stderr) => {
+          if (err) reject(new Error((stderr || stdout || err.message).trim()));
+          else resolve((stdout || '').trim());
+        });
+      });
+      await runGit(['add', '-A']);
+      const diff = await runGit(['status', '--porcelain']);
+      if (diff) {
+        await runGit(['commit', '-m', 'Update works and site data']);
+      }
+      await runGit(['push', 'origin', 'main']);
+      return send(res, 200, { ok: true, changed: Boolean(diff) });
     }
     send(res, 404, { error: 'Not found' });
   } catch (e) {

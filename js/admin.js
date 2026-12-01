@@ -445,7 +445,14 @@
       const clean = JSON.parse(JSON.stringify(S, (k, v) => k === '_open' ? undefined : v));
       if (mode === 'local') {
         await localApi('/api/data', { method: 'PUT', body: JSON.stringify(clean) });
-        setDirty(false); toast('✓ 已儲存，網站已更新');
+        setDirty(false);
+        toast('✓ 本機已儲存，正在同步到 GitHub 線上網站…');
+        try {
+          await localApi('/api/publish', { method: 'POST' });
+          toast('✓ 已同步到線上網站！約 30–60 秒後自動更新');
+        } catch (pubErr) {
+          toast('本機已儲存，但同步 GitHub 失敗：' + pubErr.message, true);
+        }
       } else {
         const content = toBase64Utf8(JSON.stringify(clean, null, 2) + '\n');
         const res = await ghApi(`/repos/${ghCfg.repo}/contents/data/data.json`, {
