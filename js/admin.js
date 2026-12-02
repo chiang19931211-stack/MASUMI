@@ -287,11 +287,16 @@
           ${ops('socials', i, S.socials.length)}</div>`).join('') || '<div class="empty-tip">尚無連結</div>'}
       </div>`],
 
-    notices: ['委託須知', () => `
-      <div class="card"><h3>注意事項 <button class="btn ghost sm" data-act="add-notice">＋ 新增一條</button></h3>
-        <p class="hint">會依序編號顯示在左側欄。</p>
+    notices: ['須知與流程', () => `
+      <div class="card"><h3>委託注意事項（首頁左下白框） <button class="btn ghost sm" data-act="add-notice">＋ 新增一條</button></h3>
+        <p class="hint">每條皆可換行，會依序顯示在「委託注意事項」白框中。</p>
         ${S.notices.map((n, i) => `<div class="notice-row"><span class="n">${pad(i + 1)}</span>
-          <textarea data-path="notices.${i}">${esc(n)}</textarea>${ops('notices', i, S.notices.length)}</div>`).join('') || '<div class="empty-tip">尚無須知</div>'}
+          <textarea data-path="notices.${i}">${esc(n)}</textarea>${ops('notices', i, S.notices.length)}</div>`).join('') || '<div class="empty-tip">尚無注意事項</div>'}
+      </div>
+      <div class="card"><h3>流程與付款方式（首頁右下白框） <button class="btn ghost sm" data-act="add-process">＋ 新增一條</button></h3>
+        <p class="hint">填寫委託步驟、修改次數與付款方式，會顯示在「流程與付款方式」白框中。</p>
+        ${(S.process || []).map((n, i) => `<div class="notice-row"><span class="n">${pad(i + 1)}</span>
+          <textarea data-path="process.${i}">${esc(n)}</textarea>${ops('process', i, S.process.length)}</div>`).join('') || '<div class="empty-tip">尚無流程與付款方式，點「＋ 新增一條」開始填寫</div>'}
       </div>`],
 
     commissions: ['委託項目', () => `
@@ -414,6 +419,7 @@
       }
       case 'add-social': S.socials.push({ type: 'threads', label: '', url: '' }); break;
       case 'add-notice': S.notices.push(''); break;
+      case 'add-process': (S.process ||= []).push(''); break;
       case 'add-commission': S.commissions.push({ id: uid('c'), title: '新委託項目', en: 'NEW', price: 'NT$ ', cover: '', coverPos: '50% 50%', desc: '', details: [], examples: [], _open: true }); break;
       case 'del-ex': S.commissions[i].examples.splice(+el.dataset.k, 1); break;
       case 'add-ex': {
@@ -536,7 +542,7 @@
     d.profile ||= {};
     d.banner ||= { image: d.hero?.image || 'uploads/samples/banner.svg', year: d.hero?.year || '2026', noise: 'medium' };
     delete d.hero;
-    d.socials ||= []; d.notices ||= []; d.commissions ||= []; d.works ||= [];
+    d.socials ||= []; d.notices ||= []; d.process ||= []; d.commissions ||= []; d.works ||= [];
     return d;
   }
 

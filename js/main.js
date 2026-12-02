@@ -11,45 +11,72 @@
   }
 
   const p = D.profile || {};
-  const b = D.banner || { image: D.hero?.image || 'uploads/samples/banner.svg', year: D.hero?.year || '2026', noise: 'medium' };
+  const b = D.banner || { image: 'uploads/samples/banner.svg', noise: 'medium' };
   const pad = n => String(n).padStart(2, '0');
 
-  /* ---- 左側 ---- */
-  document.title = `${p.name || 'Commission'} | Commission`;
+  const showToast = msg => {
+    const t = $('#copyToast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._t);
+    t._t = setTimeout(() => t.classList.remove('show'), 2200);
+  };
+
+  /* ---- 個人資料 & 橘色直條帶文字 ---- */
+  const brandEn = (p.name || 'CHIANG').toUpperCase();
+  document.title = `${p.nameSub || brandEn} | Commission`;
   $('#avatar').src = assetUrl(p.avatar || 'uploads/samples/avatar.svg');
+  $('#pSub').textContent = p.nameSub || p.name || '';
   $('#pName').textContent = p.name || '';
-  $('#pSub').textContent = p.nameSub || '';
   $('#pRole').textContent = p.role || '';
-  const st = $('#pStatus');
-  st.classList.add(p.status || 'open');
-  st.lastElementChild.textContent = p.statusText || '';
-  if (!p.statusText) st.hidden = true;
+  $('#ribBrand').textContent = `${brandEn}' S`;
+  $('#ribCopy').textContent = `COPYRIGHT BY ${brandEn}`;
 
-  $('#socials').innerHTML = (D.socials || []).map(s =>
-    `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${socialIcon(s.type)}<span>${esc(s.label)}</span></a></li>`).join('');
-  $('#notices').innerHTML = (D.notices || []).map(n => `<li>${esc(n)}</li>`).join('');
+  /* ---- 圓形社群按鈕 ---- */
+  $('#socials').innerHTML = (D.socials || []).map(s => {
+    const title = `${(SOCIAL_TYPES[s.type]?.name || '')}${s.label ? ' · ' + s.label : ''}`;
+    let href = (s.url || '').trim();
+    if (!href && s.type === 'email' && s.label) href = 'mailto:' + s.label.trim();
+    if (href) {
+      return `<li><a href="${esc(href)}" target="_blank" rel="noopener" title="${esc(title)}" aria-label="${esc(title)}">${socialIcon(s.type)}</a></li>`;
+    }
+    return `<li><button type="button" data-copy="${esc(s.label || '')}" data-name="${esc(SOCIAL_TYPES[s.type]?.name || '帳號')}" title="${esc(title)}（點擊複製）" aria-label="${esc(title)}">${socialIcon(s.type)}</button></li>`;
+  }).join('');
 
-  /* ---- 頂部 / 橫幅 ---- */
-  const year = b.year || new Date().getFullYear();
-  const brand = `${(p.name || '').toUpperCase()}'S\nCOMMISSION\n${year}`;
-  $('#brand').textContent = brand;
-  $('#brandTag').textContent = brand;
-  $('#footName').textContent = p.name || '';
-  $('#footYear').textContent = year;
+  $('#socials').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-copy]');
+    if (!btn) return;
+    const val = btn.dataset.copy;
+    if (!val) return;
+    navigator.clipboard?.writeText(val).then(
+      () => showToast(`已複製 ${btn.dataset.name}：${val}`),
+      () => showToast(`${btn.dataset.name}：${val}`)
+    );
+  });
 
+  /* ---- 委託注意事項 / 流程與付款方式 ---- */
+  const notices = D.notices || [];
+  $('#notices').innerHTML = notices.length
+    ? notices.map(n => `<li>${esc(n)}</li>`).join('')
+    : '<li class="info-empty">尚未填寫委託注意事項</li>';
+
+  const processList = D.process || [];
+  $('#processList').innerHTML = processList.length
+    ? processList.map(n => `<li>${esc(n)}</li>`).join('')
+    : '<li class="info-empty">請至後台「須知與流程」填寫流程與付款方式</li>';
+
+  /* ---- 首頁橫幅＋類電視機雜訊閃爍 ---- */
   const bannerEl = $('#banner');
   const noiseLevel = b.noise || 'medium';
   bannerEl.dataset.noise = noiseLevel;
   if (b.image) $('#bannerImg').src = assetUrl(b.image);
-  else bannerEl.hidden = true;
 
-  /* ---- 類電視機動態雪花雜訊 ---- */
   function startTvNoise() {
-    if (noiseLevel === 'off' || bannerEl.hidden) return;
+    if (noiseLevel === 'off') return;
     const cv = $('#tvNoise');
     const ctx = cv.getContext('2d', { alpha: true });
     if (!ctx) return;
-    const W = 280, H = 120;
+    const W = 280, H = 150;
     cv.width = W; cv.height = H;
     const img = ctx.createImageData(W, H);
     const buf = new Uint32Array(img.data.buffer);
@@ -59,11 +86,9 @@
       const len = buf.length;
       for (let i = 0; i < len; i++) {
         const v = (Math.random() * 255) | 0;
-        // 微微偏冷灰藍調的電視雪花（貼合 #404F68 色系）
         buf[i] = (210 << 24) | (Math.min(255, v + 12) << 16) | (v << 8) | Math.max(0, v - 6);
       }
       ctx.putImageData(img, 0, 0);
-      // 偶爾加入 1~2 條水平訊號雜訊帶
       if (Math.random() < 0.28) {
         const y = (Math.random() * H) | 0;
         const h = 1 + ((Math.random() * 3) | 0);
@@ -74,7 +99,7 @@
     drawFrame();
     if (reduce) return;
     let last = 0;
-    const interval = noiseLevel === 'high' ? 45 : 65; // ~15-22fps 復古感且省電
+    const interval = noiseLevel === 'high' ? 45 : 65;
     function tick(t) {
       if (t - last >= interval) { last = t; drawFrame(); }
       requestAnimationFrame(tick);
@@ -83,30 +108,34 @@
   }
   startTvNoise();
 
-  /* ---- 委託項目 ---- */
+  /* ---- 第二頁：委託項目卡片（數字與英文反白） ---- */
   const C = D.commissions || [];
   $('#menuGrid').innerHTML = C.map((c, i) => `
-    <article class="m-card" tabindex="0" data-i="${i}">
-      <div class="m-thumb">
-        <span class="m-num">${pad(i + 1)}</span>
-        <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" style="object-position:${esc(c.coverPos || '50% 50%')}" />
-        <span class="m-more">VIEW MORE</span>
+    <article class="c-card" tabindex="0" data-i="${i}">
+      <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" style="object-position:${esc(c.coverPos || '50% 50%')}" />
+      <span class="c-num">${pad(i + 1)}</span>
+      <div class="c-foot">
+        <div class="c-title">${esc(c.title)}</div>
+        ${c.price ? `<div class="c-price">${esc(c.price)}</div>` : ''}
+        <span class="c-more">VIEW MORE</span>
       </div>
-      <div class="m-name">${esc(c.en || c.title)}</div>
-      ${c.en ? `<div class="m-zh">${esc(c.title)}</div>` : ''}
-      <div class="m-price">${esc(c.price)}</div>
     </article>`).join('');
 
+  /* ---- 詳情 Modal ---- */
   const modal = $('#cModal');
   function openC(i) {
     const c = C[i]; if (!c) return;
     const ex = c.examples || [];
     const mPos = c.modalPos || c.coverPos || '50% 50%';
     $('#cmBody').innerHTML = `
-      <div class="cm-cover"><img src="${esc(assetUrl(c.cover))}" alt="" style="object-position:${esc(mPos)}" /><span class="m-num">${pad(i + 1)}</span></div>
+      <div class="cm-cover">
+        <img src="${esc(assetUrl(c.cover))}" alt="" style="object-position:${esc(mPos)}" />
+        <span class="c-num">${pad(i + 1)}</span>
+      </div>
       <div class="cm-info">
-        <h3>${esc(c.en || c.title)}</h3>${c.en ? `<div class="zh">${esc(c.title)}</div>` : ''}
-        <div class="cm-price">${esc(c.price)}</div>
+        <h3>${esc(c.title)}</h3>
+        ${c.en ? `<div class="en">${esc(c.en)}</div>` : ''}
+        ${c.price ? `<div class="cm-price">${esc(c.price)}</div>` : ''}
         <p class="cm-desc">${esc(c.desc)}</p>
         ${(c.details || []).length ? `<ul class="cm-details">${c.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
         ${ex.length ? `<div class="cm-ex-title">EXAMPLES 範例</div><div class="cm-ex">${ex.map((u, k) => `<div data-k="${k}"><img src="${esc(assetUrl(u))}" loading="lazy" alt="" /></div>`).join('')}</div>` : ''}
@@ -116,11 +145,11 @@
     modal.hidden = false; document.body.style.overflow = 'hidden';
   }
   function closeC() { modal.hidden = true; document.body.style.overflow = ''; }
-  $('#menuGrid').addEventListener('click', e => { const c = e.target.closest('.m-card'); if (c) openC(+c.dataset.i); });
-  $('#menuGrid').addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('.m-card'); if (c) openC(+c.dataset.i); } });
+  $('#menuGrid').addEventListener('click', e => { const c = e.target.closest('.c-card'); if (c) openC(+c.dataset.i); });
+  $('#menuGrid').addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('.c-card'); if (c) openC(+c.dataset.i); } });
   modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeC(); });
 
-  /* ---- 燈箱（供委託範例圖放大瀏覽） ---- */
+  /* ---- 燈箱 ---- */
   const lb = $('#lightbox'); let L = [], li = 0;
   function showLB() {
     const w = L[li]; $('#lbImg').src = assetUrl(w.image);
