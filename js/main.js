@@ -36,7 +36,12 @@
   $('#socials').innerHTML = (D.socials || []).map(s => {
     const title = `${(SOCIAL_TYPES[s.type]?.name || '')}${s.label ? ' · ' + s.label : ''}`;
     let href = (s.url || '').trim();
-    if (!href && s.type === 'email' && s.label) href = 'mailto:' + s.label.trim();
+    if (s.type === 'email') {
+      const addr = (href.replace(/^mailto:/i, '') || (s.label || '')).trim();
+      if (addr && !/^https?:/i.test(addr)) {
+        href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(addr)}&su=${encodeURIComponent('【委託詢問】')}`;
+      }
+    }
     if (href) {
       return `<li><a href="${esc(href)}" target="_blank" rel="noopener" title="${esc(title)}" aria-label="${esc(title)}">${socialIcon(s.type)}</a></li>`;
     }
