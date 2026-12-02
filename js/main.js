@@ -1,4 +1,4 @@
-﻿(async function () {
+(async function () {
   const $ = s => document.querySelector(s);
   let D;
   try {
@@ -63,7 +63,7 @@
   const processList = D.process || [];
   $('#processList').innerHTML = processList.length
     ? processList.map(n => `<li>${esc(n)}</li>`).join('')
-    : '<li class="info-empty">請至後台「須知與流程」填寫流程與付款方式</li>';
+    : '<li class="info-empty">請至後台「流程與付款方式」填寫內容</li>';
 
   /* ---- 首頁橫幅＋類電視機雜訊閃爍 ---- */
   const bannerEl = $('#banner');

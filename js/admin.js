@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   const $ = s => document.querySelector(s);
   const panel = $('#panel');
   const isLocalHost = /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
@@ -287,14 +287,16 @@
           ${ops('socials', i, S.socials.length)}</div>`).join('') || '<div class="empty-tip">尚無連結</div>'}
       </div>`],
 
-    notices: ['須知與流程', () => `
+    notices: ['委託注意事項', () => `
       <div class="card"><h3>委託注意事項（首頁左下白框） <button class="btn ghost sm" data-act="add-notice">＋ 新增一條</button></h3>
-        <p class="hint">每條皆可換行，會依序顯示在「委託注意事項」白框中。</p>
+        <p class="hint">每條皆可換行，會依序顯示在首頁「委託注意事項」白框中。</p>
         ${S.notices.map((n, i) => `<div class="notice-row"><span class="n">${pad(i + 1)}</span>
           <textarea data-path="notices.${i}">${esc(n)}</textarea>${ops('notices', i, S.notices.length)}</div>`).join('') || '<div class="empty-tip">尚無注意事項</div>'}
-      </div>
+      </div>`],
+
+    process: ['流程與付款方式', () => `
       <div class="card"><h3>流程與付款方式（首頁右下白框） <button class="btn ghost sm" data-act="add-process">＋ 新增一條</button></h3>
-        <p class="hint">填寫委託步驟、修改次數與付款方式，會顯示在「流程與付款方式」白框中。</p>
+        <p class="hint">填寫委託步驟、修改次數與付款方式（每條皆可換行），會顯示在首頁「流程與付款方式」白框中。</p>
         ${(S.process || []).map((n, i) => `<div class="notice-row"><span class="n">${pad(i + 1)}</span>
           <textarea data-path="process.${i}">${esc(n)}</textarea>${ops('process', i, S.process.length)}</div>`).join('') || '<div class="empty-tip">尚無流程與付款方式，點「＋ 新增一條」開始填寫</div>'}
       </div>`],
