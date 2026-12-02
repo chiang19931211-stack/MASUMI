@@ -143,22 +143,17 @@ a { color: inherit; text-decoration: none; }
   align-items: stretch;
 }
 
-/* 左半：個人資料 */
+/* 左半：2x2 格線精準對齊 */
 .profile-pane {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 22px;
-}
-.profile-top {
-  display: flex;
+  display: grid;
+  grid-template-columns: clamp(136px, 13vw, 178px) 1fr;
+  column-gap: 26px;
+  row-gap: 24px;
   align-items: center;
-  gap: 24px;
 }
 .avatar-box {
-  width: clamp(136px, 13vw, 178px);
-  height: clamp(136px, 13vw, 178px);
-  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
   background: var(--muted);
@@ -170,7 +165,7 @@ a { color: inherit; text-decoration: none; }
   height: 100%;
   object-fit: cover;
 }
-.profile-meta { flex: 1; min-width: 0; }
+.profile-meta { min-width: 0; width: 100%; }
 .name-row {
   display: flex;
   align-items: baseline;
@@ -204,14 +199,15 @@ a { color: inherit; text-decoration: none; }
   margin: 10px 0 12px;
 }
 .p-role {
+  width: 100%;
   font-size: 13.5px;
   color: var(--ink);
-  letter-spacing: .06em;
+  text-align: justify;
+  text-align-last: justify;
   margin-bottom: 14px;
 }
 .wave-block {
   width: 100%;
-  max-width: 268px;
 }
 .wave-bars {
   width: 100%;
@@ -236,16 +232,11 @@ a { color: inherit; text-decoration: none; }
   margin-right: -.16em;
 }
 
-/* 左下：CONTACT + 條碼 + 圓形社群鈕 */
-.contact-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  padding-top: 6px;
-}
+/* 左下：CONTACT + 條碼（與頭貼同寬對齊）；右下：圓形社群鈕（與聲波齊頭齊尾） */
 .contact-label {
-  width: 136px;
+  width: 100%;
+  max-width: 152px;
+  justify-self: center;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -276,10 +267,11 @@ a { color: inherit; text-decoration: none; }
 }
 .social-circles {
   list-style: none;
+  width: 100%;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 10px;
 }
 .social-circles a,
 .social-circles button {
@@ -655,11 +647,13 @@ a { color: inherit; text-decoration: none; }
   .orange-ribbon { display: none; }
   .page { min-height: auto; padding: 20px 16px 40px; }
   .win-body { padding: 20px; gap: 20px; }
-  .profile-top { flex-direction: column; text-align: center; }
+  .profile-pane { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .avatar-box { width: 156px; }
   .name-row { justify-content: center; }
   .p-pluses { display: none; }
-  .wave-block { margin: 0 auto; }
-  .contact-row { justify-content: center; }
+  .p-role { text-align: center; text-align-last: center; }
+  .wave-block { margin: 0 auto; max-width: 280px; }
+  .social-circles { max-width: 280px; }
   .info-grid { grid-template-columns: 1fr; }
   .cm-body { grid-template-columns: 1fr; }
   .cm-cover { aspect-ratio: 4 / 3; }

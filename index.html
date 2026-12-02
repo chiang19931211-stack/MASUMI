@@ -38,40 +38,38 @@
           </div>
 
           <div class="win-body">
-            <!-- 左半：大圓頭貼＋名稱簡介＋條碼數字＋聯絡社群 -->
+            <!-- 左半：2x2 格線精準對齊（左：頭貼＋CONTACT；右：名字＋簡介＋聲波＋數字＋4個icon） -->
             <div class="profile-pane">
-              <div class="profile-top">
-                <div class="avatar-box">
-                  <img id="avatar" class="avatar" alt="avatar" />
-                </div>
-                <div class="profile-meta">
-                  <div class="name-row">
-                    <h1 class="p-zh" id="pSub"></h1>
-                    <span class="p-en" id="pName"></span>
-                    <span class="p-pluses" aria-hidden="true">+ + +</span>
-                  </div>
-                  <div class="p-divider"></div>
-                  <p class="p-role" id="pRole"></p>
+              <div class="avatar-box">
+                <img id="avatar" class="avatar" alt="avatar" />
+              </div>
 
-                  <!-- 淡灰音波訊號條碼＋齊頭齊尾數字 -->
-                  <div class="wave-block">
-                    <svg class="wave-bars" viewBox="0 0 252 30" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
-                      <rect x="0" y="2" width="4" height="28"/><rect x="8" y="8" width="4" height="22"/><rect x="16" y="14" width="4" height="10"/><rect x="24" y="10" width="4" height="18"/><rect x="32" y="0" width="4" height="30"/><rect x="40" y="12" width="4" height="16"/><rect x="48" y="6" width="4" height="24"/><rect x="56" y="18" width="4" height="8"/><rect x="64" y="12" width="4" height="14"/><rect x="72" y="2" width="4" height="28"/>
-                      <rect x="80" y="14" width="4" height="14"/><rect x="88" y="18" width="4" height="6"/><rect x="96" y="8" width="4" height="22"/><rect x="104" y="12" width="4" height="18"/><rect x="112" y="2" width="4" height="28"/><rect x="120" y="10" width="4" height="18"/><rect x="128" y="14" width="4" height="12"/><rect x="136" y="4" width="4" height="26"/><rect x="144" y="16" width="4" height="10"/><rect x="152" y="8" width="4" height="22"/>
-                      <rect x="160" y="2" width="4" height="28"/><rect x="168" y="14" width="4" height="14"/><rect x="176" y="6" width="4" height="24"/><rect x="184" y="12" width="4" height="16"/><rect x="192" y="18" width="4" height="8"/><rect x="200" y="6" width="4" height="24"/><rect x="208" y="14" width="4" height="14"/><rect x="216" y="2" width="4" height="28"/><rect x="224" y="10" width="4" height="18"/><rect x="232" y="14" width="4" height="12"/><rect x="240" y="4" width="4" height="26"/><rect x="248" y="12" width="4" height="16"/>
-                    </svg>
-                    <div class="birth-code"><span>1-9-9-3</span><span>1-2</span><span>1-1</span></div>
-                  </div>
+              <div class="profile-meta">
+                <div class="name-row">
+                  <h1 class="p-zh" id="pSub"></h1>
+                  <span class="p-en" id="pName"></span>
+                  <span class="p-pluses" aria-hidden="true">+ + +</span>
+                </div>
+                <div class="p-divider"></div>
+                <p class="p-role" id="pRole"></p>
+
+                <!-- 淡灰音波訊號條碼＋齊頭齊尾數字 -->
+                <div class="wave-block">
+                  <svg class="wave-bars" viewBox="0 0 252 30" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+                    <rect x="0" y="2" width="4" height="28"/><rect x="8" y="8" width="4" height="22"/><rect x="16" y="14" width="4" height="10"/><rect x="24" y="10" width="4" height="18"/><rect x="32" y="0" width="4" height="30"/><rect x="40" y="12" width="4" height="16"/><rect x="48" y="6" width="4" height="24"/><rect x="56" y="18" width="4" height="8"/><rect x="64" y="12" width="4" height="14"/><rect x="72" y="2" width="4" height="28"/>
+                    <rect x="80" y="14" width="4" height="14"/><rect x="88" y="18" width="4" height="6"/><rect x="96" y="8" width="4" height="22"/><rect x="104" y="12" width="4" height="18"/><rect x="112" y="2" width="4" height="28"/><rect x="120" y="10" width="4" height="18"/><rect x="128" y="14" width="4" height="12"/><rect x="136" y="4" width="4" height="26"/><rect x="144" y="16" width="4" height="10"/><rect x="152" y="8" width="4" height="22"/>
+                    <rect x="160" y="2" width="4" height="28"/><rect x="168" y="14" width="4" height="14"/><rect x="176" y="6" width="4" height="24"/><rect x="184" y="12" width="4" height="16"/><rect x="192" y="18" width="4" height="8"/><rect x="200" y="6" width="4" height="24"/><rect x="208" y="14" width="4" height="14"/><rect x="216" y="2" width="4" height="28"/><rect x="224" y="10" width="4" height="18"/><rect x="232" y="14" width="4" height="12"/><rect x="240" y="4" width="4" height="26"/><rect x="248" y="12" width="4" height="16"/>
+                  </svg>
+                  <div class="birth-code"><span>1-9-9-3</span><span>1-2</span><span>1-1</span></div>
                 </div>
               </div>
 
-              <div class="contact-row">
-                <div class="contact-label">
-                  <span class="contact-title" aria-label="CONTACT"><span>C</span><span>O</span><span>N</span><span>T</span><span>A</span><span>C</span><span>T</span></span>
-                  <span class="contact-barcode" aria-hidden="true"></span>
-                </div>
-                <ul class="social-circles" id="socials"></ul>
+              <div class="contact-label">
+                <span class="contact-title" aria-label="CONTACT"><span>C</span><span>O</span><span>N</span><span>T</span><span>A</span><span>C</span><span>T</span></span>
+                <span class="contact-barcode" aria-hidden="true"></span>
               </div>
+
+              <ul class="social-circles" id="socials"></ul>
             </div>
 
             <!-- 右半：深灰橫幅圖＋電視雜訊閃爍效果 -->
