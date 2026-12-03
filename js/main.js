@@ -173,22 +173,23 @@
     else if (!modal.hidden && e.key === 'Escape') closeC();
   });
 
-  /* ---- 手機版英文副標自動等比縮放，與中文大標齊頭齊尾 ---- */
+  /* ---- 手機版英文副標自動等比縮放，與中文大標齊頭齊尾（不撐開排版寬度以免推跑左側 icon） ---- */
   function fitMobileSubtitles() {
     const isMob = window.innerWidth <= 860;
     document.querySelectorAll('.info-titles').forEach(box => {
       const h2 = box.querySelector('h2');
       const sp = box.querySelector('span');
       if (!h2 || !sp) return;
+      box.style.width = '';
       sp.style.transform = '';
       sp.style.marginBottom = '';
       if (!isMob) return;
       const wH = h2.getBoundingClientRect().width;
-      const wS = sp.getBoundingClientRect().width;
+      const wS = sp.scrollWidth;
       if (wH > 0 && wS > 0) {
         const s = wH / wS;
+        box.style.width = `${wH}px`;
         sp.style.transform = `scale(${s.toFixed(4)})`;
-        // 補償縮放後的底部間距
         sp.style.marginBottom = `${-((1 - s) * sp.offsetHeight)}px`;
       }
     });
