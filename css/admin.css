@@ -71,9 +71,21 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.6; }
 .row .ico { display: flex; align-items: center; gap: 8px; }
 .row .ico svg { width: 22px; height: 22px; flex: none; }
 .ops { display: flex; gap: 4px; }
-.notice-row { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: start; margin-bottom: 10px; }
+.notice-row { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: start; margin-bottom: 12px; }
 .notice-row .n { font-family: 'Michroma'; color: var(--slate); font-size: 12px; padding-top: 10px; }
-.notice-row textarea { min-height: 44px; }
+.notice-row textarea { min-height: 60px; }
+
+/* 文字粗體／顏色格式工具列 */
+.fmt-wrap { display: grid; gap: 6px; }
+.fmt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.fmt-btn {
+  font: inherit; font-size: 11.5px; padding: 3px 8px; border-radius: 5px;
+  border: 1px solid #d0d3d8; background: #fff; color: var(--charcoal); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; transition: .15s;
+}
+.fmt-btn:hover { border-color: var(--slate); background: #eef1f5; }
+.fmt-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.fmt-color { width: 24px; height: 24px; padding: 0; border: 1px solid #ccc; border-radius: 5px; background: #fff; cursor: pointer; }
 
 details.item { background: var(--card); border-radius: 12px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
 details.item > summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 14px 20px; cursor: pointer; }

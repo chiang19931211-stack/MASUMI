@@ -62,12 +62,12 @@
   /* ---- 委託注意事項 / 流程與付款方式 ---- */
   const notices = D.notices || [];
   $('#notices').innerHTML = notices.length
-    ? notices.map(n => `<li>${esc(n)}</li>`).join('')
+    ? notices.map(n => `<li>${formatRichText(n)}</li>`).join('')
     : '<li class="info-empty">尚未填寫委託注意事項</li>';
 
   const processList = D.process || [];
   $('#processList').innerHTML = processList.length
-    ? processList.map(n => `<li>${esc(n)}</li>`).join('')
+    ? processList.map(n => `<li>${formatRichText(n)}</li>`).join('')
     : '<li class="info-empty">請至後台「流程與付款方式」填寫內容</li>';
 
   /* ---- 首頁橫幅＋類電視機雜訊閃爍 ---- */
@@ -141,8 +141,8 @@
         <h3>${esc(c.title)}</h3>
         ${c.en ? `<div class="en">${esc(c.en)}</div>` : ''}
         ${c.price ? `<div class="cm-price">${esc(c.price)}</div>` : ''}
-        <p class="cm-desc">${esc(c.desc)}</p>
-        ${(c.details || []).length ? `<ul class="cm-details">${c.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+        <p class="cm-desc">${formatRichText(c.desc)}</p>
+        ${(c.details || []).length ? `<ul class="cm-details">${c.details.map(d => `<li>${formatRichText(d)}</li>`).join('')}</ul>` : ''}
         ${ex.length ? `<div class="cm-ex-title">EXAMPLES 範例</div><div class="cm-ex">${ex.map((u, k) => `<div data-k="${k}"><img src="${esc(assetUrl(u))}" loading="lazy" alt="" /></div>`).join('')}</div>` : ''}
       </div>`;
     $('#cmBody').querySelectorAll('.cm-ex div').forEach(el => el.onclick = () =>

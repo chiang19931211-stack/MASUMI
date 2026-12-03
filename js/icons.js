@@ -30,3 +30,12 @@ window.assetUrl = p => {
   if (/^(https?:|data:|blob:)/i.test(p)) return p;
   return p.replace(/^\/+/, '');
 };
+// 安全文字格式化：支援 **粗體**、[orange/red/slate/muted] 與 [#HEX] 顏色
+window.formatRichText = s => {
+  let out = esc(s);
+  const map = { orange: '#FF4D1A', red: '#D93838', slate: '#404F68', muted: '#8A929C' };
+  out = out.replace(/\*\*(.+?)\*\*/gs, '<strong>$1</strong>');
+  out = out.replace(/\[(orange|red|slate|muted)\](.+?)\[\/\1\]/gs, (_, c, t) => `<span style="color:${map[c]}">${t}</span>`);
+  out = out.replace(/\[(#[0-9a-fA-F]{3,6})\](.+?)\[\/#\]/gs, (_, c, t) => `<span style="color:${c}">${t}</span>`);
+  return out;
+};

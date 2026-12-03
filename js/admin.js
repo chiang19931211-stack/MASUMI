@@ -228,8 +228,19 @@
   };
 
   /* ---------- 欄位產生器 ---------- */
+  const fmtBar = () => `<div class="fmt-bar">
+    <button type="button" class="fmt-btn" data-fmt="bold" title="粗體"><b>B 粗體</b></button>
+    <button type="button" class="fmt-btn" data-fmt="orange" title="亮橘色"><span class="fmt-dot" style="background:#FF4D1A"></span>亮橘</button>
+    <button type="button" class="fmt-btn" data-fmt="red" title="警示紅"><span class="fmt-dot" style="background:#D93838"></span>紅</button>
+    <button type="button" class="fmt-btn" data-fmt="slate" title="灰藍色"><span class="fmt-dot" style="background:#404F68"></span>灰藍</button>
+    <button type="button" class="fmt-btn" data-fmt="muted" title="淡灰色"><span class="fmt-dot" style="background:#8A929C"></span>淡灰</button>
+    <input type="color" class="fmt-color" value="#FF4D1A" title="選擇自訂顏色" />
+    <button type="button" class="fmt-btn" data-fmt="custom" title="套用自訂顏色">套用自訂色</button>
+  </div>`;
+  const richArea = (path, ph = '') => `<div class="fmt-wrap">${fmtBar()}<textarea data-path="${path}" placeholder="${esc(ph)}">${esc(get(path))}</textarea></div>`;
   const field = (label, path, type = 'text', ph = '') => `<div class="field"><label>${label}</label>${type === 'textarea'
       ? `<textarea data-path="${path}" placeholder="${esc(ph)}">${esc(get(path))}</textarea>`
+      : type === 'rich' ? richArea(path, ph)
       : `<input type="text" data-path="${path}" value="${esc(get(path))}" placeholder="${esc(ph)}" />`}</div>`;
   const linesField = (label, path, ph = '') => `<div class="field"><label>${label}</label><textarea data-lines="${path}" placeholder="${esc(ph)}">${esc((get(path) || []).join('\n'))}</textarea></div>`;
   const imgField = (label, path, cls = '') => `<div class="field"><label>${label}</label><div class="img-field">
@@ -289,16 +300,16 @@
 
     notices: ['委託注意事項', () => `
       <div class="card"><h3>委託注意事項（首頁左下白框） <button class="btn ghost sm" data-act="add-notice">＋ 新增一條</button></h3>
-        <p class="hint">每條皆可換行，會依序顯示在首頁「委託注意事項」白框中。</p>
+        <p class="hint">選取文字後點擊上方「B 粗體」或顏色按鈕即可強調重點；每條皆可換行。</p>
         ${S.notices.map((n, i) => `<div class="notice-row"><span class="n">${pad(i + 1)}</span>
-          <textarea data-path="notices.${i}">${esc(n)}</textarea>${ops('notices', i, S.notices.length)}</div>`).join('') || '<div class="empty-tip">尚無注意事項</div>'}
+          ${richArea(`notices.${i}`)}${ops('notices', i, S.notices.length)}</div>`).join('') || '<div class="empty-tip">尚無注意事項</div>'}
       </div>`],
 
     process: ['流程與付款方式', () => `
       <div class="card"><h3>流程與付款方式（首頁右下白框） <button class="btn ghost sm" data-act="add-process">＋ 新增一條</button></h3>
-        <p class="hint">填寫委託步驟、修改次數與付款方式（每條皆可換行），會顯示在首頁「流程與付款方式」白框中。</p>
+        <p class="hint">選取文字後點擊上方「B 粗體」或顏色按鈕即可強調重點；會顯示在首頁「流程與付款方式」白框中。</p>
         ${(S.process || []).map((n, i) => `<div class="notice-row"><span class="n">${pad(i + 1)}</span>
-          <textarea data-path="process.${i}">${esc(n)}</textarea>${ops('process', i, S.process.length)}</div>`).join('') || '<div class="empty-tip">尚無流程與付款方式，點「＋ 新增一條」開始填寫</div>'}
+          ${richArea(`process.${i}`)}${ops('process', i, S.process.length)}</div>`).join('') || '<div class="empty-tip">尚無流程與付款方式，點「＋ 新增一條」開始填寫</div>'}
       </div>`],
 
     commissions: ['委託項目', () => `
@@ -329,7 +340,7 @@
           <div>
             <div class="grid2">${field('中文名稱', `commissions.${i}.title`)}${field('英文名稱', `commissions.${i}.en`)}</div>
             ${field('價格', `commissions.${i}.price`, 'text', 'NT$ 1,000 起')}
-            ${field('說明', `commissions.${i}.desc`, 'textarea')}
+            ${field('說明（可選取文字套用粗體或顏色）', `commissions.${i}.desc`, 'rich')}
             ${linesField('規格細項（一行一項）', `commissions.${i}.details`, '尺寸 A4 300dpi\n工期約 14 天')}
             <div class="field"><label>範例圖（${(c.examples || []).length} 張）</label><div class="ex-grid">
               ${(c.examples || []).map((u, k) => `<div class="ex" style="background-image:url('${esc(imgSrc(u))}')"><button class="del" data-act="del-ex" data-i="${i}" data-k="${k}">✕</button></div>`).join('')}
@@ -380,6 +391,27 @@
   });
 
   panel.addEventListener('click', async e => {
+    const fmt = e.target.closest('[data-fmt]');
+    if (fmt) {
+      const wrap = fmt.closest('.fmt-wrap');
+      const ta = wrap?.querySelector('textarea');
+      if (!ta) return;
+      const start = ta.selectionStart, end = ta.selectionEnd;
+      const sel = ta.value.slice(start, end) || '強調文字';
+      const type = fmt.dataset.fmt;
+      let open = '', close = '';
+      if (type === 'bold') { open = '**'; close = '**'; }
+      else if (type === 'custom') {
+        const hex = wrap.querySelector('.fmt-color')?.value || '#FF4D1A';
+        open = `[${hex}]`; close = '[/#]';
+      } else { open = `[${type}]`; close = `[/${type}]`; }
+      ta.value = ta.value.slice(0, start) + open + sel + close + ta.value.slice(end);
+      set(ta.dataset.path, ta.value);
+      setDirty(true);
+      ta.focus();
+      ta.setSelectionRange(start + open.length, start + open.length + sel.length);
+      return;
+    }
     const el = e.target.closest('[data-act],[data-img],[data-clear]');
     if (!el) return;
     if (el.closest('summary')) e.preventDefault();
