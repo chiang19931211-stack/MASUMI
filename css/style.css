@@ -461,7 +461,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ==================== 第二頁：委託項目 COMMISSIONS ==================== */
-.page-2 { align-items: center; }
+.page-2 { align-items: flex-start; padding-top: 64px; }
 .comm-head {
   display: flex;
   align-items: baseline;
