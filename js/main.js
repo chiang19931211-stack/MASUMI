@@ -172,4 +172,28 @@
     if (!lb.hidden) { if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); }
     else if (!modal.hidden && e.key === 'Escape') closeC();
   });
+
+  /* ---- 手機版英文副標自動等比縮放，與中文大標齊頭齊尾 ---- */
+  function fitMobileSubtitles() {
+    const isMob = window.innerWidth <= 860;
+    document.querySelectorAll('.info-titles').forEach(box => {
+      const h2 = box.querySelector('h2');
+      const sp = box.querySelector('span');
+      if (!h2 || !sp) return;
+      sp.style.transform = '';
+      sp.style.marginBottom = '';
+      if (!isMob) return;
+      const wH = h2.getBoundingClientRect().width;
+      const wS = sp.getBoundingClientRect().width;
+      if (wH > 0 && wS > 0) {
+        const s = wH / wS;
+        sp.style.transform = `scale(${s.toFixed(4)})`;
+        // 補償縮放後的底部間距
+        sp.style.marginBottom = `${-((1 - s) * sp.offsetHeight)}px`;
+      }
+    });
+  }
+  fitMobileSubtitles();
+  window.addEventListener('resize', fitMobileSubtitles);
+  document.fonts?.ready.then(fitMobileSubtitles);
 })();
