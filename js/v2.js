@@ -276,7 +276,6 @@
           <div class="mp-progress-fill" id="mpFill"></div>
         </div>
         <div class="mp-controls">
-          <span aria-hidden="true"></span>
           <div class="mp-transport">
             <button type="button" class="lb-btn" data-mp="prev" ${mpList.length < 2 ? 'disabled' : ''} aria-label="上一張" title="上一張">
               <svg viewBox="0 0 28 20" fill="currentColor"><path d="M13.6 3.2a1.2 1.2 0 00-1.9-.98L2.6 9.02a1.2 1.2 0 000 1.96l9.1 6.8a1.2 1.2 0 001.9-.98V3.2zm12.8 0a1.2 1.2 0 00-1.9-.98l-9.1 6.8a1.2 1.2 0 000 1.96l9.1 6.8a1.2 1.2 0 001.9-.98V3.2z"/></svg>
@@ -288,9 +287,6 @@
               <svg viewBox="0 0 28 20" fill="currentColor"><path d="M1.6 3.2a1.2 1.2 0 011.9-.98l9.1 6.8a1.2 1.2 0 010 1.96l-9.1 6.8a1.2 1.2 0 01-1.9-.98V3.2zm12.8 0a1.2 1.2 0 011.9-.98l9.1 6.8a1.2 1.2 0 010 1.96l-9.1 6.8a1.2 1.2 0 01-1.9-.98V3.2z"/></svg>
             </button>
           </div>
-          <button type="button" class="lb-airplay" data-mp="fit" title="切換滿版 / 完整檢視" aria-label="切換顯示模式">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H4a2 2 0 01-2-2V5a2 2 0 012-2h16a2 2 0 012 2v10a2 2 0 01-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15" fill="currentColor" stroke="none"/><path d="M8.5 11.5a5 5 0 017 0"/><path d="M6 9a8.5 8.5 0 0112 0"/></svg>
-          </button>
         </div>
         <div class="lb-volume">
           <svg class="vol-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M5 9v6h4l5 4V5L9 9H5z"/></svg>
