@@ -121,7 +121,7 @@ function serveFile(res, file) {
     if (err || !st.isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('404 Not Found'); }
     const ext = path.extname(file).toLowerCase();
     const hdr = { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': st.size };
-    if (ext === '.json') hdr['Cache-Control'] = 'no-store';
+    if (['.json', '.html', '.js', '.css'].includes(ext)) hdr['Cache-Control'] = 'no-store';
     res.writeHead(200, hdr);
     fs.createReadStream(file).pipe(res);
   });
