@@ -254,23 +254,33 @@
     else if (!modal.hidden && e.key === 'Escape') closeC();
     else if (!drawer.hidden && e.key === 'Escape') { drawer.hidden = true; openKey = null; }
   });
-  /* ---- 讓右側橫幅的上下緣精準對齊左側播放器（.metal-dock）的上下緣 ---- */
+  /* ---- 動態鎖定橫幅與 CD／播放器精準對齊（適用任何桌機解析度與視窗比例） ---- */
   function syncBannerToDock() {
-    const dock = document.querySelector('.metal-dock');
-    const stage = document.querySelector('.stage-band');
+    const page1 = document.querySelector('.page-1');
+    const dock = document.querySelector('.dock-body');
+    const cd = document.querySelector('.cd-wrap');
     const banner = $('#banner');
-    if (!dock || !stage || !banner) return;
+    const topBand = document.querySelector('.top-band');
+    if (!page1 || !dock || !cd || !banner) return;
     if (window.innerWidth <= 960) {
       banner.style.top = '';
       banner.style.bottom = '';
       banner.style.height = '';
+      banner.style.left = '';
+      if (topBand) topBand.style.height = '';
       return;
     }
+    const pR = page1.getBoundingClientRect();
     const dR = dock.getBoundingClientRect();
-    const sR = stage.getBoundingClientRect();
-    banner.style.top = `${(dR.top - sR.top).toFixed(1)}px`;
+    const cR = cd.getBoundingClientRect();
+    // 橫幅上下緣完全齊平播放器主機身，左緣精準藏在 CD 圓心稍右側（絕不裂縫也不外露到 CD 左側）
+    const topPx = dR.top - pR.top;
+    const leftPx = (cR.left - pR.left) + cR.width * 0.52;
+    banner.style.top = `${topPx.toFixed(1)}px`;
     banner.style.height = `${dR.height.toFixed(1)}px`;
     banner.style.bottom = 'auto';
+    banner.style.left = `${leftPx.toFixed(1)}px`;
+    if (topBand) topBand.style.height = `${Math.max(88, topPx).toFixed(1)}px`;
   }
   syncBannerToDock();
   window.addEventListener('resize', syncBannerToDock);
