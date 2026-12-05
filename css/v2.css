@@ -246,13 +246,13 @@ a { color: inherit; text-decoration: none; }
   to { background-position: 0 24px, 0 0; }
 }
 
-/* 點擊注意事項／流程付款時滑出的資訊面板 */
+/* 點擊注意事項／流程付款時跳出的長型資訊面板（居中於 CD 右緣與橘條左緣之間） */
 .info-drawer {
   position: absolute;
-  top: 22px;
-  bottom: 22px;
-  right: calc(var(--ribbon-w) + var(--ribbon-gap) + 28px);
-  width: min(500px, 44vw);
+  top: 24%;
+  height: 52%;
+  left: 46%;
+  width: 40%;
   z-index: 35;
   background: rgba(244, 245, 247, .96);
   backdrop-filter: blur(12px);
@@ -263,11 +263,11 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   flex-direction: column;
   box-shadow: 0 24px 50px rgba(0, 0, 0, .38);
-  animation: drawerIn .28s cubic-bezier(.2, .8, .2, 1);
+  animation: drawerIn .25s cubic-bezier(.2, .8, .2, 1);
 }
 @keyframes drawerIn {
-  from { opacity: 0; transform: translateX(24px); }
-  to { opacity: 1; transform: translateX(0); }
+  from { opacity: 0; transform: scale(.97); }
+  to { opacity: 1; transform: scale(1); }
 }
 .drawer-head {
   display: flex;
@@ -1030,9 +1030,11 @@ a { color: inherit; text-decoration: none; }
     position: relative; top: auto; left: auto; right: auto; height: auto;
     width: calc(100% - 28px); margin: 0 auto 16px; aspect-ratio: 16 / 9; border-radius: 10px;
   }
-  .stage-band { order: 5; flex: 0 0 auto; padding: 0 14px; }
+  .stage-band { display: none; }
   .info-drawer {
-    position: relative; top: 0; bottom: 0; right: 0; width: 100%; margin: 0 0 14px;
+    order: 5;
+    position: relative; top: auto; left: auto; right: auto; height: auto;
+    width: calc(100% - 28px); margin: 0 auto 14px;
     max-height: 320px;
   }
   .bottom-band { order: 6; height: auto; min-height: 54px; padding: 12px; }

@@ -254,11 +254,12 @@
     else if (!modal.hidden && e.key === 'Escape') closeC();
     else if (!drawer.hidden && e.key === 'Escape') { drawer.hidden = true; openKey = null; }
   });
-  /* ---- 動態鎖定橫幅與 CD／播放器精準對齊（適用任何桌機解析度與視窗比例） ---- */
+  /* ---- 動態鎖定橫幅、資訊彈窗與 CD／播放器精準對齊（適用任何桌機解析度與視窗比例） ---- */
   function syncBannerToDock() {
     const page1 = document.querySelector('.page-1');
     const dock = document.querySelector('.dock-body');
     const cd = document.querySelector('.cd-wrap');
+    const ribbon = document.querySelector('.orange-ribbon');
     const banner = $('#banner');
     const topBand = document.querySelector('.top-band');
     if (!page1 || !dock || !cd || !banner) return;
@@ -267,13 +268,18 @@
       banner.style.bottom = '';
       banner.style.height = '';
       banner.style.left = '';
+      drawer.style.top = '';
+      drawer.style.left = '';
+      drawer.style.width = '';
+      drawer.style.height = '';
       if (topBand) topBand.style.height = '';
       return;
     }
     const pR = page1.getBoundingClientRect();
     const dR = dock.getBoundingClientRect();
     const cR = cd.getBoundingClientRect();
-    // 橫幅上下緣完全齊平播放器主機身，左緣精準藏在 CD 圓心稍右側（絕不裂縫也不外露到 CD 左側）
+    const rR = ribbon ? ribbon.getBoundingClientRect() : { left: pR.right - 104 };
+    // 橫幅上下緣完全齊平播放器主機身，左緣精準藏在 CD 圓心稍右側
     const topPx = dR.top - pR.top;
     const leftPx = (cR.left - pR.left) + cR.width * 0.52;
     banner.style.top = `${topPx.toFixed(1)}px`;
@@ -281,6 +287,18 @@
     banner.style.bottom = 'auto';
     banner.style.left = `${leftPx.toFixed(1)}px`;
     if (topBand) topBand.style.height = `${Math.max(88, topPx).toFixed(1)}px`;
+
+    // 資訊框水平置中於「CD 最右緣」與「橘條最左緣」之間，垂直居中於橫幅內（長型不遮擋 CD 與橘條）
+    const safeLeft = (cR.right - pR.left) + 22;
+    const safeRight = (rR.left - pR.left) - 22;
+    const availW = Math.max(280, safeRight - safeLeft);
+    const boxW = Math.min(availW, 880);
+    const boxLeft = safeLeft + (availW - boxW) / 2;
+    const padY = 18;
+    drawer.style.left = `${boxLeft.toFixed(1)}px`;
+    drawer.style.width = `${boxW.toFixed(1)}px`;
+    drawer.style.top = `${(topPx + padY).toFixed(1)}px`;
+    drawer.style.height = `${Math.max(260, dR.height - padY * 2).toFixed(1)}px`;
   }
   syncBannerToDock();
   window.addEventListener('resize', syncBannerToDock);

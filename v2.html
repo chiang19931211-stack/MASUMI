@@ -46,20 +46,8 @@
         </div>
       </header>
 
-      <!-- 中間舞台：橫幅與 CD 同層級，由 JS 精準對齊播放器上下緣與 CD 圓心 -->
-      <div class="stage-band">
-        <!-- 點擊「委託注意事項 / 流程與付款方式」時滑出的資訊面板 -->
-        <div class="info-drawer" id="infoDrawer" hidden>
-          <div class="drawer-head">
-            <span class="drawer-tag" id="drawerTag">NOTICE</span>
-            <h3 id="drawerTitle">委託注意事項</h3>
-            <button type="button" class="drawer-close" id="drawerClose" aria-label="關閉">✕</button>
-          </div>
-          <div class="drawer-body">
-            <ol class="drawer-list" id="drawerList"></ol>
-          </div>
-        </div>
-      </div>
+      <!-- 中間舞台 -->
+      <div class="stage-band"></div>
 
       <!-- 滿版首頁橫幅＋電視雜訊（與播放器同座標系，絕不被裁切或脫節） -->
       <div class="banner-stage" id="banner" data-noise="medium" aria-label="首頁橫幅">
@@ -67,6 +55,18 @@
         <canvas id="tvNoise" class="tv-noise" aria-hidden="true"></canvas>
         <div class="tv-scanlines" aria-hidden="true"></div>
         <div class="tv-vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- 點擊「委託注意事項 / 流程與付款方式」時跳出的長型資訊框（居中於 CD 與橘條之間，互不遮擋） -->
+      <div class="info-drawer" id="infoDrawer" hidden>
+        <div class="drawer-head">
+          <span class="drawer-tag" id="drawerTag">NOTICE</span>
+          <h3 id="drawerTitle">委託注意事項</h3>
+          <button type="button" class="drawer-close" id="drawerClose" aria-label="關閉">✕</button>
+        </div>
+        <div class="drawer-body">
+          <ol class="drawer-list" id="drawerList"></ol>
+        </div>
       </div>
 
       <!-- 底部深灰列 -->
