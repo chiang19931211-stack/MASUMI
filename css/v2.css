@@ -1009,16 +1009,22 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: zoom-in;
+  cursor: default;
+  touch-action: none;
+  user-select: none;
   box-shadow: 0 16px 36px -12px rgba(0, 0, 0, .48);
 }
+.mp-stage.zoomed { cursor: grab; }
+.mp-stage.zoomed:active { cursor: grabbing; }
 .mp-stage img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: scale .15s ease-out;
+  pointer-events: none;
+  will-change: transform;
 }
 .mp-stage img.cover-fit { object-fit: cover; }
+.lb-btn.playing { color: var(--orange); }
 
 .mp-bar-meta {
   display: flex;

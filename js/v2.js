@@ -205,26 +205,46 @@
   requestAnimationFrame(() => moveProgressTo(0));
   window.addEventListener('resize', () => moveProgressTo(activeTrackIdx));
 
-  /* ---- 大型半透明深灰音樂播放介面（詳情 Modal） ---- */
+  /* ---- 大型透明玻璃音樂播放介面（詳情 Modal：支援放大縮放＋自由拖曳＋3.5秒自動輪播） ---- */
   const modal = $('#cModal');
   const PLAY_SVG = '<path d="M6.5 4.8a1.3 1.3 0 012-.1l11.2 7.2a1.3 1.3 0 010 2.2L8.5 21.3a1.3 1.3 0 01-2-1.1V4.8z"/>';
   const PAUSE_SVG = '<rect x="5" y="4" width="5" height="16" rx="1.4"/><rect x="14" y="4" width="5" height="16" rx="1.4"/>';
-  let mpList = [], mpIdx = 0, mpTimer = null, mpTitle = '';
+  let mpList = [], mpIdx = 0, mpTimer = null;
+  let mpZoomVal = 1, mpPanX = 0, mpPanY = 0, mpDragging = false, mpStartX = 0, mpStartY = 0, mpOrigX = 0, mpOrigY = 0;
+
+  function applyMpTransform() {
+    const st = $('#mpStage');
+    const img = $('#mpMainImg');
+    const zoom = $('#mpZoom');
+    if (!st || !img) return;
+    if (mpZoomVal <= 1) {
+      mpZoomVal = 1; mpPanX = 0; mpPanY = 0;
+    } else {
+      const maxX = (st.clientWidth * (mpZoomVal - 1)) / 2;
+      const maxY = (st.clientHeight * (mpZoomVal - 1)) / 2;
+      mpPanX = Math.max(-maxX, Math.min(maxX, mpPanX));
+      mpPanY = Math.max(-maxY, Math.min(maxY, mpPanY));
+    }
+    img.style.transform = `translate3d(${mpPanX.toFixed(1)}px, ${mpPanY.toFixed(1)}px, 0) scale(${mpZoomVal.toFixed(3)})`;
+    st.classList.toggle('zoomed', mpZoomVal > 1);
+    if (zoom) zoom.value = String(mpZoomVal.toFixed(2));
+  }
 
   function stopMpPlay() {
     if (mpTimer) { clearInterval(mpTimer); mpTimer = null; }
     const ico = $('#mpPlayIcon');
     if (ico) ico.innerHTML = PLAY_SVG;
+    const btn = $('#cmBody').querySelector('[data-mp="toggle"]');
+    if (btn) btn.classList.remove('playing');
   }
   function updateMpStage() {
     const img = $('#mpMainImg');
     const cnt = $('#mpCounter');
     const fill = $('#mpFill');
-    const zoom = $('#mpZoom');
     if (!img || !mpList.length) return;
     img.src = assetUrl(mpList[mpIdx]);
-    img.style.scale = '1';
-    if (zoom) zoom.value = '1';
+    mpZoomVal = 1; mpPanX = 0; mpPanY = 0;
+    applyMpTransform();
     if (cnt) cnt.textContent = `${pad(mpIdx + 1)} / ${pad(mpList.length)}`;
     if (fill) fill.style.width = `${(((mpIdx + 1) / mpList.length) * 100).toFixed(1)}%`;
     $('#cmBody').querySelectorAll('.mp-thumb').forEach((b, k) => b.classList.toggle('on', k === mpIdx));
@@ -238,7 +258,6 @@
   function openC(i) {
     const c = C[i]; if (!c) return;
     stopMpPlay();
-    mpTitle = c.title || '';
     mpList = (c.examples && c.examples.length) ? c.examples : (c.cover ? [c.cover] : []);
     mpIdx = 0;
     const aPos = c.coverPos || '50% 50%';
@@ -246,7 +265,7 @@
 
     $('#cmBody').innerHTML = `
       <div class="mp-left">
-        <div class="mp-stage" id="mpStage" title="點擊檢視大圖">
+        <div class="mp-stage" id="mpStage" title="滾輪或下方滑桿縮放，放大後可自由拖曳">
           <img id="mpMainImg" src="${esc(assetUrl(mpList[0] || ''))}" alt="${esc(c.title)}" />
         </div>
         <div class="mp-bar-meta">
@@ -259,13 +278,13 @@
         <div class="mp-controls">
           <span aria-hidden="true"></span>
           <div class="mp-transport">
-            <button type="button" class="lb-btn" data-mp="prev" ${mpList.length < 2 ? 'disabled' : ''} aria-label="上一張">
+            <button type="button" class="lb-btn" data-mp="prev" ${mpList.length < 2 ? 'disabled' : ''} aria-label="上一張" title="上一張">
               <svg viewBox="0 0 28 20" fill="currentColor"><path d="M13.6 3.2a1.2 1.2 0 00-1.9-.98L2.6 9.02a1.2 1.2 0 000 1.96l9.1 6.8a1.2 1.2 0 001.9-.98V3.2zm12.8 0a1.2 1.2 0 00-1.9-.98l-9.1 6.8a1.2 1.2 0 000 1.96l9.1 6.8a1.2 1.2 0 001.9-.98V3.2z"/></svg>
             </button>
-            <button type="button" class="lb-btn lb-play" data-mp="toggle" ${mpList.length < 2 ? 'disabled' : ''} aria-label="自動輪播 / 暫停">
+            <button type="button" class="lb-btn lb-play" data-mp="toggle" ${mpList.length < 2 ? 'disabled' : ''} aria-label="自動播放 / 暫停" title="自動播放（每張約 3.5 秒）">
               <svg id="mpPlayIcon" viewBox="0 0 24 24" fill="currentColor">${PLAY_SVG}</svg>
             </button>
-            <button type="button" class="lb-btn" data-mp="next" ${mpList.length < 2 ? 'disabled' : ''} aria-label="下一張">
+            <button type="button" class="lb-btn" data-mp="next" ${mpList.length < 2 ? 'disabled' : ''} aria-label="下一張" title="下一張">
               <svg viewBox="0 0 28 20" fill="currentColor"><path d="M1.6 3.2a1.2 1.2 0 011.9-.98l9.1 6.8a1.2 1.2 0 010 1.96l-9.1 6.8a1.2 1.2 0 01-1.9-.98V3.2zm12.8 0a1.2 1.2 0 011.9-.98l9.1 6.8a1.2 1.2 0 010 1.96l-9.1 6.8a1.2 1.2 0 01-1.9-.98V3.2z"/></svg>
             </button>
           </div>
@@ -275,7 +294,7 @@
         </div>
         <div class="lb-volume">
           <svg class="vol-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M5 9v6h4l5 4V5L9 9H5z"/></svg>
-          <input type="range" id="mpZoom" min="1" max="2" step="0.02" value="1" title="縮放範例圖" aria-label="縮放範例圖" />
+          <input type="range" id="mpZoom" min="1" max="2.5" step="0.02" value="1" title="縮放範例圖（放大後可拖曳）" aria-label="縮放範例圖" />
           <svg class="vol-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4.03v8.05A4.5 4.5 0 0016.5 12zM14 3.23v2.06a7 7 0 010 13.42v2.06a9 9 0 000-17.54z"/></svg>
         </div>
         ${mpList.length > 1 ? `<div class="mp-thumbs">${mpList.map((u, k) => `<button type="button" class="mp-thumb ${k === 0 ? 'on' : ''}" data-mp-k="${k}"><img src="${esc(assetUrl(u))}" loading="lazy" alt="" /></button>`).join('')}</div>` : ''}
@@ -296,19 +315,49 @@
       </div>`;
 
     updateMpStage();
-    $('#mpStage')?.addEventListener('click', () => {
+
+    // 圖片放大縮放＋自由拖曳（不跳出第二層燈箱）
+    const st = $('#mpStage');
+    st?.addEventListener('pointerdown', e => {
+      if (mpZoomVal <= 1) return;
       stopMpPlay();
-      openLB(mpList.map(u => ({ image: u, title: mpTitle })), mpIdx);
+      mpDragging = true;
+      st.setPointerCapture(e.pointerId);
+      mpStartX = e.clientX; mpStartY = e.clientY;
+      mpOrigX = mpPanX; mpOrigY = mpPanY;
     });
+    st?.addEventListener('pointermove', e => {
+      if (!mpDragging) return;
+      mpPanX = mpOrigX + (e.clientX - mpStartX);
+      mpPanY = mpOrigY + (e.clientY - mpStartY);
+      applyMpTransform();
+    });
+    st?.addEventListener('pointerup', () => { mpDragging = false; });
+    st?.addEventListener('pointercancel', () => { mpDragging = false; });
+    st?.addEventListener('wheel', e => {
+      e.preventDefault();
+      stopMpPlay();
+      mpZoomVal = Math.max(1, Math.min(2.5, mpZoomVal + (e.deltaY < 0 ? 0.14 : -0.14)));
+      applyMpTransform();
+    }, { passive: false });
+    st?.addEventListener('dblclick', () => {
+      stopMpPlay();
+      mpZoomVal = mpZoomVal > 1.05 ? 1 : 1.75;
+      mpPanX = 0; mpPanY = 0;
+      applyMpTransform();
+    });
+
     $('#mpProgress')?.addEventListener('click', e => {
       if (mpList.length < 2) return;
+      stopMpPlay();
       const r = e.currentTarget.getBoundingClientRect();
       mpIdx = Math.floor(Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width)) * mpList.length);
       updateMpStage();
     });
     $('#mpZoom')?.addEventListener('input', e => {
-      const img = $('#mpMainImg');
-      if (img) img.style.scale = e.target.value;
+      stopMpPlay();
+      mpZoomVal = Math.max(1, Math.min(2.5, parseFloat(e.target.value) || 1));
+      applyMpTransform();
     });
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -332,7 +381,8 @@
       else {
         const ico = $('#mpPlayIcon');
         if (ico) ico.innerHTML = PAUSE_SVG;
-        mpTimer = setInterval(() => stepMp(1), 3000);
+        e.target.closest('[data-mp]')?.classList.add('playing');
+        mpTimer = setInterval(() => stepMp(1), 3500);
       }
     }
   });
