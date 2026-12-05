@@ -46,14 +46,15 @@
         </div>
       </header>
 
-      <!-- 中間淺灰主舞台：CD 右側放首頁橫幅＋電視雜訊 -->
+      <!-- 中間淺灰主舞台：CD 右側放完整首頁橫幅＋電視雜訊 -->
       <div class="stage-band">
-        <!-- 橫幅圖＋電視雜訊（鋪在 CD 右側與後方） -->
-        <div class="banner-stage" id="banner" data-noise="medium" aria-label="首頁橫幅">
-          <img id="bannerImg" class="banner-img" alt="首頁橫幅" />
-          <canvas id="tvNoise" class="tv-noise" aria-hidden="true"></canvas>
-          <div class="tv-scanlines" aria-hidden="true"></div>
-          <div class="tv-vignette" aria-hidden="true"></div>
+        <div class="banner-slot">
+          <div class="banner-stage" id="banner" data-noise="medium" aria-label="首頁橫幅">
+            <img id="bannerImg" class="banner-img" alt="首頁橫幅" />
+            <canvas id="tvNoise" class="tv-noise" aria-hidden="true"></canvas>
+            <div class="tv-scanlines" aria-hidden="true"></div>
+            <div class="tv-vignette" aria-hidden="true"></div>
+          </div>
         </div>
 
         <!-- 點擊「委託注意事項 / 流程與付款方式」時滑出的資訊面板 -->
@@ -101,8 +102,14 @@
         </div>
         <div class="dock-screen-frame">
           <div class="dock-screen">
-            <h1 class="p-zh" id="pSub"></h1>
-            <div class="p-subline"><span id="pName"></span>&nbsp;&nbsp;12:11</div>
+            <div class="screen-header">
+              <div class="p-name-line">
+                <span class="status-pill" id="pStatus" title="委託狀態"><i class="st-dot"></i><em id="pStatusText"></em></span>
+                <h1 class="p-zh" id="pSub"></h1>
+              </div>
+              <div class="p-subline"><span id="pName"></span><span>12:11</span></div>
+              <p class="p-role" id="pRole"></p>
+            </div>
             <div class="dock-divider"></div>
             <nav class="dock-menu" aria-label="委託說明選單">
               <button type="button" class="dock-btn active" data-info="notices">

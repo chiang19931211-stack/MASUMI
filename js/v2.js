@@ -22,12 +22,19 @@
     t._t = setTimeout(() => t.classList.remove('show'), 2200);
   };
 
-  /* ---- 個人資料 & 橘色直條帶 ---- */
+  /* ---- 個人資料 & 委託狀態 & 橘色直條帶 ---- */
   const brandEn = (p.name || 'CHIANG').toUpperCase();
   document.title = `${p.nameSub || brandEn} | Commission`;
   $('#avatar').src = assetUrl(p.avatar || 'uploads/samples/avatar.svg');
   $('#pSub').textContent = p.nameSub || p.name || '';
   $('#pName').textContent = brandEn;
+  $('#pRole').textContent = p.role || '';
+  const stEl = $('#pStatus');
+  const stCode = p.status || 'open';
+  const stDefault = { open: 'OPEN', waitlist: 'WAIT', closed: 'CLOSE' }[stCode] || 'OPEN';
+  stEl.classList.add(stCode);
+  $('#pStatusText').textContent = p.statusText || stDefault;
+  stEl.title = p.statusText || ({ open: '委託開放中', waitlist: '排單中', closed: '暫停接單' }[stCode] || '');
   $('#ribBrand').textContent = `${brandEn}'S`;
   $('#ribCopy').textContent = `© COPYRIGHT BY ${brandEn}`;
   $('#ribYear').textContent = b.year || new Date().getFullYear();

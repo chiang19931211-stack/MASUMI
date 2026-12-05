@@ -179,27 +179,42 @@ a { color: inherit; text-decoration: none; }
 }
 .social-circles svg { width: 22px; height: 22px; }
 
-/* 中間淺灰舞台＋橫幅 */
+/* 中間淺灰舞台＋完整橫幅（位於 CD 右側不被遮擋） */
 .stage-band {
   position: relative;
   flex: 1;
   background: var(--stage);
   overflow: hidden;
 }
-.banner-stage {
+.banner-slot {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 26%;
-  right: 0;
-  background: #2C2F33;
+  left: 44.5%;
+  right: calc(var(--ribbon-w) + var(--ribbon-gap) + 22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+}
+.banner-stage {
+  position: relative;
+  width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
   overflow: hidden;
+  background: #2C2F33;
+  box-shadow: 0 14px 32px -16px rgba(0, 0, 0, .42);
   isolation: isolate;
 }
 .banner-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  max-height: calc(66vh - 36px);
+  object-fit: contain;
   display: block;
   filter: contrast(1.04) saturate(.94);
   animation: tvFlicker 6s infinite;
@@ -353,14 +368,14 @@ a { color: inherit; text-decoration: none; }
   background: var(--orange);
 }
 
-/* ===== 持續旋轉的黑膠 / CD 光碟 ===== */
+/* ===== 持續旋轉的黑膠 / CD 光碟（依範例圖比例不超出過多） ===== */
 .cd-wrap {
   position: absolute;
   top: 50%;
-  left: clamp(30px, 5vw, 90px);
+  left: clamp(-10px, 1.8vw, 36px);
   transform: translateY(-50%);
-  width: clamp(460px, 78vh, 660px);
-  height: clamp(460px, 78vh, 660px);
+  width: clamp(410px, 70vh, 560px);
+  height: clamp(410px, 70vh, 560px);
   z-index: 15;
   pointer-events: none;
 }
@@ -436,24 +451,28 @@ a { color: inherit; text-decoration: none; }
   to { transform: rotate(360deg); }
 }
 
-/* ===== 左側金屬髮絲紋機身面板 ===== */
+/* ===== 左側立體髮絲紋金屬機身面板 ===== */
 .metal-rail {
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
-  width: 28px;
-  background: linear-gradient(90deg, #17191C, #272A2E);
+  width: 30px;
+  background: linear-gradient(90deg, #101214 0%, #2B2F34 45%, #464B52 78%, #1A1C1F 100%);
+  border-right: 1px solid rgba(255, 255, 255, .14);
   z-index: 24;
-  box-shadow: 4px 0 18px rgba(0, 0, 0, .45);
+  box-shadow: 6px 0 22px rgba(0, 0, 0, .55);
 }
 .screw {
   position: absolute;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #D6DADE, #878D93 65%, #55595E 100%);
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .6), 0 1px 3px rgba(0, 0, 0, .6);
+  background: radial-gradient(circle at 30% 28%, #ECEFF2 0%, #9CA2A8 45%, #555A60 88%, #36393D 100%);
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, .42),
+    inset 0 1px 2px rgba(255, 255, 255, .75),
+    0 2px 4px rgba(0, 0, 0, .55);
 }
 .screw::before,
 .screw::after {
@@ -462,56 +481,75 @@ a { color: inherit; text-decoration: none; }
   left: 50%;
   top: 50%;
   width: 9px;
-  height: 1.8px;
-  background: #2C2F33;
+  height: 2px;
+  background: #23262A;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .35);
   transform: translate(-50%, -50%) rotate(45deg);
 }
 .screw::after {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
-.metal-rail .screw.top { left: 6px; top: 14px; }
-.metal-rail .screw.bot { left: 6px; bottom: 14px; }
+.metal-rail .screw.top { left: 7px; top: 14px; }
+.metal-rail .screw.bot { left: 7px; bottom: 14px; }
 
 .metal-dock {
   position: absolute;
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: clamp(275px, 24vw, 330px);
+  width: clamp(285px, 24.5vw, 336px);
   z-index: 26;
   border-radius: 0 22px 22px 0;
   overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, .28);
+  border-left: 0;
   box-shadow:
-    14px 18px 40px rgba(0, 0, 0, .5),
-    inset 0 1px 1px rgba(255, 255, 255, .45);
-  background: #141618;
+    16px 22px 46px rgba(0, 0, 0, .62),
+    4px 0 0 #1B1D20,
+    inset 0 2px 1px rgba(255, 255, 255, .65),
+    inset -3px -3px 8px rgba(0, 0, 0, .48);
+  background: #121417;
 }
 .dock-top {
   position: relative;
-  padding: 28px 34px 24px 44px;
-  /* 鋁合金髮絲紋質感 */
+  padding: 26px 34px 22px 44px;
+  /* 多層立體拉絲鋁合金金屬質感 */
   background:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, .07) 0 1px,
-      rgba(0, 0, 0, .06) 1px 2px
+      rgba(255, 255, 255, .09) 0 1px,
+      rgba(0, 0, 0, .07) 1px 2px
     ),
-    linear-gradient(115deg, #62666B 0%, #9A9FA5 28%, #585C61 58%, #82878D 85%, #4A4D51 100%);
+    linear-gradient(125deg,
+      #4A4E54 0%,
+      #8E949B 18%,
+      #C4C9CE 30%,
+      #777D84 48%,
+      #52565B 66%,
+      #9EA4AA 84%,
+      #464A4F 100%);
   display: flex;
   justify-content: center;
-  border-bottom: 2px solid #222528;
+  border-bottom: 2px solid #1E2024;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, .55),
+    inset 0 -3px 6px rgba(0, 0, 0, .38),
+    inset -3px 0 6px rgba(0, 0, 0, .28);
 }
 .dock-top .screw.tr { right: 14px; top: 14px; }
 .dock-top .screw.br { right: 14px; bottom: 14px; }
 
 .avatar-box {
-  width: clamp(148px, 13vw, 182px);
-  height: clamp(148px, 13vw, 182px);
+  width: clamp(144px, 12.5vw, 174px);
+  height: clamp(144px, 12.5vw, 174px);
   border-radius: 50%;
   overflow: hidden;
   background: #C5C8CA;
-  border: 2px solid rgba(255, 255, 255, .55);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+  border: 3px solid #2E3236;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, .48),
+    0 8px 20px rgba(0, 0, 0, .45),
+    inset 0 4px 12px rgba(0, 0, 0, .55);
 }
 .avatar {
   width: 100%;
@@ -520,37 +558,92 @@ a { color: inherit; text-decoration: none; }
 }
 
 .dock-screen-frame {
-  padding: 0 22px 22px 32px;
-  background: linear-gradient(180deg, #1E2023, #0E1012);
+  padding: 0 20px 20px 30px;
+  background: linear-gradient(180deg, #25282C 0%, #101215 60%, #1D2024 100%);
+  box-shadow: inset -2px -2px 5px rgba(0, 0, 0, .6);
 }
 .dock-screen {
-  background: #3B3D3F;
-  border: 5px solid #8E9398;
+  position: relative;
+  background: linear-gradient(165deg, #43464A 0%, #34373A 55%, #2D2F32 100%);
+  border: 4px solid #8E9398;
   border-top: 0;
   border-radius: 0 0 16px 16px;
-  padding: 18px 20px 22px;
-  text-align: center;
+  padding: 16px 18px 18px;
   color: #fff;
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, .55),
+    0 2px 6px rgba(0, 0, 0, .4);
 }
+.screen-header {
+  width: 100%;
+}
+.p-name-line {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .38);
+  border: 1px solid rgba(255, 255, 255, .2);
+  font-family: var(--f-tech);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: #E2E5E8;
+  flex: none;
+}
+.status-pill em { font-style: normal; }
+.status-pill .st-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5CE68A;
+  box-shadow: 0 0 6px #5CE68A;
+}
+.status-pill.waitlist .st-dot { background: #F0C44A; box-shadow: 0 0 6px #F0C44A; }
+.status-pill.closed .st-dot { background: #EF6464; box-shadow: 0 0 6px #EF6464; }
+
 .p-zh {
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: clamp(19px, 1.75vw, 24px);
   font-weight: 900;
-  letter-spacing: .16em;
-  padding-left: .16em;
-  line-height: 1.2;
+  letter-spacing: .12em;
+  margin-right: -.12em;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 .p-subline {
-  margin-top: 4px;
+  width: 100%;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-family: var(--f-tech);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .14em;
-  color: #9FA5AB;
+  color: #A6ACB2;
+}
+.p-subline span:last-child { margin-right: -.14em; }
+.p-role {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #D2D6DA;
+  text-align: justify;
+  text-align-last: justify;
+  line-height: 1.45;
 }
 .dock-divider {
   height: 1px;
   background: rgba(255, 255, 255, .25);
-  margin: 14px 0 14px;
+  margin: 12px 0;
 }
 .dock-menu {
   display: grid;
@@ -906,7 +999,9 @@ a { color: inherit; text-decoration: none; }
   .dock-top { padding: 22px 24px 18px; }
   .dock-screen-frame { padding: 0 18px 18px; }
   .stage-band { padding: 16px; }
-  .banner-stage { position: relative; left: 0; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; }
+  .banner-slot { position: relative; left: 0; right: 0; padding: 0; }
+  .banner-stage { width: 100%; border-radius: 10px; }
+  .banner-img { max-height: none; }
   .info-drawer {
     position: relative; top: 0; bottom: 0; right: 0; width: 100%; margin-top: 14px;
     max-height: 320px;
