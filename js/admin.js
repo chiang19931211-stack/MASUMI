@@ -277,16 +277,31 @@
 
     banner: ['首頁橫幅', () => `
       <div class="card"><h3>首頁大型橫幅圖</h3>
-        <p class="hint">顯示於網站上方的大型橫幅，可搭配復古電視機雪花雜訊與掃描線效果。可直接拖曳下方預覽圖自由調整裁切顯示位置。</p>
-        <div class="pos-wrap" style="margin-bottom:16px">
-          <div class="pos-stage banner-ratio" data-banner-pos="1">
-            ${S.banner.image ? `<img src="${esc(imgSrc(S.banner.image))}" alt="" style="object-position:${esc(S.banner.pos || '50% 50%')}" />` : ''}
-            <span class="pos-badge">${S.banner.image ? '拖曳調整裁切 · ' + esc(S.banner.pos || '50% 50%') : '尚未上傳橫幅圖'}</span>
+        <p class="hint">左側拖曳調整裁切位置，右側可即時預覽 V2 前台實際呈現效果（含 CD 圓弧與右側亮橘條位置）。</p>
+        <div class="banner-editor">
+          <div class="pos-wrap">
+            <label style="font-size:12.5px;color:var(--granite);font-weight:500">1. 拖曳調整橫幅裁切位置</label>
+            <div class="pos-stage banner-ratio" data-banner-pos="1">
+              ${S.banner.image ? `<img src="${esc(imgSrc(S.banner.image))}" alt="" style="object-position:${esc(S.banner.pos || '50% 50%')}" />` : ''}
+              <span class="pos-badge">${S.banner.image ? '拖曳調整裁切 · ' + esc(S.banner.pos || '50% 50%') : '尚未上傳橫幅圖'}</span>
+            </div>
+            <div class="pos-actions">
+              <button type="button" class="btn ghost sm" data-img="banner.image">上傳 / 更換圖片</button>
+              ${S.banner.image ? `<button type="button" class="btn ghost sm" data-act="banner-pos-reset">置中</button>` : ''}
+              ${S.banner.image ? `<button type="button" class="btn danger sm" data-clear="banner.image">移除</button>` : ''}
+            </div>
           </div>
-          <div class="pos-actions" style="max-width:460px">
-            <button type="button" class="btn ghost sm" data-img="banner.image">上傳 / 更換圖片</button>
-            ${S.banner.image ? `<button type="button" class="btn ghost sm" data-act="banner-pos-reset">置中</button>` : ''}
-            ${S.banner.image ? `<button type="button" class="btn danger sm" data-clear="banner.image">移除</button>` : ''}
+          <div class="live-preview-box">
+            <label>2. 前台實際呈現即時預覽（V2 CD 播放器版）</label>
+            <div class="v2-mini" aria-hidden="true">
+              <div class="v2-mini-banner">
+                ${S.banner.image ? `<img id="v2MiniBannerImg" src="${esc(imgSrc(S.banner.image))}" alt="" style="object-position:${esc(S.banner.pos || '50% 50%')}" />` : ''}
+              </div>
+              <div class="v2-mini-cd"></div>
+              <div class="v2-mini-dock"></div>
+              <div class="v2-mini-ribbon"></div>
+            </div>
+            <p class="hint" style="margin:0">拖曳左側圖片時，這裡會即時同步顯示 CD 與亮橘條遮擋後的實際構圖。</p>
           </div>
         </div>
         <div class="grid2">
@@ -339,6 +354,8 @@
             </div>
             <div class="pos-stage ${pt === 'modal' ? 'modal-ratio' : ''}" data-pos-i="${i}" data-pos-key="${pt === 'modal' ? 'modalPos' : 'coverPos'}">
               ${c.cover ? `<img src="${esc(imgSrc(c.cover))}" alt="" style="object-position:${esc(curPos)}" />` : ''}
+              ${c.cover ? `<span class="pos-overlay-num">${pad(i + 1)}</span>` : ''}
+              ${c.cover && pt === 'cover' ? `<span class="pos-overlay-play">PLAY</span>` : ''}
               <span class="pos-badge">${c.cover ? '拖曳調整 · ' + esc(curPos) : '尚未上傳圖片'}</span>
             </div>
             <div class="pos-actions">
@@ -517,6 +534,8 @@
     const val = `${nx}% ${ny}%`;
     if (posDrag.isBanner) {
       S.banner.pos = val;
+      const mini = $('#v2MiniBannerImg');
+      if (mini) mini.style.objectPosition = val;
     } else {
       S.commissions[posDrag.i][posDrag.key] = val;
     }

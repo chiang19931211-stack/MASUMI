@@ -179,20 +179,20 @@ a { color: inherit; text-decoration: none; }
 }
 .social-circles svg { width: 22px; height: 22px; }
 
-/* 中間淺灰舞台＋上下滿版橫幅（依設計稿緊貼上下深灰條，不被 CD 遮擋主角且後台可自訂裁切位置） */
+/* 中間舞台（深灰底與上下一體，橫幅僅從 CD 後方右側延伸，絕不超出 CD 左側） */
 .stage-band {
   position: relative;
   flex: 1;
-  background: var(--stage);
+  background: var(--dark);
   overflow: hidden;
 }
 .banner-stage {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 41%;
+  left: 34%;
   right: 0;
-  background: #2C2F33;
+  background: var(--stage);
   overflow: hidden;
   isolation: isolate;
 }
