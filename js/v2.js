@@ -109,14 +109,17 @@
     openKey = null;
   });
 
-  /* ---- CD 右側橫幅＋電視機雜訊閃爍＋自訂裁切位置 ---- */
+  /* ---- CD 右側橫幅＋電視機雜訊閃爍＋自訂裁切位置與縮放 ---- */
   const bannerEl = $('#banner');
   const noiseLevel = b.noise || 'medium';
   bannerEl.dataset.noise = noiseLevel;
   if (b.image) {
     const img = $('#bannerImg');
+    const bPos = b.pos || '50% 50%';
     img.src = assetUrl(b.image);
-    img.style.objectPosition = b.pos || '50% 50%';
+    img.style.objectPosition = bPos;
+    img.style.transformOrigin = bPos;
+    img.style.scale = String(Number(b.scale || 1));
   }
 
   function startTvNoise() {
@@ -159,11 +162,14 @@
   /* ---- 第二頁：曲目風格委託卡片＋隨游標移動的橘色進度條 ---- */
   const C = D.commissions || [];
   const grid = $('#menuGrid');
-  grid.innerHTML = C.map((c, i) => `
+  grid.innerHTML = C.map((c, i) => {
+    const cPos = c.coverPos || '50% 50%';
+    const cScale = Number(c.coverScale || 1);
+    return `
     <article class="t-item" tabindex="0" data-i="${i}">
       <div class="t-label">${esc(c.title)}</div>
       <div class="t-card">
-        <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" style="object-position:${esc(c.coverPos || '50% 50%')}" />
+        <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" style="object-position:${esc(cPos)};transform-origin:${esc(cPos)};scale:${cScale}" />
         <span class="t-num">${pad(i + 1)}</span>
         <span class="t-play">PLAY</span>
       </div>
@@ -171,7 +177,8 @@
         <span class="trk-tag">TRK ${pad(i + 1)}</span>
         <span>${esc(c.price || '—')}</span>
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 
   const playerTrack = document.querySelector('.player-track');
   const playerFill = $('#playerFill');
@@ -205,9 +212,10 @@
     const c = C[i]; if (!c) return;
     const ex = c.examples || [];
     const mPos = c.modalPos || c.coverPos || '50% 50%';
+    const mScale = Number(c.modalScale || c.coverScale || 1);
     $('#cmBody').innerHTML = `
       <div class="cm-cover">
-        <img src="${esc(assetUrl(c.cover))}" alt="" style="object-position:${esc(mPos)}" />
+        <img src="${esc(assetUrl(c.cover))}" alt="" style="object-position:${esc(mPos)};transform-origin:${esc(mPos)};scale:${mScale}" />
         <span class="t-num">${pad(i + 1)}</span>
       </div>
       <div class="cm-info">

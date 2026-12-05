@@ -275,19 +275,23 @@
         </div>
       </div>`],
 
-    banner: ['首頁橫幅', () => `
+    banner: ['首頁橫幅', () => {
+      const bPos = S.banner.pos || '50% 50%';
+      const bScale = Number(S.banner.scale || 1);
+      return `
       <div class="card"><h3>首頁大型橫幅圖</h3>
-        <p class="hint">左側拖曳調整裁切位置，右側可即時預覽 V2 前台實際呈現效果（含 CD 圓弧與右側亮橘條位置）。</p>
+        <p class="hint">左側可自由拖曳與放大縮放（滑桿或滾輪），右側會即時預覽 V2 前台實際呈現效果。</p>
         <div class="banner-editor">
           <div class="pos-wrap">
-            <label style="font-size:12.5px;color:var(--granite);font-weight:500">1. 拖曳調整橫幅裁切位置</label>
+            <label style="font-size:12.5px;color:var(--granite);font-weight:500">1. 拖曳位置與縮放橫幅</label>
             <div class="pos-stage banner-ratio" data-banner-pos="1">
-              ${S.banner.image ? `<img src="${esc(imgSrc(S.banner.image))}" alt="" style="object-position:${esc(S.banner.pos || '50% 50%')}" />` : ''}
-              <span class="pos-badge">${S.banner.image ? '拖曳調整裁切 · ' + esc(S.banner.pos || '50% 50%') : '尚未上傳橫幅圖'}</span>
+              ${S.banner.image ? `<img src="${esc(imgSrc(S.banner.image))}" alt="" style="object-position:${esc(bPos)};transform-origin:${esc(bPos)};scale:${bScale}" />` : ''}
+              <span class="pos-badge">${S.banner.image ? `拖曳 / 滾輪縮放 · ${esc(bPos)} · ${Math.round(bScale * 100)}%` : '尚未上傳橫幅圖'}</span>
             </div>
+            ${S.banner.image ? `<div class="pos-zoom"><span>縮放</span><input type="range" min="1" max="2.5" step="0.02" value="${bScale}" data-zoom-banner="1" /><span class="zoom-val">${Math.round(bScale * 100)}%</span></div>` : ''}
             <div class="pos-actions">
               <button type="button" class="btn ghost sm" data-img="banner.image">上傳 / 更換圖片</button>
-              ${S.banner.image ? `<button type="button" class="btn ghost sm" data-act="banner-pos-reset">置中</button>` : ''}
+              ${S.banner.image ? `<button type="button" class="btn ghost sm" data-act="banner-pos-reset">重設</button>` : ''}
               ${S.banner.image ? `<button type="button" class="btn danger sm" data-clear="banner.image">移除</button>` : ''}
             </div>
           </div>
@@ -295,13 +299,13 @@
             <label>2. 前台實際呈現即時預覽（V2 CD 播放器版）</label>
             <div class="v2-mini" aria-hidden="true">
               <div class="v2-mini-banner">
-                ${S.banner.image ? `<img id="v2MiniBannerImg" src="${esc(imgSrc(S.banner.image))}" alt="" style="object-position:${esc(S.banner.pos || '50% 50%')}" />` : ''}
+                ${S.banner.image ? `<img id="v2MiniBannerImg" src="${esc(imgSrc(S.banner.image))}" alt="" style="object-position:${esc(bPos)};transform-origin:${esc(bPos)};scale:${bScale}" />` : ''}
               </div>
               <div class="v2-mini-cd"></div>
               <div class="v2-mini-dock"></div>
               <div class="v2-mini-ribbon"></div>
             </div>
-            <p class="hint" style="margin:0">拖曳左側圖片時，這裡會即時同步顯示 CD 與亮橘條遮擋後的實際構圖。</p>
+            <p class="hint" style="margin:0">拖曳或放大左側圖片時，這裡會即時同步顯示 CD 與亮橘條壓過後的實際構圖。</p>
           </div>
         </div>
         <div class="grid2">
@@ -310,7 +314,8 @@
           </select></div>
           ${field('年份（顯示於品牌標記與頁尾）', 'banner.year', 'text', '2026')}
         </div>
-      </div>`],
+      </div>`;
+    }],
 
     socials: ['社群連結', () => `
       <div class="card"><h3>社群連結 <button class="btn ghost sm" data-act="add-social">＋ 新增</button></h3>
@@ -342,25 +347,28 @@
       ${S.commissions.map((c, i) => {
         const pt = c._posTab === 'modal' ? 'modal' : 'cover';
         const curPos = pt === 'modal' ? (c.modalPos || c.coverPos || '50% 50%') : (c.coverPos || '50% 50%');
+        const curScale = Number(pt === 'modal' ? (c.modalScale || c.coverScale || 1) : (c.coverScale || 1));
+        const sKey = pt === 'modal' ? 'modalScale' : 'coverScale';
         return `<details class="item" ${c._open ? 'open' : ''} data-open="${i}">
         <summary><span class="num">${pad(i + 1)}</span><span class="thumb" style="background-image:url('${esc(imgSrc(c.cover))}');background-position:${esc(c.coverPos || '50% 50%')}"></span>
           <span class="t">${esc(c.title) || '(未命名)'}<small>${esc(c.en)} · ${esc(c.price)}</small></span>${ops('commissions', i, S.commissions.length)}</summary>
         <div class="body">
           <div class="pos-wrap">
-            <label style="font-size:12.5px;color:var(--granite);font-weight:500">封面與側欄位置（拖曳圖片調整）</label>
+            <label style="font-size:12.5px;color:var(--granite);font-weight:500">封面與側欄（可拖曳與縮放）</label>
             <div class="pos-tabs">
               <button type="button" class="${pt === 'cover' ? 'on' : ''}" data-act="pos-tab" data-i="${i}" data-pt="cover">卡片封面</button>
               <button type="button" class="${pt === 'modal' ? 'on' : ''}" data-act="pos-tab" data-i="${i}" data-pt="modal">點開側欄</button>
             </div>
-            <div class="pos-stage ${pt === 'modal' ? 'modal-ratio' : ''}" data-pos-i="${i}" data-pos-key="${pt === 'modal' ? 'modalPos' : 'coverPos'}">
-              ${c.cover ? `<img src="${esc(imgSrc(c.cover))}" alt="" style="object-position:${esc(curPos)}" />` : ''}
+            <div class="pos-stage ${pt === 'modal' ? 'modal-ratio' : ''}" data-pos-i="${i}" data-pos-key="${pt === 'modal' ? 'modalPos' : 'coverPos'}" data-scale-key="${sKey}">
+              ${c.cover ? `<img src="${esc(imgSrc(c.cover))}" alt="" style="object-position:${esc(curPos)};transform-origin:${esc(curPos)};scale:${curScale}" />` : ''}
               ${c.cover ? `<span class="pos-overlay-num">${pad(i + 1)}</span>` : ''}
               ${c.cover && pt === 'cover' ? `<span class="pos-overlay-play">PLAY</span>` : ''}
-              <span class="pos-badge">${c.cover ? '拖曳調整 · ' + esc(curPos) : '尚未上傳圖片'}</span>
+              <span class="pos-badge">${c.cover ? `${esc(curPos)} · ${Math.round(curScale * 100)}%` : '尚未上傳圖片'}</span>
             </div>
+            ${c.cover ? `<div class="pos-zoom"><span>縮放</span><input type="range" min="1" max="2.5" step="0.02" value="${curScale}" data-zoom-i="${i}" data-scale-key="${sKey}" /><span class="zoom-val">${Math.round(curScale * 100)}%</span></div>` : ''}
             <div class="pos-actions">
               <button type="button" class="btn ghost sm" data-img="commissions.${i}.cover">上傳 / 更換圖片</button>
-              ${c.cover ? `<button type="button" class="btn ghost sm" data-act="pos-reset" data-i="${i}" data-pt="${pt}">置中</button>` : ''}
+              ${c.cover ? `<button type="button" class="btn ghost sm" data-act="pos-reset" data-i="${i}" data-pt="${pt}">重設</button>` : ''}
               ${c.cover ? `<button type="button" class="btn danger sm" data-clear="commissions.${i}.cover">移除</button>` : ''}
             </div>
           </div>
@@ -407,8 +415,48 @@
   }
 
   /* ---------- 事件 ---------- */
+  function applyStageVisual(wrap, pos, scale, isBanner) {
+    const img = wrap.querySelector('.pos-stage img');
+    if (img) {
+      img.style.objectPosition = pos;
+      img.style.transformOrigin = pos;
+      img.style.scale = String(scale);
+    }
+    const badge = wrap.querySelector('.pos-badge');
+    if (badge) badge.textContent = isBanner ? `拖曳 / 滾輪縮放 · ${pos} · ${Math.round(scale * 100)}%` : `${pos} · ${Math.round(scale * 100)}%`;
+    const zVal = wrap.querySelector('.zoom-val');
+    if (zVal) zVal.textContent = Math.round(scale * 100) + '%';
+    const range = wrap.querySelector('input[type="range"]');
+    if (range) range.value = String(scale);
+    if (isBanner) {
+      const mini = $('#v2MiniBannerImg');
+      if (mini) {
+        mini.style.objectPosition = pos;
+        mini.style.transformOrigin = pos;
+        mini.style.scale = String(scale);
+      }
+    }
+  }
+
   panel.addEventListener('input', e => {
     const el = e.target;
+    if (el.dataset.zoomBanner) {
+      const s = Math.max(1, Math.min(2.5, parseFloat(el.value) || 1));
+      S.banner.scale = Number(s.toFixed(2));
+      applyStageVisual(el.closest('.pos-wrap'), S.banner.pos || '50% 50%', S.banner.scale, true);
+      setDirty(true);
+      return;
+    }
+    if (el.dataset.zoomI !== undefined) {
+      const i = +el.dataset.zoomI, sKey = el.dataset.scaleKey;
+      const pKey = sKey === 'modalScale' ? 'modalPos' : 'coverPos';
+      const s = Math.max(1, Math.min(2.5, parseFloat(el.value) || 1));
+      S.commissions[i][sKey] = Number(s.toFixed(2));
+      const pos = S.commissions[i][pKey] || S.commissions[i].coverPos || '50% 50%';
+      applyStageVisual(el.closest('.pos-wrap'), pos, S.commissions[i][sKey], false);
+      setDirty(true);
+      return;
+    }
     if (el.dataset.path) { set(el.dataset.path, el.value); setDirty(true); }
     else if (el.dataset.lines) { set(el.dataset.lines, el.value.split('\n').map(s => s.trim()).filter(Boolean)); setDirty(true); }
   });
@@ -463,6 +511,7 @@
       }
       case 'banner-pos-reset': {
         S.banner.pos = '50% 50%';
+        S.banner.scale = 1;
         break;
       }
       case 'pos-tab': {
@@ -472,7 +521,9 @@
       }
       case 'pos-reset': {
         const key = el.dataset.pt === 'modal' ? 'modalPos' : 'coverPos';
+        const sKey = el.dataset.pt === 'modal' ? 'modalScale' : 'coverScale';
         S.commissions[i][key] = '50% 50%';
+        S.commissions[i][sKey] = 1;
         S.commissions[i]._open = true;
         break;
       }
@@ -532,25 +583,46 @@
     const nx = Math.max(0, Math.min(100, Math.round(posDrag.sx - dx)));
     const ny = Math.max(0, Math.min(100, Math.round(posDrag.sy - dy)));
     const val = `${nx}% ${ny}%`;
+    const wrap = posDrag.st.closest('.pos-wrap');
     if (posDrag.isBanner) {
       S.banner.pos = val;
-      const mini = $('#v2MiniBannerImg');
-      if (mini) mini.style.objectPosition = val;
+      applyStageVisual(wrap, val, Number(S.banner.scale || 1), true);
     } else {
       S.commissions[posDrag.i][posDrag.key] = val;
-    }
-    const img = posDrag.st.querySelector('img');
-    if (img) img.style.objectPosition = val;
-    const badge = posDrag.st.querySelector('.pos-badge');
-    if (badge) badge.textContent = (posDrag.isBanner ? '拖曳調整裁切 · ' : '拖曳調整 · ') + val;
-    if (!posDrag.isBanner && posDrag.key === 'coverPos') {
-      const thumb = posDrag.st.closest('details.item')?.querySelector('summary .thumb');
-      if (thumb) thumb.style.backgroundPosition = val;
+      const sKey = posDrag.key === 'modalPos' ? 'modalScale' : 'coverScale';
+      const sc = Number(S.commissions[posDrag.i][sKey] || S.commissions[posDrag.i].coverScale || 1);
+      applyStageVisual(wrap, val, sc, false);
+      if (posDrag.key === 'coverPos') {
+        const thumb = posDrag.st.closest('details.item')?.querySelector('summary .thumb');
+        if (thumb) thumb.style.backgroundPosition = val;
+      }
     }
     setDirty(true);
   });
   panel.addEventListener('pointerup', () => { posDrag = null; });
   panel.addEventListener('pointercancel', () => { posDrag = null; });
+  panel.addEventListener('wheel', e => {
+    const st = e.target.closest('.pos-stage');
+    if (!st) return;
+    e.preventDefault();
+    const step = e.deltaY < 0 ? 0.08 : -0.08;
+    const wrap = st.closest('.pos-wrap');
+    if (st.dataset.bannerPos) {
+      if (!S.banner.image) return;
+      const next = Math.max(1, Math.min(2.5, Number(S.banner.scale || 1) + step));
+      S.banner.scale = Number(next.toFixed(2));
+      applyStageVisual(wrap, S.banner.pos || '50% 50%', S.banner.scale, true);
+    } else {
+      const i = +st.dataset.posI, sKey = st.dataset.scaleKey, pKey = st.dataset.posKey;
+      const c = S.commissions[i];
+      if (!c || !c.cover) return;
+      const cur = Number(c[sKey] || c.coverScale || 1);
+      const next = Math.max(1, Math.min(2.5, cur + step));
+      c[sKey] = Number(next.toFixed(2));
+      applyStageVisual(wrap, c[pKey] || c.coverPos || '50% 50%', c[sKey], false);
+    }
+    setDirty(true);
+  }, { passive: false });
 
   document.querySelectorAll('.nav [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; window.scrollTo(0, 0); render(); });
 

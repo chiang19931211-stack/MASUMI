@@ -76,8 +76,11 @@
   bannerEl.dataset.noise = noiseLevel;
   if (b.image) {
     const bi = $('#bannerImg');
+    const bPos = b.pos || '50% 50%';
     bi.src = assetUrl(b.image);
-    bi.style.objectPosition = b.pos || '50% 50%';
+    bi.style.objectPosition = bPos;
+    bi.style.transformOrigin = bPos;
+    bi.style.scale = String(Number(b.scale || 1));
   }
 
   function startTvNoise() {
@@ -119,16 +122,20 @@
 
   /* ---- 第二頁：委託項目卡片（數字與英文反白） ---- */
   const C = D.commissions || [];
-  $('#menuGrid').innerHTML = C.map((c, i) => `
+  $('#menuGrid').innerHTML = C.map((c, i) => {
+    const cPos = c.coverPos || '50% 50%';
+    const cScale = Number(c.coverScale || 1);
+    return `
     <article class="c-card" tabindex="0" data-i="${i}">
-      <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" style="object-position:${esc(c.coverPos || '50% 50%')}" />
+      <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" style="object-position:${esc(cPos)};transform-origin:${esc(cPos)};scale:${cScale}" />
       <span class="c-num">${pad(i + 1)}</span>
       <div class="c-foot">
         <div class="c-title">${esc(c.title)}</div>
         ${c.price ? `<div class="c-price">${esc(c.price)}</div>` : ''}
         <span class="c-more">VIEW MORE</span>
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 
   /* ---- 詳情 Modal ---- */
   const modal = $('#cModal');
@@ -136,9 +143,10 @@
     const c = C[i]; if (!c) return;
     const ex = c.examples || [];
     const mPos = c.modalPos || c.coverPos || '50% 50%';
+    const mScale = Number(c.modalScale || c.coverScale || 1);
     $('#cmBody').innerHTML = `
       <div class="cm-cover">
-        <img src="${esc(assetUrl(c.cover))}" alt="" style="object-position:${esc(mPos)}" />
+        <img src="${esc(assetUrl(c.cover))}" alt="" style="object-position:${esc(mPos)};transform-origin:${esc(mPos)};scale:${mScale}" />
         <span class="c-num">${pad(i + 1)}</span>
       </div>
       <div class="cm-info">

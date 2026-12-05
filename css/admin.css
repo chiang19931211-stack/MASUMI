@@ -156,6 +156,11 @@ details.item .body { padding: 20px 24px; display: grid; grid-template-columns: 2
 }
 .pos-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .pos-actions .btn { flex: 1; }
+.pos-zoom {
+  display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--granite);
+}
+.pos-zoom input[type=range] { flex: 1; accent-color: var(--slate); }
+.pos-zoom span:last-child { min-width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
 
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
 .ex { position: relative; aspect-ratio: 1; border-radius: 8px; background: var(--silver) center/cover; }
