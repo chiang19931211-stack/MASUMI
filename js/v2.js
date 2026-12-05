@@ -109,11 +109,15 @@
     openKey = null;
   });
 
-  /* ---- CD 右側橫幅＋電視機雜訊閃爍 ---- */
+  /* ---- CD 右側橫幅＋電視機雜訊閃爍＋自訂裁切位置 ---- */
   const bannerEl = $('#banner');
   const noiseLevel = b.noise || 'medium';
   bannerEl.dataset.noise = noiseLevel;
-  if (b.image) $('#bannerImg').src = assetUrl(b.image);
+  if (b.image) {
+    const img = $('#bannerImg');
+    img.src = assetUrl(b.image);
+    img.style.objectPosition = b.pos || '50% 50%';
+  }
 
   function startTvNoise() {
     if (noiseLevel === 'off') return;

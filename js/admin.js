@@ -277,8 +277,18 @@
 
     banner: ['首頁橫幅', () => `
       <div class="card"><h3>首頁大型橫幅圖</h3>
-        <p class="hint">顯示於網站最上方的大型橫幅（建議 16:7 或 21:9 寬比例），可搭配復古電視機雪花雜訊與掃描線效果。</p>
-        ${imgField('橫幅圖片', 'banner.image', 'wide')}
+        <p class="hint">顯示於網站上方的大型橫幅，可搭配復古電視機雪花雜訊與掃描線效果。可直接拖曳下方預覽圖自由調整裁切顯示位置。</p>
+        <div class="pos-wrap" style="margin-bottom:16px">
+          <div class="pos-stage banner-ratio" data-banner-pos="1">
+            ${S.banner.image ? `<img src="${esc(imgSrc(S.banner.image))}" alt="" style="object-position:${esc(S.banner.pos || '50% 50%')}" />` : ''}
+            <span class="pos-badge">${S.banner.image ? '拖曳調整裁切 · ' + esc(S.banner.pos || '50% 50%') : '尚未上傳橫幅圖'}</span>
+          </div>
+          <div class="pos-actions" style="max-width:460px">
+            <button type="button" class="btn ghost sm" data-img="banner.image">上傳 / 更換圖片</button>
+            ${S.banner.image ? `<button type="button" class="btn ghost sm" data-act="banner-pos-reset">置中</button>` : ''}
+            ${S.banner.image ? `<button type="button" class="btn danger sm" data-clear="banner.image">移除</button>` : ''}
+          </div>
+        </div>
         <div class="grid2">
           <div class="field"><label>電視機雜訊效果</label><select data-path="banner.noise">
             ${[['off', '關閉'], ['low', '輕微'], ['medium', '標準（推薦）'], ['high', '強烈']].map(([v, t]) => `<option value="${v}" ${(S.banner.noise || 'medium') === v ? 'selected' : ''}>${t}</option>`).join('')}
@@ -434,6 +444,10 @@
         if (S.profile.avatar) openCropper(imgSrc(S.profile.avatar));
         return;
       }
+      case 'banner-pos-reset': {
+        S.banner.pos = '50% 50%';
+        break;
+      }
       case 'pos-tab': {
         S.commissions[i]._posTab = el.dataset.pt;
         S.commissions[i]._open = true;
@@ -481,6 +495,13 @@
   panel.addEventListener('pointerdown', e => {
     const st = e.target.closest('.pos-stage');
     if (!st) return;
+    if (st.dataset.bannerPos) {
+      if (!S.banner.image) return;
+      const [sx, sy] = parsePos(S.banner.pos || '50% 50%');
+      posDrag = { st, isBanner: true, startX: e.clientX, startY: e.clientY, sx, sy, w: st.clientWidth || 400, h: st.clientHeight || 225 };
+      st.setPointerCapture(e.pointerId);
+      return;
+    }
     const i = +st.dataset.posI, key = st.dataset.posKey, c = S.commissions[i];
     if (!c || !c.cover) return;
     const [sx, sy] = parsePos(c[key] || c.coverPos || '50% 50%');
@@ -494,12 +515,16 @@
     const nx = Math.max(0, Math.min(100, Math.round(posDrag.sx - dx)));
     const ny = Math.max(0, Math.min(100, Math.round(posDrag.sy - dy)));
     const val = `${nx}% ${ny}%`;
-    S.commissions[posDrag.i][posDrag.key] = val;
+    if (posDrag.isBanner) {
+      S.banner.pos = val;
+    } else {
+      S.commissions[posDrag.i][posDrag.key] = val;
+    }
     const img = posDrag.st.querySelector('img');
     if (img) img.style.objectPosition = val;
     const badge = posDrag.st.querySelector('.pos-badge');
-    if (badge) badge.textContent = '拖曳調整 · ' + val;
-    if (posDrag.key === 'coverPos') {
+    if (badge) badge.textContent = (posDrag.isBanner ? '拖曳調整裁切 · ' : '拖曳調整 · ') + val;
+    if (!posDrag.isBanner && posDrag.key === 'coverPos') {
       const thumb = posDrag.st.closest('details.item')?.querySelector('summary .thumb');
       if (thumb) thumb.style.backgroundPosition = val;
     }

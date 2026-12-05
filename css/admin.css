@@ -107,6 +107,7 @@ details.item .body { padding: 20px 24px; display: grid; grid-template-columns: 2
   background: var(--silver); border: 1px solid #ccc; cursor: grab; touch-action: none; user-select: none;
 }
 .pos-stage.modal-ratio { aspect-ratio: 3 / 4.6; }
+.pos-stage.banner-ratio { aspect-ratio: 16 / 9; max-width: 460px; }
 .pos-stage:active { cursor: grabbing; }
 .pos-stage img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
 .pos-badge {

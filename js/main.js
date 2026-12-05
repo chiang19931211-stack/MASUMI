@@ -74,7 +74,11 @@
   const bannerEl = $('#banner');
   const noiseLevel = b.noise || 'medium';
   bannerEl.dataset.noise = noiseLevel;
-  if (b.image) $('#bannerImg').src = assetUrl(b.image);
+  if (b.image) {
+    const bi = $('#bannerImg');
+    bi.src = assetUrl(b.image);
+    bi.style.objectPosition = b.pos || '50% 50%';
+  }
 
   function startTvNoise() {
     if (noiseLevel === 'off') return;
