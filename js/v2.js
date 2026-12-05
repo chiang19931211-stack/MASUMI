@@ -280,7 +280,7 @@
             <button type="button" class="lb-btn" data-mp="prev" ${mpList.length < 2 ? 'disabled' : ''} aria-label="上一張" title="上一張">
               <svg viewBox="0 0 28 20" fill="currentColor"><path d="M13.6 3.2a1.2 1.2 0 00-1.9-.98L2.6 9.02a1.2 1.2 0 000 1.96l9.1 6.8a1.2 1.2 0 001.9-.98V3.2zm12.8 0a1.2 1.2 0 00-1.9-.98l-9.1 6.8a1.2 1.2 0 000 1.96l9.1 6.8a1.2 1.2 0 001.9-.98V3.2z"/></svg>
             </button>
-            <button type="button" class="lb-btn lb-play" data-mp="toggle" ${mpList.length < 2 ? 'disabled' : ''} aria-label="自動播放 / 暫停" title="自動播放（每張約 3.5 秒）">
+            <button type="button" class="lb-btn lb-play" data-mp="toggle" ${mpList.length < 2 ? 'disabled' : ''} aria-label="自動播放 / 暫停" title="自動播放（每 2 秒換一張）">
               <svg id="mpPlayIcon" viewBox="0 0 24 24" fill="currentColor">${PLAY_SVG}</svg>
             </button>
             <button type="button" class="lb-btn" data-mp="next" ${mpList.length < 2 ? 'disabled' : ''} aria-label="下一張" title="下一張">
@@ -378,7 +378,7 @@
         const ico = $('#mpPlayIcon');
         if (ico) ico.innerHTML = PAUSE_SVG;
         e.target.closest('[data-mp]')?.classList.add('playing');
-        mpTimer = setInterval(() => stepMp(1), 3500);
+        mpTimer = setInterval(() => stepMp(1), 2000);
       }
     }
   });
