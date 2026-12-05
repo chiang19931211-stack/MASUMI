@@ -99,6 +99,7 @@
       ? items.map(n => `<li>${formatRichText(n)}</li>`).join('')
       : `<li style="color:#9ea4ab">${cfg.empty}</li>`;
     drawer.hidden = false;
+    syncBannerToDock();
   }
 
   document.querySelectorAll('.dock-btn').forEach(btn => {
@@ -498,12 +499,12 @@
     banner.style.left = `${leftPx.toFixed(1)}px`;
     if (topBand) topBand.style.height = `${Math.max(88, topPx).toFixed(1)}px`;
 
-    // 資訊框水平置中於「CD 最右緣」與「橘條最左緣」之間，垂直居中於橫幅內（長型不遮擋 CD 與橘條）
-    const safeLeft = (cR.right - pR.left) + 22;
-    const safeRight = (rR.left - pR.left) - 22;
-    const availW = Math.max(280, safeRight - safeLeft);
-    const boxW = Math.min(availW, 880);
-    const boxLeft = safeLeft + (availW - boxW) / 2;
+    // 資訊框水平置中於「CD 最右緣」與「橘條最左緣」之間，垂直居中於橫幅內（永不超出橘條）
+    const safeLeft = (cR.right - pR.left) + 20;
+    const safeRight = (rR.left - pR.left) - 20;
+    const rawW = safeRight - safeLeft;
+    const boxW = rawW >= 260 ? Math.min(rawW, 880) : Math.max(260, safeRight - 360);
+    const boxLeft = rawW >= 260 ? safeLeft + (rawW - boxW) / 2 : Math.max(20, safeRight - boxW);
     const padY = 18;
     drawer.style.left = `${boxLeft.toFixed(1)}px`;
     drawer.style.width = `${boxW.toFixed(1)}px`;
