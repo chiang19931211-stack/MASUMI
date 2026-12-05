@@ -170,7 +170,6 @@
       <div class="t-label">${esc(c.title)}</div>
       <div class="t-card">
         <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" style="object-position:${esc(cPos)};transform-origin:${esc(cPos)};scale:${cScale}" />
-        <span class="t-num">${pad(i + 1)}</span>
         <span class="t-play">PLAY</span>
       </div>
       <div class="t-track-price">
@@ -216,7 +215,6 @@
     $('#cmBody').innerHTML = `
       <div class="cm-cover">
         <img src="${esc(assetUrl(c.cover))}" alt="" style="object-position:${esc(mPos)};transform-origin:${esc(mPos)};scale:${mScale}" />
-        <span class="t-num">${pad(i + 1)}</span>
       </div>
       <div class="cm-info">
         <h3>${esc(c.title)}</h3>
@@ -235,19 +233,76 @@
   grid.addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('.t-item'); if (c) openC(+c.dataset.i); } });
   modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeC(); });
 
-  /* ---- 燈箱（播放器上一首／下一首 icon） ---- */
-  const lb = $('#lightbox'); let L = [], li = 0;
-  function showLB() {
-    const w = L[li]; $('#lbImg').src = assetUrl(w.image);
-    $('#lbCap').textContent = `${w.title || ''}  (${pad(li + 1)} / ${pad(L.length)})`;
-    lb.querySelectorAll('.nav').forEach(n => n.hidden = L.length < 2);
+  /* ---- 音樂播放器風格預覽燈箱 ---- */
+  const lb = $('#lightbox');
+  const lbImg = $('#lbImg');
+  const lbCap = $('#lbCap');
+  const lbCounter = $('#lbCounter');
+  const lbProgress = $('#lbProgress');
+  const lbFill = $('#lbProgressFill');
+  const lbPlayIcon = $('#lbPlayIcon');
+  const lbZoom = $('#lbZoom');
+  const PLAY_SVG = '<path d="M6.5 4.8a1.3 1.3 0 012-.1l11.2 7.2a1.3 1.3 0 010 2.2L8.5 21.3a1.3 1.3 0 01-2-1.1V4.8z"/>';
+  const PAUSE_SVG = '<rect x="5" y="4" width="5" height="16" rx="1.4"/><rect x="14" y="4" width="5" height="16" rx="1.4"/>';
+
+  let L = [], li = 0, playTimer = null;
+
+  function stopAutoPlay() {
+    if (playTimer) { clearInterval(playTimer); playTimer = null; }
+    if (lbPlayIcon) lbPlayIcon.innerHTML = PLAY_SVG;
   }
-  function openLB(list, i) { L = list; li = i; showLB(); lb.hidden = false; document.body.style.overflow = 'hidden'; }
-  function closeLB() { lb.hidden = true; if (modal.hidden) document.body.style.overflow = ''; }
+  function toggleAutoPlay() {
+    if (L.length < 2) return;
+    if (playTimer) {
+      stopAutoPlay();
+    } else {
+      if (lbPlayIcon) lbPlayIcon.innerHTML = PAUSE_SVG;
+      playTimer = setInterval(() => step(1), 3000);
+    }
+  }
+  function showLB() {
+    const w = L[li];
+    lbImg.src = assetUrl(w.image);
+    lbImg.style.scale = '1';
+    if (lbZoom) lbZoom.value = '1';
+    lbCap.textContent = w.title || 'COMMISSION';
+    lbCounter.textContent = `${pad(li + 1)} / ${pad(L.length)}`;
+    const pct = L.length ? ((li + 1) / L.length) * 100 : 100;
+    lbFill.style.width = `${pct.toFixed(1)}%`;
+    lb.querySelectorAll('[data-lb="prev"],[data-lb="next"]').forEach(n => n.disabled = L.length < 2);
+  }
+  function openLB(list, i) {
+    L = list; li = i;
+    stopAutoPlay();
+    lbImg.classList.remove('cover-fit');
+    showLB();
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB() {
+    stopAutoPlay();
+    lb.hidden = true;
+    if (modal.hidden) document.body.style.overflow = '';
+  }
   const step = d => { li = (li + d + L.length) % L.length; showLB(); };
+
   lb.addEventListener('click', e => {
     const a = e.target.closest('[data-lb]')?.dataset.lb;
-    if (a === 'close' || e.target === lb) closeLB(); else if (a === 'prev') step(-1); else if (a === 'next') step(1);
+    if (a === 'close') closeLB();
+    else if (a === 'prev') { stopAutoPlay(); step(-1); }
+    else if (a === 'next') { stopAutoPlay(); step(1); }
+    else if (a === 'toggle') toggleAutoPlay();
+    else if (a === 'fit') lbImg.classList.toggle('cover-fit');
+  });
+  lbProgress?.addEventListener('click', e => {
+    if (L.length < 2) return;
+    const r = lbProgress.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
+    li = Math.floor(ratio * L.length);
+    showLB();
+  });
+  lbZoom?.addEventListener('input', () => {
+    lbImg.style.scale = lbZoom.value;
   });
   document.addEventListener('keydown', e => {
     if (!lb.hidden) { if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); }

@@ -361,7 +361,6 @@
             </div>
             <div class="pos-stage ${pt === 'modal' ? 'modal-ratio' : ''}" data-pos-i="${i}" data-pos-key="${pt === 'modal' ? 'modalPos' : 'coverPos'}" data-scale-key="${sKey}">
               ${c.cover ? `<img src="${esc(imgSrc(c.cover))}" alt="" style="object-position:${esc(curPos)};transform-origin:${esc(curPos)};scale:${curScale}" />` : ''}
-              ${c.cover ? `<span class="pos-overlay-num">${pad(i + 1)}</span>` : ''}
               ${c.cover && pt === 'cover' ? `<span class="pos-overlay-play">PLAY</span>` : ''}
               <span class="pos-badge">${c.cover ? `${esc(curPos)} · ${Math.round(curScale * 100)}%` : '尚未上傳圖片'}</span>
             </div>
