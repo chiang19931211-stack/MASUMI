@@ -205,35 +205,142 @@
   requestAnimationFrame(() => moveProgressTo(0));
   window.addEventListener('resize', () => moveProgressTo(activeTrackIdx));
 
-  /* ---- 詳情 Modal ---- */
+  /* ---- 大型半透明深灰音樂播放介面（詳情 Modal） ---- */
   const modal = $('#cModal');
+  const PLAY_SVG = '<path d="M6.5 4.8a1.3 1.3 0 012-.1l11.2 7.2a1.3 1.3 0 010 2.2L8.5 21.3a1.3 1.3 0 01-2-1.1V4.8z"/>';
+  const PAUSE_SVG = '<rect x="5" y="4" width="5" height="16" rx="1.4"/><rect x="14" y="4" width="5" height="16" rx="1.4"/>';
+  let mpList = [], mpIdx = 0, mpTimer = null, mpTitle = '';
+
+  function stopMpPlay() {
+    if (mpTimer) { clearInterval(mpTimer); mpTimer = null; }
+    const ico = $('#mpPlayIcon');
+    if (ico) ico.innerHTML = PLAY_SVG;
+  }
+  function updateMpStage() {
+    const img = $('#mpMainImg');
+    const cnt = $('#mpCounter');
+    const fill = $('#mpFill');
+    const zoom = $('#mpZoom');
+    if (!img || !mpList.length) return;
+    img.src = assetUrl(mpList[mpIdx]);
+    img.style.scale = '1';
+    if (zoom) zoom.value = '1';
+    if (cnt) cnt.textContent = `${pad(mpIdx + 1)} / ${pad(mpList.length)}`;
+    if (fill) fill.style.width = `${(((mpIdx + 1) / mpList.length) * 100).toFixed(1)}%`;
+    $('#cmBody').querySelectorAll('.mp-thumb').forEach((b, k) => b.classList.toggle('on', k === mpIdx));
+  }
+  function stepMp(d) {
+    if (!mpList.length) return;
+    mpIdx = (mpIdx + d + mpList.length) % mpList.length;
+    updateMpStage();
+  }
+
   function openC(i) {
     const c = C[i]; if (!c) return;
-    const ex = c.examples || [];
-    const mPos = c.modalPos || c.coverPos || '50% 50%';
-    const mScale = Number(c.modalScale || c.coverScale || 1);
+    stopMpPlay();
+    mpTitle = c.title || '';
+    mpList = (c.examples && c.examples.length) ? c.examples : (c.cover ? [c.cover] : []);
+    mpIdx = 0;
+    const aPos = c.coverPos || '50% 50%';
+    const aScale = Number(c.coverScale || 1);
+
     $('#cmBody').innerHTML = `
-      <div class="cm-cover">
-        <img src="${esc(assetUrl(c.cover))}" alt="" style="object-position:${esc(mPos)};transform-origin:${esc(mPos)};scale:${mScale}" />
+      <div class="mp-left">
+        <div class="mp-stage" id="mpStage" title="點擊檢視大圖">
+          <img id="mpMainImg" src="${esc(assetUrl(mpList[0] || ''))}" alt="${esc(c.title)}" />
+        </div>
+        <div class="mp-bar-meta">
+          <span>${esc(brandEn)}'S COMMISSION</span>
+          <span id="mpCounter">01 / ${pad(mpList.length || 1)}</span>
+        </div>
+        <div class="mp-progress" id="mpProgress" title="點擊切換範例">
+          <div class="mp-progress-fill" id="mpFill"></div>
+        </div>
+        <div class="mp-controls">
+          <span aria-hidden="true"></span>
+          <div class="mp-transport">
+            <button type="button" class="lb-btn" data-mp="prev" ${mpList.length < 2 ? 'disabled' : ''} aria-label="上一張">
+              <svg viewBox="0 0 28 20" fill="currentColor"><path d="M13.6 3.2a1.2 1.2 0 00-1.9-.98L2.6 9.02a1.2 1.2 0 000 1.96l9.1 6.8a1.2 1.2 0 001.9-.98V3.2zm12.8 0a1.2 1.2 0 00-1.9-.98l-9.1 6.8a1.2 1.2 0 000 1.96l9.1 6.8a1.2 1.2 0 001.9-.98V3.2z"/></svg>
+            </button>
+            <button type="button" class="lb-btn lb-play" data-mp="toggle" ${mpList.length < 2 ? 'disabled' : ''} aria-label="自動輪播 / 暫停">
+              <svg id="mpPlayIcon" viewBox="0 0 24 24" fill="currentColor">${PLAY_SVG}</svg>
+            </button>
+            <button type="button" class="lb-btn" data-mp="next" ${mpList.length < 2 ? 'disabled' : ''} aria-label="下一張">
+              <svg viewBox="0 0 28 20" fill="currentColor"><path d="M1.6 3.2a1.2 1.2 0 011.9-.98l9.1 6.8a1.2 1.2 0 010 1.96l-9.1 6.8a1.2 1.2 0 01-1.9-.98V3.2zm12.8 0a1.2 1.2 0 011.9-.98l9.1 6.8a1.2 1.2 0 010 1.96l-9.1 6.8a1.2 1.2 0 01-1.9-.98V3.2z"/></svg>
+            </button>
+          </div>
+          <button type="button" class="lb-airplay" data-mp="fit" title="切換滿版 / 完整檢視" aria-label="切換顯示模式">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H4a2 2 0 01-2-2V5a2 2 0 012-2h16a2 2 0 012 2v10a2 2 0 01-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15" fill="currentColor" stroke="none"/><path d="M8.5 11.5a5 5 0 017 0"/><path d="M6 9a8.5 8.5 0 0112 0"/></svg>
+          </button>
+        </div>
+        <div class="lb-volume">
+          <svg class="vol-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M5 9v6h4l5 4V5L9 9H5z"/></svg>
+          <input type="range" id="mpZoom" min="1" max="2" step="0.02" value="1" title="縮放範例圖" aria-label="縮放範例圖" />
+          <svg class="vol-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4.03v8.05A4.5 4.5 0 0016.5 12zM14 3.23v2.06a7 7 0 010 13.42v2.06a9 9 0 000-17.54z"/></svg>
+        </div>
+        ${mpList.length > 1 ? `<div class="mp-thumbs">${mpList.map((u, k) => `<button type="button" class="mp-thumb ${k === 0 ? 'on' : ''}" data-mp-k="${k}"><img src="${esc(assetUrl(u))}" loading="lazy" alt="" /></button>`).join('')}</div>` : ''}
       </div>
-      <div class="cm-info">
-        <h3>${esc(c.title)}</h3>
-        ${c.en ? `<div class="en">${esc(c.en)}</div>` : ''}
-        ${c.price ? `<div class="cm-price">${esc(c.price)}</div>` : ''}
-        <p class="cm-desc">${formatRichText(c.desc)}</p>
-        ${(c.details || []).length ? `<ul class="cm-details">${c.details.map(d => `<li>${formatRichText(d)}</li>`).join('')}</ul>` : ''}
-        ${ex.length ? `<div class="cm-ex-title">EXAMPLES 範例</div><div class="cm-ex">${ex.map((u, k) => `<div data-k="${k}"><img src="${esc(assetUrl(u))}" loading="lazy" alt="" /></div>`).join('')}</div>` : ''}
+
+      <div class="mp-right">
+        <div class="mp-album-head">
+          ${c.cover ? `<div class="mp-album-art"><img src="${esc(assetUrl(c.cover))}" alt="" style="object-position:${esc(aPos)};transform-origin:${esc(aPos)};scale:${aScale}" /></div>` : ''}
+          <div class="mp-album-meta">
+            <div class="mp-track-tag">TRACK ${pad(i + 1)} // COMMISSION</div>
+            <h3>${esc(c.title)}</h3>
+            ${c.en ? `<div class="en">${esc(c.en)}</div>` : ''}
+            ${c.price ? `<div class="mp-price">${esc(c.price)}</div>` : ''}
+          </div>
+        </div>
+        <p class="mp-desc">${formatRichText(c.desc)}</p>
+        ${(c.details || []).length ? `<ul class="mp-details">${c.details.map(d => `<li>${formatRichText(d)}</li>`).join('')}</ul>` : ''}
       </div>`;
-    $('#cmBody').querySelectorAll('.cm-ex div').forEach(el => el.onclick = () =>
-      openLB(ex.map(u => ({ image: u, title: c.title })), +el.dataset.k));
-    modal.hidden = false; document.body.style.overflow = 'hidden';
+
+    updateMpStage();
+    $('#mpStage')?.addEventListener('click', () => {
+      stopMpPlay();
+      openLB(mpList.map(u => ({ image: u, title: mpTitle })), mpIdx);
+    });
+    $('#mpProgress')?.addEventListener('click', e => {
+      if (mpList.length < 2) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      mpIdx = Math.floor(Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width)) * mpList.length);
+      updateMpStage();
+    });
+    $('#mpZoom')?.addEventListener('input', e => {
+      const img = $('#mpMainImg');
+      if (img) img.style.scale = e.target.value;
+    });
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
   }
-  function closeC() { modal.hidden = true; document.body.style.overflow = ''; }
+
+  function closeC() {
+    stopMpPlay();
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  $('#cmBody').addEventListener('click', e => {
+    const th = e.target.closest('[data-mp-k]');
+    if (th) { stopMpPlay(); mpIdx = +th.dataset.mpK; updateMpStage(); return; }
+    const act = e.target.closest('[data-mp]')?.dataset.mp;
+    if (act === 'prev') { stopMpPlay(); stepMp(-1); }
+    else if (act === 'next') { stopMpPlay(); stepMp(1); }
+    else if (act === 'fit') { $('#mpMainImg')?.classList.toggle('cover-fit'); }
+    else if (act === 'toggle' && mpList.length > 1) {
+      if (mpTimer) stopMpPlay();
+      else {
+        const ico = $('#mpPlayIcon');
+        if (ico) ico.innerHTML = PAUSE_SVG;
+        mpTimer = setInterval(() => stepMp(1), 3000);
+      }
+    }
+  });
   grid.addEventListener('click', e => { const c = e.target.closest('.t-item'); if (c) openC(+c.dataset.i); });
   grid.addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('.t-item'); if (c) openC(+c.dataset.i); } });
   modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeC(); });
 
-  /* ---- 音樂播放器風格預覽燈箱 ---- */
+  /* ---- 音樂播放器風格獨立大圖燈箱 ---- */
   const lb = $('#lightbox');
   const lbImg = $('#lbImg');
   const lbCap = $('#lbCap');
@@ -242,8 +349,6 @@
   const lbFill = $('#lbProgressFill');
   const lbPlayIcon = $('#lbPlayIcon');
   const lbZoom = $('#lbZoom');
-  const PLAY_SVG = '<path d="M6.5 4.8a1.3 1.3 0 012-.1l11.2 7.2a1.3 1.3 0 010 2.2L8.5 21.3a1.3 1.3 0 01-2-1.1V4.8z"/>';
-  const PAUSE_SVG = '<rect x="5" y="4" width="5" height="16" rx="1.4"/><rect x="14" y="4" width="5" height="16" rx="1.4"/>';
 
   let L = [], li = 0, playTimer = null;
 
@@ -306,7 +411,11 @@
   });
   document.addEventListener('keydown', e => {
     if (!lb.hidden) { if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); }
-    else if (!modal.hidden && e.key === 'Escape') closeC();
+    else if (!modal.hidden) {
+      if (e.key === 'Escape') closeC();
+      if (e.key === 'ArrowLeft') { stopMpPlay(); stepMp(-1); }
+      if (e.key === 'ArrowRight') { stopMpPlay(); stepMp(1); }
+    }
     else if (!drawer.hidden && e.key === 'Escape') { drawer.hidden = true; openKey = null; }
   });
   /* ---- 動態鎖定橫幅、資訊彈窗與 CD／播放器精準對齊（適用任何桌機解析度與視窗比例） ---- */
