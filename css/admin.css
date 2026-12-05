@@ -118,7 +118,7 @@ details.item .body { padding: 20px 24px; display: grid; grid-template-columns: 2
   background: #414344; border: 1px solid #bbb; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
 }
 .v2-mini-banner {
-  position: absolute; top: 21%; bottom: 13%; left: 34%; right: 0; overflow: hidden; background: #C5C8CA;
+  position: absolute; top: 21%; height: 58%; left: 34%; right: 0; overflow: hidden; background: #C5C8CA;
 }
 .v2-mini-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .v2-mini-cd {

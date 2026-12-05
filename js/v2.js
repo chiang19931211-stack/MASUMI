@@ -254,4 +254,25 @@
     else if (!modal.hidden && e.key === 'Escape') closeC();
     else if (!drawer.hidden && e.key === 'Escape') { drawer.hidden = true; openKey = null; }
   });
+  /* ---- 讓右側橫幅的上下緣精準對齊左側播放器（.metal-dock）的上下緣 ---- */
+  function syncBannerToDock() {
+    const dock = document.querySelector('.metal-dock');
+    const stage = document.querySelector('.stage-band');
+    const banner = $('#banner');
+    if (!dock || !stage || !banner) return;
+    if (window.innerWidth <= 960) {
+      banner.style.top = '';
+      banner.style.bottom = '';
+      banner.style.height = '';
+      return;
+    }
+    const dR = dock.getBoundingClientRect();
+    const sR = stage.getBoundingClientRect();
+    banner.style.top = `${(dR.top - sR.top).toFixed(1)}px`;
+    banner.style.height = `${dR.height.toFixed(1)}px`;
+    banner.style.bottom = 'auto';
+  }
+  syncBannerToDock();
+  window.addEventListener('resize', syncBannerToDock);
+  document.fonts?.ready.then(syncBannerToDock);
 })();
