@@ -32,6 +32,14 @@
   <main class="pages">
     <!-- ==================== 第一頁：CD 隨身聽主視覺 ==================== -->
     <section class="page page-1" id="page-home">
+      <!-- 背景低調機械裝甲接縫裝飾 -->
+      <div class="mech-bg" aria-hidden="true">
+        <span class="mech-seam h1"></span>
+        <span class="mech-seam h2"></span>
+        <span class="mech-seam v1"></span>
+        <span class="mech-rivet r1"></span>
+        <span class="mech-rivet r2"></span>
+      </div>
       <!-- 頂部深灰列：LINK + 音波 + 圓形社群鈕 -->
       <header class="top-band">
         <div class="link-bar">
@@ -64,7 +72,7 @@
           <h3 id="drawerTitle">委託注意事項</h3>
           <button type="button" class="drawer-close" id="drawerClose" aria-label="關閉">✕</button>
         </div>
-        <div class="drawer-body">
+        <div class="drawer-body" id="drawerBody">
           <ol class="drawer-list" id="drawerList"></ol>
         </div>
       </div>
@@ -95,37 +103,51 @@
       <div class="metal-dock">
         <div class="dock-ear top" aria-hidden="true"></div>
         <div class="dock-ear bot" aria-hidden="true"></div>
+        <div class="dock-clasp" aria-hidden="true"></div>
         <div class="dock-body">
-        <div class="dock-top">
-          <span class="screw tr"></span>
-          <span class="screw br"></span>
-          <div class="avatar-box">
-            <img id="avatar" class="avatar" alt="avatar" />
-          </div>
-        </div>
-        <div class="dock-screen-frame">
-          <div class="dock-screen">
-            <div class="screen-header">
-              <div class="p-name-line">
-                <span class="status-pill" id="pStatus" title="委託狀態"><i class="st-dot"></i><em id="pStatusText"></em></span>
-                <h1 class="p-zh" id="pSub"></h1>
-              </div>
-              <div class="p-subline"><span id="pName"></span><span>12:11</span></div>
-              <p class="p-role" id="pRole"></p>
+          <div class="dock-top">
+            <span class="screw tr"></span>
+            <span class="screw br"></span>
+            <span class="mech-groove" aria-hidden="true"></span>
+            <div class="avatar-box">
+              <img id="avatar" class="avatar" alt="avatar" />
             </div>
-            <div class="dock-divider"></div>
-            <nav class="dock-menu" aria-label="委託說明選單">
-              <button type="button" class="dock-btn active" data-info="notices">
-                <span class="tri" aria-hidden="true">▶</span>
-                <span>委託注意事項</span>
-              </button>
-              <button type="button" class="dock-btn" data-info="process">
-                <span class="tri" aria-hidden="true">▶</span>
-                <span>流程與付款方式</span>
-              </button>
-            </nav>
+            <div class="dock-leds" aria-hidden="true">
+              <span class="led-dot on"></span>
+              <span class="led-dot dim"></span>
+            </div>
           </div>
-        </div>
+          <div class="dock-screen-frame">
+            <div class="dock-vent" aria-hidden="true"></div>
+            <div class="dock-screen">
+              <div class="screen-header">
+                <div class="p-name-line">
+                  <span class="status-pill" id="pStatus" title="委託狀態"><i class="st-dot"></i><em id="pStatusText"></em></span>
+                  <h1 class="p-zh" id="pSub"></h1>
+                </div>
+                <div class="p-subline"><span id="pName"></span><span>12:11</span></div>
+                <p class="p-role" id="pRole"></p>
+              </div>
+              <div class="dock-divider"></div>
+              <nav class="dock-menu" aria-label="委託說明選單">
+                <button type="button" class="dock-btn active" data-info="notices">
+                  <span class="tri" aria-hidden="true">▶</span>
+                  <span>委託注意事項</span>
+                </button>
+                <button type="button" class="dock-btn" data-info="process">
+                  <span class="tri" aria-hidden="true">▶</span>
+                  <span>流程與付款方式</span>
+                </button>
+                <button type="button" class="dock-btn" data-info="queue">
+                  <span class="tri" aria-hidden="true">▶</span>
+                  <span>委託排單進度</span>
+                </button>
+              </nav>
+            </div>
+            <div class="dock-hw-keys" aria-hidden="true">
+              <span></span><span></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

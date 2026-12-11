@@ -10,6 +10,7 @@
   let tab = 'profile';
   let dirty = false;
   let workFilter = 'all';
+  let queueFilter = 'all';
   const previewMap = new Map(); // path -> dataURL（讓 GitHub 模式下剛上傳的圖立即預覽）
 
   /* ---------- 工具 ---------- */
@@ -342,6 +343,65 @@
           ${richArea(`process.${i}`)}${ops('process', i, S.process.length)}</div>`).join('') || '<div class="empty-tip">尚無流程與付款方式，點「＋ 新增一條」開始填寫</div>'}
       </div>`],
 
+    queue: ['排單進度', () => {
+      const Q = S.queue || [];
+      const PAYS = ['未付', '已付訂', '全額', '已結清'];
+      const STATS = ['未開始', '進行中', '完成'];
+      const STAGES = ['', '草圖', '線稿+底色', '上色', '完稿', '交稿'];
+      const payCls = v => v === '已結清' ? 'pay-paid' : v === '全額' ? 'pay-full' : v === '已付訂' ? 'pay-dep' : 'pay-unpaid';
+      const stCls = v => v === '完成' ? 'st-done' : v === '進行中' ? 'st-doing' : 'st-todo';
+      const stgCls = v => v === '草圖' ? 'stg-sketch' : v === '線稿+底色' ? 'stg-line' : v === '上色' ? 'stg-color' : v === '完稿' ? 'stg-finish' : v === '交稿' ? 'stg-deliver' : 'stg-empty';
+      const rows = Q.map((q, i) => ({ q, i })).filter(x => queueFilter === 'all' || (x.q.status || '未開始') === queueFilter);
+      return `
+      <div class="q-toolbar">
+        <button type="button" class="btn primary" data-act="add-queue">＋ 新增一筆排單</button>
+        <span style="margin-left:auto;color:var(--granite)">篩選進度：</span>
+        <select id="queueFilter">
+          <option value="all" ${queueFilter === 'all' ? 'selected' : ''}>全部（${Q.length}）</option>
+          ${STATS.map(s => `<option value="${s}" ${queueFilter === s ? 'selected' : ''}>${s}（${Q.filter(x => (x.status || '未開始') === s).length}）</option>`).join('')}
+        </select>
+      </div>
+      <p class="hint">前台只會公開顯示 <b>排單順序、委託人、進度、付款狀態</b> 四欄；其餘「委託項目、總額、訂金費用、備註需求」僅供你於後台管理備忘，不會出現在前台。</p>
+      <div class="q-sheet-wrap">
+        <table class="q-sheet">
+          <thead>
+            <tr>
+              <th style="text-align:center">順序</th>
+              <th style="min-width:130px">委託人</th>
+              <th style="min-width:180px">委託項目（後台）</th>
+              <th>付款</th>
+              <th style="text-align:right">總額</th>
+              <th style="text-align:right">訂金費用</th>
+              <th>進度狀態</th>
+              <th>進度階段</th>
+              <th style="min-width:180px">備註需求（後台）</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(({ q, i }) => `<tr>
+              <td class="q-num">#${pad(i + 1)}</td>
+              <td><input type="text" data-path="queue.${i}.client" value="${esc(q.client)}" placeholder="委託人姓名" /></td>
+              <td><input type="text" data-path="queue.${i}.item" value="${esc(q.item)}" placeholder="例：雙人半身彩稿" /></td>
+              <td><select class="tag-sel ${payCls(q.payment)}" data-path="queue.${i}.payment" data-rerender>
+                ${PAYS.map(v => `<option value="${v}" ${(q.payment || '未付') === v ? 'selected' : ''}>${v}</option>`).join('')}
+              </select></td>
+              <td><input type="text" class="num-col" data-path="queue.${i}.total" value="${esc(q.total)}" placeholder="0" /></td>
+              <td><input type="text" class="num-col" data-path="queue.${i}.deposit" value="${esc(q.deposit)}" placeholder="0" /></td>
+              <td><select class="tag-sel ${stCls(q.status)}" data-path="queue.${i}.status" data-rerender>
+                ${STATS.map(v => `<option value="${v}" ${(q.status || '未開始') === v ? 'selected' : ''}>${v}</option>`).join('')}
+              </select></td>
+              <td><select class="tag-sel ${stgCls(q.stage)}" data-path="queue.${i}.stage" data-rerender>
+                ${STAGES.map(v => `<option value="${v}" ${(q.stage || '') === v ? 'selected' : ''}>${v || '—'}</option>`).join('')}
+              </select></td>
+              <td><input type="text" data-path="queue.${i}.note" value="${esc(q.note)}" placeholder="截稿日 / 備註" /></td>
+              <td>${ops('queue', i, Q.length)}</td>
+            </tr>`).join('') || '<tr><td colspan="10" class="empty-tip" style="color:#8a9099">尚無排單資料，點擊「＋ 新增一筆排單」開始建立</td></tr>'}
+          </tbody>
+        </table>
+      </div>`;
+    }],
+
     commissions: ['委託項目', () => `
       <p class="hint" style="margin:0 0 16px">每個項目會以「01、02…」編號卡片呈現，點開可看詳細說明與範例圖。可直接拖曳左側預覽圖來調整「卡片封面」與「點開側欄」的圖片位置。</p>
       ${S.commissions.map((c, i) => {
@@ -408,6 +468,7 @@
     panel.querySelectorAll('details[data-open]').forEach(d => { const c = S.commissions[+d.dataset.open]; if (c) c._open = d.open; });
     const y = window.scrollY;
     $('#tabTitle').textContent = TABS[tab][0];
+    panel.classList.toggle('wide-panel', tab === 'queue');
     panel.innerHTML = TABS[tab][1]();
     document.querySelectorAll('.nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
     window.scrollTo(0, y);
@@ -462,6 +523,7 @@
   panel.addEventListener('change', e => {
     if (e.target.dataset.rerender !== undefined) render();
     if (e.target.id === 'workFilter') { workFilter = e.target.value; render(); }
+    if (e.target.id === 'queueFilter') { queueFilter = e.target.value; render(); }
   });
 
   panel.addEventListener('click', async e => {
@@ -535,6 +597,7 @@
       case 'add-social': S.socials.push({ type: 'threads', label: '', url: '' }); break;
       case 'add-notice': S.notices.push(''); break;
       case 'add-process': (S.process ||= []).push(''); break;
+      case 'add-queue': (S.queue ||= []).push({ id: uid('q'), client: '', item: '', payment: '未付', total: '', deposit: '', status: '未開始', stage: '', note: '' }); break;
       case 'add-commission': S.commissions.push({ id: uid('c'), title: '新委託項目', en: 'NEW', price: 'NT$ ', cover: '', coverPos: '50% 50%', desc: '', details: [], examples: [], _open: true }); break;
       case 'del-ex': S.commissions[i].examples.splice(+el.dataset.k, 1); break;
       case 'add-ex': {
@@ -691,7 +754,7 @@
     d.profile ||= {};
     d.banner ||= { image: d.hero?.image || 'uploads/samples/banner.svg', year: d.hero?.year || '2026', noise: 'medium' };
     delete d.hero;
-    d.socials ||= []; d.notices ||= []; d.process ||= []; d.commissions ||= []; d.works ||= [];
+    d.socials ||= []; d.notices ||= []; d.process ||= []; d.queue ||= []; d.commissions ||= []; d.works ||= [];
     return d;
   }
 

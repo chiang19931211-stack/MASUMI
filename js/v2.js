@@ -64,17 +64,40 @@
     );
   });
 
-  /* ---- 左側螢幕選單：委託注意事項 / 流程與付款方式（三角箭頭＋橘色指標） ---- */
+  /* ---- 左側螢幕選單：委託注意事項 / 流程與付款方式 / 委託排單進度 ---- */
   const drawer = $('#infoDrawer');
   const drawerTag = $('#drawerTag');
   const drawerTitle = $('#drawerTitle');
-  const drawerList = $('#drawerList');
+  const drawerBody = $('#drawerBody');
   let openKey = null;
 
   const INFO_MAP = {
     notices: { tag: 'NOTICE', title: '委託注意事項', list: () => D.notices || [], empty: '尚未填寫委託注意事項' },
     process: { tag: 'PROCESS', title: '流程與付款方式', list: () => D.process || [], empty: '請至後台「流程與付款方式」填寫內容' },
+    queue: { tag: 'QUEUE', title: '委託排單進度' },
   };
+
+  function renderQueueTable() {
+    const list = D.queue || [];
+    if (!list.length) return '<p style="color:#8a9099;font-size:15px">目前尚無排單紀錄。</p>';
+    const stCls = s => s === '完成' ? 'q-st-done' : s === '進行中' ? 'q-st-doing' : 'q-st-todo';
+    const stageCls = s => s === '草圖' ? 's-sketch' : s === '線稿+底色' ? 's-line' : s === '上色' ? 's-color' : s === '完稿' ? 's-finish' : '';
+    const payCls = s => s === '已結清' ? 'q-pay-paid' : s === '全額' ? 'q-pay-full' : s === '已付訂' ? 'q-pay-dep' : 'q-pay-unpaid';
+    return `<table class="q-table">
+      <thead><tr><th>順序</th><th>委託人</th><th>進度</th><th>付款狀態</th></tr></thead>
+      <tbody>
+        ${list.map((q, i) => `<tr>
+          <td class="q-ord">#${pad(i + 1)}</td>
+          <td class="q-client">${esc(q.client || '—')}</td>
+          <td><span class="q-badges">
+            <span class="q-pill ${stCls(q.status)}"><i class="q-dot"></i>${esc(q.status || '未開始')}</span>
+            ${q.stage ? `<span class="q-stage ${stageCls(q.stage)}">${esc(q.stage)}</span>` : ''}
+          </span></td>
+          <td><span class="q-pill ${payCls(q.payment)}">${esc(q.payment || '未付')}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+  }
 
   function setDockActive(key) {
     document.querySelectorAll('.dock-btn').forEach(btn => {
@@ -94,10 +117,14 @@
     openKey = key;
     drawerTag.textContent = cfg.tag;
     drawerTitle.textContent = cfg.title;
-    const items = cfg.list();
-    drawerList.innerHTML = items.length
-      ? items.map(n => `<li>${formatRichText(n)}</li>`).join('')
-      : `<li style="color:#9ea4ab">${cfg.empty}</li>`;
+    if (key === 'queue') {
+      drawerBody.innerHTML = renderQueueTable();
+    } else {
+      const items = cfg.list();
+      drawerBody.innerHTML = `<ol class="drawer-list">${items.length
+        ? items.map(n => `<li>${formatRichText(n)}</li>`).join('')
+        : `<li style="color:#9ea4ab">${cfg.empty}</li>`}</ol>`;
+    }
     drawer.hidden = false;
     syncBannerToDock();
   }

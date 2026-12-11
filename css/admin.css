@@ -202,6 +202,50 @@ details.item .body { padding: 20px 24px; display: grid; grid-template-columns: 2
 .crop-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
 .empty-tip { text-align: center; color: var(--steel); padding: 40px; }
+
+/* 後台 Notion 風格表單式「排單進度」表格 */
+.panel.wide-panel { max-width: 1480px; }
+.q-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.q-toolbar select { width: auto; }
+.q-sheet-wrap { overflow-x: auto; background: #1E2023; border-radius: 12px; border: 1px solid #32363B; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.q-sheet { width: 100%; border-collapse: collapse; min-width: 1080px; font-size: 13px; color: #E4E7EB; }
+.q-sheet th {
+  text-align: left; padding: 11px 10px; font-size: 12px; font-weight: 500; color: #9DA4AD;
+  border-bottom: 1px solid #32363B; background: #191B1E; white-space: nowrap;
+}
+.q-sheet td { padding: 6px 6px; border-bottom: 1px solid #2B2F34; vertical-align: middle; }
+.q-sheet tr:last-child td { border-bottom: 0; }
+.q-sheet tr:hover td { background: rgba(255, 255, 255, .03); }
+.q-sheet .q-num { font-family: 'Michroma', sans-serif; font-size: 11px; color: #9DA4AD; text-align: center; width: 42px; }
+.q-sheet input[type=text] {
+  background: transparent; border: 1px solid transparent; color: #F0F2F5;
+  padding: 6px 8px; border-radius: 6px; font-size: 13px;
+}
+.q-sheet input[type=text]:hover { background: rgba(255,255,255,.04); }
+.q-sheet input[type=text]:focus { background: #26292E; border-color: #5C7294; box-shadow: none; }
+.q-sheet input.num-col { text-align: right; font-variant-numeric: tabular-nums; width: 82px; }
+.q-sheet select.tag-sel {
+  width: auto; min-width: 82px; padding: 4px 8px; border-radius: 6px; border: 0;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.q-sheet select.tag-sel option { background: #23262B; color: #F0F2F5; }
+.tag-sel.pay-paid { background: #224735; color: #8BE0B0; }
+.tag-sel.pay-full { background: #1E3B5A; color: #89C4FF; }
+.tag-sel.pay-dep { background: #4B2848; color: #F0A6E8; }
+.tag-sel.pay-unpaid { background: #52421E; color: #F6D276; }
+.tag-sel.st-done { background: #224735; color: #8BE0B0; }
+.tag-sel.st-doing { background: #1E3B5A; color: #89C4FF; }
+.tag-sel.st-todo { background: #363A40; color: #C2C8D0; }
+.tag-sel.stg-empty { background: #2B2E33; color: #8A9099; }
+.tag-sel.stg-sketch { background: #4B3D24; color: #F0D18A; }
+.tag-sel.stg-line { background: #573B1A; color: #F7BE74; }
+.tag-sel.stg-color { background: #363F4D; color: #B8C7DD; }
+.tag-sel.stg-finish { background: #1E463F; color: #7EE0CE; }
+.tag-sel.stg-deliver { background: #432C5E; color: #D4B2FF; }
+.q-sheet .ops .btn { border-color: #3D4249; color: #AEB5BE; background: transparent; padding: 4px 7px; }
+.q-sheet .ops .btn:hover { border-color: #8896AA; color: #fff; }
+.q-sheet .ops .btn.danger { color: #E08282; border-color: #5C3535; }
+.q-sheet .ops .btn.danger:hover { background: #a65050; color: #fff; }
 .toast { position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 30px); background: var(--charcoal); color: #fff; padding: 12px 24px; border-radius: 99px; opacity: 0; transition: .3s; pointer-events: none; z-index: 300; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .toast.bad { background: #a65050; }
