@@ -954,15 +954,53 @@ a { color: inherit; text-decoration: none; }
   transform: translate(0, -50%);
 }
 
-/* ==================== 第二頁：委託項目 COMMISSIONS ==================== */
+/* ==================== 第二頁：委託項目 COMMISSIONS（機械機身延伸風格） ==================== */
 .comm-top-band {
-  height: 21%;
-  min-height: 120px;
-  background: var(--dark);
+  position: relative;
+  z-index: 5;
+  height: 19%;
+  min-height: 108px;
+  background: transparent;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0 calc(var(--ribbon-w) + var(--ribbon-gap)) 0 24px;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 calc(var(--ribbon-w) + var(--ribbon-gap) + 3.2vw) 0 3.2vw;
+}
+.comm-deck-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(28, 30, 34, .75), rgba(18, 20, 23, .88));
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .55), 0 1px 0 rgba(255, 255, 255, .08);
+  flex: none;
+}
+.deck-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 8px rgba(237, 90, 34, .85);
+}
+.deck-code {
+  font-family: var(--f-tech);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: #AEB4BC;
+}
+.deck-vent {
+  width: 44px;
+  height: 10px;
+  border-radius: 2px;
+  background:
+    radial-gradient(circle, #0A0B0D 1.3px, transparent 1.6px) 0 0 / 5px 4.5px,
+    #2B2E33;
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .75);
 }
 .comm-heading {
   display: flex;
@@ -975,6 +1013,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .12em;
   color: #fff;
   line-height: 1;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, .35);
 }
 .comm-en-wrap {
   display: flex;
@@ -996,6 +1035,7 @@ a { color: inherit; text-decoration: none; }
   font-style: normal;
   font-size: 20px;
   line-height: .6;
+  color: var(--orange);
 }
 .comm-en {
   font-family: var(--f-tech);
@@ -1007,26 +1047,73 @@ a { color: inherit; text-decoration: none; }
 }
 
 .comm-stage {
+  position: relative;
+  z-index: 5;
   flex: 1;
-  background: var(--stage);
+  display: flex;
+  align-items: stretch;
+  padding: 0 calc(var(--ribbon-w) + var(--ribbon-gap) + 2.2vw) 0 2.6vw;
+}
+/* 金屬髮絲紋工業機台面板（與第一頁左側播放器同系列材質與螺絲） */
+.comm-chassis {
+  position: relative;
+  width: 100%;
   display: flex;
   align-items: center;
-  padding: 20px calc(var(--ribbon-w) + var(--ribbon-gap) + 3vw) 20px 3.2vw;
+  padding: 24px 32px 20px;
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .06) 0 1px, transparent 1px 4px),
+    linear-gradient(168deg, #D5D8DC 0%, #BFC3C8 46%, #AEB3B9 100%);
+  border: 1.5px solid rgba(255, 255, 255, .52);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, .48),
+    inset 0 2px 1px rgba(255, 255, 255, .65),
+    inset 0 -3px 8px rgba(0, 0, 0, .22);
+}
+/* 內嵌面板細接縫框線 */
+.comm-chassis::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(35, 38, 42, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+  pointer-events: none;
+}
+.comm-chassis .screw.tl { left: 16px; top: 16px; }
+.comm-chassis .screw.tr { right: 16px; top: 16px; }
+.comm-chassis .screw.bl { left: 16px; bottom: 16px; }
+.comm-chassis .screw.br { right: 16px; bottom: 16px; }
+/* 左側橘色工業卡榫把手（呼應第一頁播放器側邊橘條） */
+.chassis-clasp.left {
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 112px;
+  border-radius: 5px 0 0 5px;
+  background: linear-gradient(180deg, #F56D38 0%, #ED5A22 50%, #B83E10 100%);
+  box-shadow: -2px 0 10px rgba(0, 0, 0, .42), inset 1px 0 1px rgba(255, 255, 255, .42);
+  pointer-events: none;
 }
 .comm-inner {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1720px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
-/* 曲目式委託卡片列（平均分配寬度，卡片大氣清晰） */
+/* 曲目式委託卡片列（平均分配寬度，卡匣槽機械邊框） */
 .track-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: clamp(12px, 1.25vw, 22px);
+  gap: clamp(12px, 1.2vw, 20px);
 }
 .t-item {
   display: flex;
@@ -1036,25 +1123,51 @@ a { color: inherit; text-decoration: none; }
   outline: none;
 }
 .t-label {
-  font-size: clamp(15px, 1.05vw, 19px);
-  font-weight: 700;
-  letter-spacing: .08em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: clamp(14px, 1.02vw, 18px);
+  font-weight: 800;
+  letter-spacing: .06em;
   color: #1D1F21;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.t-label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: #4E535A;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .55);
+  transition: background .22s, box-shadow .22s;
+}
+.t-item.is-active .t-dot,
+.t-item:hover .t-dot,
+.t-item:focus-visible .t-dot {
+  background: var(--orange);
+  box-shadow: 0 0 8px rgba(237, 90, 34, .85);
 }
 .t-card {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4.65;
-  max-height: 49vh;
+  max-height: 47vh;
   border-radius: 10px;
   overflow: hidden;
-  background: #2C2F33;
-  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .35);
-  transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s;
+  background: #222529;
+  border: 2.5px solid #2F3338;
+  box-shadow:
+    0 12px 26px -12px rgba(0, 0, 0, .48),
+    0 0 0 1px rgba(255, 255, 255, .42),
+    inset 0 0 0 1px rgba(255, 255, 255, .14);
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s, border-color .25s;
 }
 .t-card img {
   width: 100%;
@@ -1068,7 +1181,27 @@ a { color: inherit; text-decoration: none; }
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 58%, rgba(20, 22, 26, .74) 100%);
+  background: linear-gradient(180deg, rgba(16, 18, 22, .16) 0%, transparent 18%, transparent 58%, rgba(16, 18, 22, .78) 100%);
+}
+/* 卡片右上角微小機械卡槽缺口裝飾 */
+.t-card::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  z-index: 2;
+  background: rgba(255, 255, 255, .36);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+  pointer-events: none;
+  transition: background .25s, box-shadow .25s;
+}
+.t-item.is-active .t-card::after,
+.t-item:hover .t-card::after {
+  background: var(--orange);
+  box-shadow: 0 0 8px rgba(237, 90, 34, .85);
 }
 .t-num {
   position: absolute;
@@ -1086,40 +1219,49 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 14px;
+  bottom: 12px;
   z-index: 2;
   text-align: center;
   font-family: var(--f-tech);
   font-weight: 900;
-  font-size: 15px;
-  letter-spacing: .16em;
-  padding-left: .16em;
+  font-size: 14px;
+  letter-spacing: .18em;
+  padding-left: .18em;
   color: #FFFFFF;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, .55);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .65);
   transition: color .2s;
 }
 .t-item:hover .t-card,
 .t-item:focus-visible .t-card {
   transform: translateY(-6px);
-  box-shadow: 0 20px 36px -14px rgba(0, 0, 0, .5), 0 0 0 2px var(--orange);
+  border-color: var(--orange);
+  box-shadow:
+    0 20px 36px -12px rgba(0, 0, 0, .56),
+    0 0 0 1px rgba(237, 90, 34, .65);
 }
 .t-item:hover .t-card img,
 .t-item:focus-visible .t-card img {
   transform: scale(1.05);
 }
-.t-item:hover .t-play {
+.t-item:hover .t-play,
+.t-item.is-active .t-play {
   color: var(--orange);
 }
 
-/* 卡片下方：曲目風格價格（全部統一單行不折行、置中對齊） */
+/* 卡片下方：工業銘牌風格價格（全部統一單行不折行、置中對齊） */
 .t-track-price {
-  margin-top: 12px;
+  margin-top: 10px;
+  padding: 5px 6px;
+  border-radius: 5px;
+  background: rgba(25, 28, 32, .08);
+  border: 1px solid rgba(25, 28, 32, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
   text-align: center;
   font-family: var(--f-mono);
-  font-size: clamp(10px, .68vw, 13px);
+  font-size: clamp(10px, .66vw, 12.5px);
   font-weight: 700;
   letter-spacing: .02em;
-  color: #2B2E31;
+  color: #202326;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1131,47 +1273,88 @@ a { color: inherit; text-decoration: none; }
   flex: none;
   white-space: nowrap;
   font-family: var(--f-tech);
-  font-size: clamp(8.5px, .56vw, 10.5px);
+  font-size: clamp(8.5px, .54vw, 10px);
   padding: 2px 5px;
   border-radius: 3px;
-  background: var(--dark);
+  background: linear-gradient(180deg, #3A3E44, #202327);
   color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
 }
 
-/* 隨游標移動的橘色播放進度條 */
+/* 隨游標移動的工業機械滑桿進度條（Fader Track） */
 .player-bar {
   position: relative;
   width: 100%;
-  padding: 8px 0;
+  padding: 2px 0;
+}
+.fader-housing {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #2A2D32 0%, #1C1F23 100%);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, .65),
+    0 2px 0 rgba(255, 255, 255, .42);
+}
+.fader-cap-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: radial-gradient(circle at 35% 35%, #9DA3AA, #3B4046);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .7);
 }
 .player-track {
   position: relative;
-  width: 100%;
-  height: 4px;
+  flex: 1;
+  height: 8px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, .85);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .12) 0 1px, transparent 1px 18px),
+    #0E1013;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 255, 255, .14);
 }
 .player-fill {
   position: absolute;
   left: 0;
-  top: 0;
-  bottom: 0;
+  top: 1px;
+  bottom: 1px;
   width: 0;
   border-radius: 99px;
-  background: var(--orange);
+  background: linear-gradient(90deg, #C84413, var(--orange), #FF7D45);
+  box-shadow: 0 0 10px rgba(237, 90, 34, .55);
   transition: width .36s cubic-bezier(.22, 1, .36, 1);
 }
+/* 立體金屬機械滑塊（Fader Cap） */
 .player-knob {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--orange);
+  width: 26px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #EAECEF 0%, #AEB4BC 55%, #757B83 100%);
+  border: 1px solid #26292D;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 4px rgba(237, 90, 34, .22);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, .75),
+    inset 0 1px 0 rgba(255, 255, 255, .85);
   transition: left .36s cubic-bezier(.22, 1, .36, 1);
+}
+.player-knob::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  bottom: 3px;
+  width: 3px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--orange);
+  box-shadow: 0 0 6px rgba(237, 90, 34, .9);
 }
 
 /* ===== 大型透明玻璃質感音樂播放介面（委託詳情 Modal） ===== */
@@ -1655,8 +1838,11 @@ a { color: inherit; text-decoration: none; }
     max-height: 320px;
   }
   .bottom-band { order: 6; height: auto; min-height: 54px; padding: 12px; }
-  .comm-top-band { height: auto; min-height: 0; padding: 22px 16px; }
-  .comm-stage { padding: 22px 16px 28px; }
+  .comm-top-band { height: auto; min-height: 0; padding: 20px 16px; justify-content: center; }
+  .comm-deck-meta { display: none; }
+  .comm-stage { padding: 0 14px 18px; }
+  .comm-chassis { padding: 20px 16px 22px; border-radius: 12px; }
+  .chassis-clasp.left { display: none; }
   .track-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .player-bar { display: none; }
   .modal-player { height: auto; max-height: 92vh; }

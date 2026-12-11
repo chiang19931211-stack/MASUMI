@@ -195,7 +195,7 @@
     const cScale = Number(c.coverScale || 1);
     return `
     <article class="t-item" tabindex="0" data-i="${i}">
-      <div class="t-label">${esc(c.title)}</div>
+      <div class="t-label"><i class="t-dot" aria-hidden="true"></i><span>${esc(c.title)}</span></div>
       <div class="t-card">
         <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" style="object-position:${esc(cPos)};transform-origin:${esc(cPos)};scale:${cScale}" />
         <span class="t-play">PLAY</span>
@@ -217,6 +217,7 @@
     const target = items[idx];
     if (!target || !playerTrack) return;
     activeTrackIdx = idx;
+    items.forEach((it, i) => it.classList.toggle('is-active', i === idx));
     const trRect = playerTrack.getBoundingClientRect();
     const itRect = target.getBoundingClientRect();
     if (!trRect.width) return;

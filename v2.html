@@ -154,7 +154,18 @@
 
     <!-- ==================== 第二頁：委託項目 COMMISSIONS ==================== -->
     <section class="page page-2" id="page-commissions">
+      <div class="mech-bg" aria-hidden="true">
+        <span class="mech-rivet r1"></span>
+        <span class="mech-rivet r2"></span>
+        <span class="mech-rivet r3"></span>
+        <span class="mech-rivet r4"></span>
+      </div>
+
       <header class="comm-top-band">
+        <div class="comm-deck-meta left" aria-hidden="true">
+          <span class="deck-led"></span>
+          <span class="deck-code">DECK // 02</span>
+        </div>
         <div class="comm-heading">
           <h2 class="comm-zh">委託項目</h2>
           <div class="comm-en-wrap">
@@ -162,17 +173,32 @@
             <span class="comm-en">COMMISSIONS</span>
           </div>
         </div>
+        <div class="comm-deck-meta right" aria-hidden="true">
+          <span class="deck-vent"></span>
+          <span class="deck-code">TRK-SELECT</span>
+        </div>
       </header>
 
       <div class="comm-stage">
-        <div class="comm-inner">
-          <div class="track-grid" id="menuGrid"></div>
+        <div class="comm-chassis">
+          <span class="screw tl" aria-hidden="true"></span>
+          <span class="screw tr" aria-hidden="true"></span>
+          <span class="screw bl" aria-hidden="true"></span>
+          <span class="screw br" aria-hidden="true"></span>
+          <span class="chassis-clasp left" aria-hidden="true"></span>
+          <div class="comm-inner">
+            <div class="track-grid" id="menuGrid"></div>
 
-          <!-- 隨游標移動到該卡片下方中心點的播放進度條 -->
-          <div class="player-bar" id="playerBar" aria-hidden="true">
-            <div class="player-track">
-              <div class="player-fill" id="playerFill"></div>
-              <div class="player-knob" id="playerKnob"></div>
+            <!-- 隨游標移動到該卡片下方中心點的機械滑桿進度條 -->
+            <div class="player-bar" id="playerBar" aria-hidden="true">
+              <div class="fader-housing">
+                <span class="fader-cap-dot"></span>
+                <div class="player-track">
+                  <div class="player-fill" id="playerFill"></div>
+                  <div class="player-knob" id="playerKnob"></div>
+                </div>
+                <span class="fader-cap-dot"></span>
+              </div>
             </div>
           </div>
         </div>
