@@ -364,7 +364,7 @@ a { color: inherit; text-decoration: none; }
 }
 .q-table th {
   text-align: left;
-  padding: 8px 10px 10px;
+  padding: 8px 8px 10px;
   font-family: var(--f-tech);
   font-size: 11px;
   font-weight: 800;
@@ -374,10 +374,11 @@ a { color: inherit; text-decoration: none; }
   white-space: nowrap;
 }
 .q-table td {
-  padding: 11px 10px;
+  padding: 11px 8px;
   border-bottom: 1px solid #E2E5EA;
   vertical-align: middle;
   color: var(--ink);
+  white-space: nowrap;
 }
 .q-table tr:last-child td { border-bottom: 0; }
 .q-ord {
@@ -389,12 +390,13 @@ a { color: inherit; text-decoration: none; }
 .q-client {
   font-weight: 700;
   letter-spacing: .04em;
+  white-space: nowrap;
 }
 .q-badges {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 .q-pill {
   display: inline-flex;
