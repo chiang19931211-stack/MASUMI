@@ -39,8 +39,8 @@
   $('#ribCopy').textContent = `© COPYRIGHT BY ${brandEn}`;
   $('#ribYear').textContent = b.year || new Date().getFullYear();
 
-  /* ---- 頂部 LINK 圓形社群按鈕 ---- */
-  $('#socials').innerHTML = (D.socials || []).map(s => {
+  /* ---- 頂部 LINK 與手機版頭像下方的圓形社群按鈕 ---- */
+  const socialsHTML = (D.socials || []).map(s => {
     const title = `${(SOCIAL_TYPES[s.type]?.name || '')}${s.label ? ' · ' + s.label : ''}`;
     let href = (s.url || '').trim();
     if (s.type === 'email') {
@@ -55,13 +55,18 @@
     return `<li><button type="button" data-copy="${esc(s.label || '')}" data-name="${esc(SOCIAL_TYPES[s.type]?.name || '帳號')}" title="${esc(title)}（點擊複製）" aria-label="${esc(title)}">${socialIcon(s.type)}</button></li>`;
   }).join('');
 
-  $('#socials').addEventListener('click', e => {
-    const btn = e.target.closest('button[data-copy]');
-    if (!btn || !btn.dataset.copy) return;
-    navigator.clipboard?.writeText(btn.dataset.copy).then(
-      () => showToast(`已複製 ${btn.dataset.name}：${btn.dataset.copy}`),
-      () => showToast(`${btn.dataset.name}：${btn.dataset.copy}`)
-    );
+  ['#socials', '#socialsDock'].forEach(sel => {
+    const ul = $(sel);
+    if (!ul) return;
+    ul.innerHTML = socialsHTML;
+    ul.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-copy]');
+      if (!btn || !btn.dataset.copy) return;
+      navigator.clipboard?.writeText(btn.dataset.copy).then(
+        () => showToast(`已複製 ${btn.dataset.name}：${btn.dataset.copy}`),
+        () => showToast(`${btn.dataset.name}：${btn.dataset.copy}`)
+      );
+    });
   });
 
   /* ---- 左側螢幕選單：委託注意事項 / 流程與付款方式 / 委託排單進度 ---- */
