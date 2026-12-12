@@ -794,7 +794,7 @@ a { color: inherit; text-decoration: none; }
   height: 100%;
   object-fit: cover;
 }
-.dock-socials { display: none; }
+.dock-link-wrap { display: none; }
 
 .dock-screen-frame {
   flex: 1;
@@ -1916,11 +1916,40 @@ a { color: inherit; text-decoration: none; }
   .dock-leds { right: auto; left: 8px; top: 9px; bottom: auto; gap: 4px; }
   .led-dot { width: 6px; height: 6px; }
   .avatar-box {
-    width: clamp(86px, 23.5vw, 108px);
-    height: clamp(86px, 23.5vw, 108px);
+    width: clamp(82px, 22.5vw, 104px);
+    height: clamp(82px, 22.5vw, 104px);
     max-height: none;
     margin-top: 2px;
     border-width: 2.5px;
+  }
+  .dock-link-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    margin-top: auto;
+  }
+  .dock-link-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 92%;
+    font-family: var(--f-tech);
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: .24em;
+    padding-left: .24em;
+    color: #25282C;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .45);
+  }
+  .dock-link-label::before,
+  .dock-link-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(37, 40, 44, .35);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .35);
   }
   .dock-socials {
     display: flex;
@@ -1928,7 +1957,6 @@ a { color: inherit; text-decoration: none; }
     align-items: center;
     gap: clamp(5px, 1.4vw, 7px);
     width: 100%;
-    margin-top: auto;
   }
   .dock-socials a,
   .dock-socials button {
