@@ -1491,8 +1491,14 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 22px;
 }
+.mp-controls .lb-btn { padding: 4px; }
+.mp-controls .lb-btn svg { width: 24px; height: 19px; }
+.mp-controls .lb-btn.lb-play svg { width: 28px; height: 28px; }
+.mp-left .lb-volume { gap: 8px; padding: 0 2px; }
+.mp-left .vol-ico { width: 15px; height: 15px; }
+.mp-left .lb-volume input[type=range] { height: 4px; }
 .mp-thumbs {
   display: flex;
   gap: 8px;
@@ -2057,24 +2063,32 @@ a { color: inherit; text-decoration: none; }
     min-width: 0;
     border-right: 0;
     border-bottom: 1px solid rgba(255, 255, 255, .16);
-    padding: 14px 14px 12px;
-    gap: 8px;
+    padding: 10px 10px 10px;
+    gap: 6px;
   }
   .mp-stage {
     flex: none;
     width: 100%;
-    height: clamp(210px, 34vh, 290px);
+    height: clamp(300px, 50vh, 430px);
     min-height: 0;
     border-radius: 14px;
   }
-  .mp-transport { gap: 22px; }
+  .mp-bar-meta { font-size: 9.5px; padding: 0 2px; }
+  .mp-progress { height: 4px; }
+  .mp-transport { gap: 18px; }
+  .mp-controls .lb-btn { padding: 2px; }
+  .mp-controls .lb-btn svg { width: 19px; height: 15px; }
+  .mp-controls .lb-btn.lb-play svg { width: 23px; height: 23px; }
+  .mp-left .lb-volume { gap: 6px; padding: 0 2px; }
+  .mp-left .vol-ico { width: 13px; height: 13px; }
+  .mp-left .lb-volume input[type=range] { height: 3.5px; }
   .mp-thumbs {
     width: 100%;
     max-width: 100%;
-    gap: 6px;
-    padding: 2px 0;
+    gap: 5px;
+    padding: 2px 0 0;
   }
-  .mp-thumb { width: 46px; height: 46px; border-radius: 8px; }
+  .mp-thumb { width: 38px; height: 38px; border-radius: 7px; }
   .mp-right {
     flex: none;
     width: 100%;
