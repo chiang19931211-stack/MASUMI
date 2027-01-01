@@ -162,7 +162,15 @@ async function api(req, res, url) {
     if (url === '/api/data' && m === 'PUT') {
       const body = await readBody(req);
       if (!body || !body.profile || !Array.isArray(body.commissions) || !Array.isArray(body.works)) return send(res, 400, { error: '資料格式錯誤' });
-      const str = JSON.stringify(body, null, 2);
+      // 若舊分頁送來已被優化轉檔的 .png 路徑，自動對應至現存的 .jpg / .webp，避免誤刪圖片
+      const str = JSON.stringify(body, null, 2).replace(/uploads\/[a-zA-Z0-9_-]+\.png/g, m => {
+        if (fs.existsSync(path.join(ROOT, m))) return m;
+        for (const ext of ['.jpg', '.webp']) {
+          const alt = m.replace(/\.png$/i, ext);
+          if (fs.existsSync(path.join(ROOT, alt))) return alt;
+        }
+        return m;
+      });
       if (fs.existsSync(DATA)) fs.writeFileSync(DATA + '.bak', fs.readFileSync(DATA));
       fs.writeFileSync(DATA, str);
       cleanupUploads(str);
