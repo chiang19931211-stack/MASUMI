@@ -221,24 +221,57 @@
   "queue": [
     {
       "id": "q1",
-      "client": "範例委託人A",
-      "item": "雙人半身彩稿",
-      "payment": "已付訂",
+      "client": "(固)雪莉",
+      "item": "雙人Q版+配件",
+      "payment": "全額",
       "total": "3000",
       "deposit": "1500",
       "status": "進行中",
-      "stage": "上色",
-      "note": "可至後台「排單進度」修改或刪除"
+      "stage": "線稿+底色",
+      "note": "2/14前"
     },
     {
       "id": "q2",
-      "client": "範例委託人B",
-      "item": "單人全身立繪",
-      "payment": "未付",
+      "client": "(固)藍蘭",
+      "item": "雙人Q版+立繪",
+      "payment": "已付訂",
       "total": "2500",
       "deposit": "1250",
       "status": "未開始",
       "stage": "",
+      "note": "2/8前"
+    },
+    {
+      "id": "qmyctintgeq9",
+      "client": "映心",
+      "item": "",
+      "payment": "全額",
+      "total": "6000",
+      "deposit": "3000",
+      "status": "進行中",
+      "stage": "線稿+底色",
+      "note": "2/8前"
+    },
+    {
+      "id": "qmyctin7gyml",
+      "client": "HH",
+      "item": "",
+      "payment": "已付訂",
+      "total": "2500",
+      "deposit": "1250",
+      "status": "未開始",
+      "stage": "",
+      "note": ""
+    },
+    {
+      "id": "qmyctinjliey",
+      "client": "唯禎",
+      "item": "",
+      "payment": "全額",
+      "total": "2600",
+      "deposit": "1300",
+      "status": "進行中",
+      "stage": "草圖",
       "note": ""
     }
   ]
