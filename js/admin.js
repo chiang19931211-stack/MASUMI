@@ -66,6 +66,37 @@
     });
   }
 
+  /* 上傳前自動壓縮為輕量高畫質 WebP（保留透明背景、長邊上限 1800px），加速網站載入 */
+  async function optimizeForWeb(file, maxDim = 1800, quality = 0.86) {
+    const rawUrl = await readFile(file);
+    if (!/^image\/(png|jpeg|webp)$/i.test(file.type) || file.size < 350 * 1024) return rawUrl;
+    try {
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = rej;
+        im.src = rawUrl;
+      });
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      const scale = Math.min(1, maxDim / Math.max(w, h));
+      const nw = Math.max(1, Math.round(w * scale));
+      const nh = Math.max(1, Math.round(h * scale));
+      const cv = document.createElement('canvas');
+      cv.width = nw;
+      cv.height = nh;
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, nw, nh);
+      let out = cv.toDataURL('image/webp', quality);
+      if (!out.startsWith('data:image/webp')) out = cv.toDataURL('image/jpeg', quality);
+      return out.length < rawUrl.length ? out : rawUrl;
+    } catch {
+      return rawUrl;
+    }
+  }
+
   async function uploadDataUrl(dataUrl) {
     const mt = /^data:(image\/(?:png|jpeg|webp|gif));base64,(.+)$/s.exec(dataUrl || '');
     if (!mt) throw new Error('只接受 PNG / JPG / WEBP / GIF');
@@ -86,7 +117,7 @@
   }
 
   async function uploadFile(file) {
-    return uploadDataUrl(await readFile(file));
+    return uploadDataUrl(await optimizeForWeb(file));
   }
 
   function pickFiles(multiple) {
