@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commission</title>
+  <meta name="description" content="插畫委託 · 作品集" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 右側貫穿亮橘色垂直標籤帶 -->
+  <aside class="orange-ribbon" aria-hidden="true">
+    <div class="ribbon-inner">
+      <div class="ribbon-block top">
+        <span id="ribBrand">CHIANG' S</span>
+        <span>COMMISSIONS</span>
+      </div>
+      <div class="ribbon-barcode"></div>
+      <div class="ribbon-block bottom">
+        <span id="ribCopy">COPYRIGHT BY CHIANG</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="pages">
+    <!-- ==================== 第一頁：個人資料＋橫幅＋須知與流程 ==================== -->
+    <section class="page page-1" id="page-home">
+      <div class="page-inner">
+        <!-- 上方白色視窗卡片 -->
+        <div class="hero-window">
+          <div class="win-bar" aria-hidden="true">
+            <span class="win-btn">+</span>
+            <span class="win-btn">+</span>
+            <span class="win-btn">+</span>
+          </div>
+
+          <div class="win-body">
+            <!-- 左半：2x2 格線精準對齊（左：頭貼＋CONTACT；右：名字＋簡介＋聲波＋數字＋4個icon） -->
+            <div class="profile-pane">
+              <div class="avatar-box">
+                <img id="avatar" class="avatar" alt="avatar" />
+              </div>
+
+              <div class="profile-meta">
+                <div class="name-row">
+                  <h1 class="p-zh" id="pSub"></h1>
+                  <span class="p-en" id="pName"></span>
+                  <span class="p-pluses" aria-hidden="true">+ + +</span>
+                </div>
+                <div class="p-divider"></div>
+                <p class="p-role" id="pRole"></p>
+
+                <!-- 淡灰音波訊號條碼＋齊頭齊尾數字 -->
+                <div class="wave-block">
+                  <svg class="wave-bars" viewBox="0 0 252 30" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+                    <rect x="0" y="2" width="4" height="28"/><rect x="8" y="8" width="4" height="22"/><rect x="16" y="14" width="4" height="10"/><rect x="24" y="10" width="4" height="18"/><rect x="32" y="0" width="4" height="30"/><rect x="40" y="12" width="4" height="16"/><rect x="48" y="6" width="4" height="24"/><rect x="56" y="18" width="4" height="8"/><rect x="64" y="12" width="4" height="14"/><rect x="72" y="2" width="4" height="28"/>
+                    <rect x="80" y="14" width="4" height="14"/><rect x="88" y="18" width="4" height="6"/><rect x="96" y="8" width="4" height="22"/><rect x="104" y="12" width="4" height="18"/><rect x="112" y="2" width="4" height="28"/><rect x="120" y="10" width="4" height="18"/><rect x="128" y="14" width="4" height="12"/><rect x="136" y="4" width="4" height="26"/><rect x="144" y="16" width="4" height="10"/><rect x="152" y="8" width="4" height="22"/>
+                    <rect x="160" y="2" width="4" height="28"/><rect x="168" y="14" width="4" height="14"/><rect x="176" y="6" width="4" height="24"/><rect x="184" y="12" width="4" height="16"/><rect x="192" y="18" width="4" height="8"/><rect x="200" y="6" width="4" height="24"/><rect x="208" y="14" width="4" height="14"/><rect x="216" y="2" width="4" height="28"/><rect x="224" y="10" width="4" height="18"/><rect x="232" y="14" width="4" height="12"/><rect x="240" y="4" width="4" height="26"/><rect x="248" y="12" width="4" height="16"/>
+                  </svg>
+                  <div class="birth-code"><span>1-9-9-3</span><span>1-2</span><span>1-1</span></div>
+                </div>
+              </div>
+
+              <div class="contact-label">
+                <span class="contact-title" aria-label="CONTACT"><span>C</span><span>O</span><span>N</span><span>T</span><span>A</span><span>C</span><span>T</span></span>
+                <span class="contact-barcode" aria-hidden="true"></span>
+              </div>
+
+              <ul class="social-circles" id="socials"></ul>
+            </div>
+
+            <!-- 右半：深灰橫幅圖＋電視雜訊閃爍效果 -->
+            <div class="banner-pane">
+              <div class="banner" id="banner" data-noise="medium" aria-label="首頁橫幅">
+                <img id="bannerImg" class="banner-img" alt="首頁橫幅" />
+                <canvas id="tvNoise" class="tv-noise" aria-hidden="true"></canvas>
+                <div class="tv-scanlines" aria-hidden="true"></div>
+                <div class="tv-vignette" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 下方兩欄：委託注意事項 / 流程與付款方式 -->
+        <div class="info-grid">
+          <div class="info-col">
+            <div class="info-head">
+              <svg class="warn-ico" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 3L34 29H2L18 3Z"/>
+                <path d="M18 12v8" stroke-linecap="round"/>
+                <circle cx="18" cy="24.5" r="1.4" fill="currentColor" stroke="none"/>
+              </svg>
+              <div class="info-titles">
+                <h2>委託注意事項</h2>
+                <span>IMPORTANT INFORMATION</span>
+              </div>
+              <div class="stars" aria-hidden="true">✦ ✦ ✦</div>
+            </div>
+            <div class="info-card">
+              <ol class="info-list" id="notices"></ol>
+            </div>
+          </div>
+
+          <div class="info-col">
+            <div class="info-head">
+              <svg class="warn-ico" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 3L34 29H2L18 3Z"/>
+                <path d="M18 12v8" stroke-linecap="round"/>
+                <circle cx="18" cy="24.5" r="1.4" fill="currentColor" stroke="none"/>
+              </svg>
+              <div class="info-titles">
+                <h2>流程與付款方式</h2>
+                <span>COMMISSION PROCESS &amp; PAYMENT</span>
+              </div>
+              <div class="stars" aria-hidden="true">✦ ✦ ✦</div>
+            </div>
+            <div class="info-card">
+              <ol class="info-list" id="processList"></ol>
+            </div>
+          </div>
+        </div>
+
+        <a href="#page-commissions" class="scroll-cue" aria-label="向下瀏覽委託項目">SCROLL ↓</a>
+      </div>
+    </section>
+
+    <!-- ==================== 第二頁：委託項目 COMMISSIONS ==================== -->
+    <section class="page page-2" id="page-commissions">
+      <div class="page-inner">
+        <div class="comm-head">
+          <span class="comm-zh">委 託 項 目</span>
+          <h2 class="comm-en">COMMISSIONS</h2>
+        </div>
+
+        <div class="comm-grid" id="menuGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 委託詳細 Modal -->
+  <div class="modal" id="cModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-bg" data-close></div>
+    <div class="modal-box">
+      <div class="modal-topbar">
+        <span>COMMISSION // DETAIL</span>
+        <button class="x" data-close aria-label="關閉">✕</button>
+      </div>
+      <div class="cm-body" id="cmBody"></div>
+    </div>
+  </div>
+
+  <!-- 燈箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+    <button class="x" data-lb="close" aria-label="關閉">✕</button>
+    <button class="nav prev" data-lb="prev" aria-label="上一張">‹</button>
+    <figure><img id="lbImg" alt="" /><figcaption id="lbCap"></figcaption></figure>
+    <button class="nav next" data-lb="next" aria-label="下一張">›</button>
+  </div>
+
+  <!-- 複製帳號提示 -->
+  <div class="copy-toast" id="copyToast"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
