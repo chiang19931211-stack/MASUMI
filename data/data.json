@@ -1,14 +1,14 @@
 {
   "error": "Unexpected token '﻿', \"﻿{\r\n    \"p\"... is not valid JSON",
   "profile": {
-    "avatar": "uploads/1796137989878-b410c2d8.jpg",
+    "avatar": "uploads/1796137989878-b410c2d8.png",
     "name": "CHIANG",
     "nameSub": "將將將將",
     "role": "本業設計師的追星社畜，副業臭畫畫",
     "status": "waitlist"
   },
   "banner": {
-    "image": "uploads/1796138040978-4a475b98.jpg",
+    "image": "uploads/1796138040978-4a475b98.png",
     "year": "",
     "noise": "medium",
     "pos": "0% 27%",
@@ -47,25 +47,25 @@
       "title": "黑白插圖",
       "en": "",
       "price": "NT$ 1100~2500UP",
-      "cover": "uploads/1796138969901-7a807d24.jpg",
+      "cover": "uploads/1796138969901-7a807d24.png",
       "desc": "⚠️會依照人物複雜程度、配件等因素調整報價\n\n單人半身　NTD 1100 UP\n雙人半身　NTD 1500 UP\n單人全身　NTD 1700 UP\n雙人全身　NTD 2100 UP\n\n多人物半身／人　＋NTD 200\n多人全身／人　＋NTD 400\n\n背景物件　＋NTD 100～1,000 UP\n⚠️背景一律默認單色（可選色或不加）\n\n⚠️劇情互動／指定複雜動作　＋NTD 300～500",
       "details": [
         "工期依照實際排單時間而定",
         "約莫2-3周"
       ],
       "examples": [
-        "uploads/1796138981090-078f43ee.jpg",
-        "uploads/1796138994446-bdee3b86.jpg",
-        "uploads/1796139027951-3ba4b080.jpg",
-        "uploads/1796489444854-8c49c2fc.jpg",
-        "uploads/1796489444867-5ee7d732.jpg",
+        "uploads/1796138981090-078f43ee.png",
+        "uploads/1796138994446-bdee3b86.png",
+        "uploads/1796139027951-3ba4b080.png",
+        "uploads/1796489444854-8c49c2fc.png",
+        "uploads/1796489444867-5ee7d732.png",
         "uploads/1796489444905-6cb3486d.png",
         "uploads/1796489444912-c41b92ad.png",
         "uploads/1796489472057-ff92883b.jpg",
         "uploads/1796489477654-2be1b890.jpg",
         "uploads/1796489488644-90ff3f82.jpg",
         "uploads/1796489495169-ad6732fa.jpg",
-        "uploads/1797009742496-08e69cac.jpg"
+        "uploads/1797009742496-08e69cac.png"
       ],
       "modalPos": "53% 52%",
       "coverPos": "56% 50%"
@@ -75,7 +75,7 @@
       "title": "黑白漫畫",
       "en": "",
       "price": "單張NT$1500UP",
-      "cover": "uploads/1796489152171-0d6badf4.jpg",
+      "cover": "uploads/1796489152171-0d6badf4.png",
       "coverPos": "50% 50%",
       "desc": "**[red]張數計費，視畫面複雜處理程度加價[/red]**\n單張 1500 UP\n**[red]劇情請先自備大綱[/red]**\n文字描述或簡易構圖都可以(只要我看得懂)",
       "details": [
@@ -83,18 +83,18 @@
         "約一個月以上(需要更長時間，有辦法等再委)"
       ],
       "examples": [
-        "uploads/1796489166492-9d949775.jpg",
-        "uploads/1796489166531-a00e7bee.jpg",
-        "uploads/1796489166557-a5b9c29d.jpg",
-        "uploads/1796489166582-dcf3b0f2.jpg",
-        "uploads/1796489166613-1ec673ff.jpg",
+        "uploads/1796489166492-9d949775.png",
+        "uploads/1796489166531-a00e7bee.png",
+        "uploads/1796489166557-a5b9c29d.png",
+        "uploads/1796489166582-dcf3b0f2.png",
+        "uploads/1796489166613-1ec673ff.png",
         "uploads/1796489184842-03750b83.png",
-        "uploads/1796489184968-e8f2f530.jpg",
-        "uploads/1796489185112-845fc27d.jpg",
-        "uploads/1796489185230-5f1311ca.jpg",
-        "uploads/1796489185343-805aadee.jpg",
-        "uploads/1796489203745-a9082fab.jpg",
-        "uploads/1796489203916-1abc2332.jpg"
+        "uploads/1796489184968-e8f2f530.png",
+        "uploads/1796489185112-845fc27d.png",
+        "uploads/1796489185230-5f1311ca.png",
+        "uploads/1796489185343-805aadee.png",
+        "uploads/1796489203745-a9082fab.png",
+        "uploads/1796489203916-1abc2332.png"
       ]
     },
     {
@@ -102,7 +102,7 @@
       "title": "簡易上色",
       "en": "",
       "price": "NT$ 1200~2200UP",
-      "cover": "uploads/1796305889982-7fd89182.jpg",
+      "cover": "uploads/1796305889982-7fd89182.png",
       "coverPos": "54% 51%",
       "desc": "⚠️ 僅提供基本鋪色＋簡單漸層，不包含完整光影、厚塗及複雜材質刻畫。\n⚠️ 成品以保留線稿表現為主，依人物複雜程度、配件及配色數量調整報價。\n單人半身　NTD 1200 UP\n雙人半身　NTD 1700 UP\n單人全身　NTD 1600 UP\n雙人全身　NTD 2200 UP\n多人追加：\n多人半身／人　＋NTD 250\n多人全身／人　＋NTD 400\n背景物件：\n＋NTD 100～800 UP",
       "details": [
@@ -110,14 +110,14 @@
         "約莫2-3周"
       ],
       "examples": [
-        "uploads/1796305920425-f80ae4e1.jpg",
-        "uploads/1796305922591-23e0bc67.jpg",
-        "uploads/1796305925616-7fad752f.jpg",
-        "uploads/1796305931547-e46ee532.jpg",
-        "uploads/1796305939291-32be569d.jpg",
-        "uploads/1796305952392-e2af484a.jpg",
-        "uploads/1796305978935-e1ecefdf.jpg",
-        "uploads/1796306179037-a0f83ac8.jpg"
+        "uploads/1796305920425-f80ae4e1.png",
+        "uploads/1796305922591-23e0bc67.png",
+        "uploads/1796305925616-7fad752f.png",
+        "uploads/1796305931547-e46ee532.png",
+        "uploads/1796305939291-32be569d.png",
+        "uploads/1796305952392-e2af484a.png",
+        "uploads/1796305978935-e1ecefdf.png",
+        "uploads/1796306179037-a0f83ac8.png"
       ],
       "modalPos": "31% 49%"
     },
@@ -126,30 +126,30 @@
       "title": "彩稿",
       "en": "",
       "price": "NT$ 1500~6000UP",
-      "cover": "uploads/1796139344336-9d5a1e9c.jpg",
+      "cover": "uploads/1796139344336-9d5a1e9c.png",
       "desc": "⚠️會依照人物複雜程度、配件等因素調整報價\n\n單人半身　NTD 1500 UP\n雙人半身　NTD 2000 UP\n單人全身　NTD 1800 UP\n\n雙人全身　NTD 2800 UP\n\n滿版整頁插圖　NTD 3500 UP\n\n多人物半身／人　＋NTD 500\n多人全身／人　＋NTD 800\n背景物件　＋NTD 300～2000 UP",
       "details": [
         "工期依照實際排單時間而定",
         "約莫3-4周或一個月"
       ],
       "examples": [
-        "uploads/1796139274865-fbacb8b9.jpg",
-        "uploads/1796139283033-05abf4a3.jpg",
+        "uploads/1796139274865-fbacb8b9.png",
+        "uploads/1796139283033-05abf4a3.png",
         "uploads/1796139292925-5f5cd3e0.jpg",
-        "uploads/1796139306247-0b6f87a4.jpg",
-        "uploads/1796139315056-44ee5202.jpg",
-        "uploads/1796139903405-6a04f583.jpg",
-        "uploads/1796139916470-387d0220.jpg",
-        "uploads/1796142056153-771806f8.jpg",
-        "uploads/1796488737606-49f0f9e2.jpg",
-        "uploads/1796488759108-adaf827c.jpg",
-        "uploads/1796488783500-1ff04939.jpg",
-        "uploads/1796488787734-9bd189ea.jpg",
-        "uploads/1796488795044-13083a18.jpg",
-        "uploads/1798797780788-ee7bd786.jpg",
-        "uploads/1798797781010-aec4ba99.jpg",
-        "uploads/1798797781099-64e39429.jpg",
-        "uploads/1798797781204-7d44db9e.jpg"
+        "uploads/1796139306247-0b6f87a4.png",
+        "uploads/1796139315056-44ee5202.png",
+        "uploads/1796139903405-6a04f583.png",
+        "uploads/1796139916470-387d0220.png",
+        "uploads/1796142056153-771806f8.png",
+        "uploads/1796488737606-49f0f9e2.png",
+        "uploads/1796488759108-adaf827c.png",
+        "uploads/1796488783500-1ff04939.png",
+        "uploads/1796488787734-9bd189ea.png",
+        "uploads/1796488795044-13083a18.png",
+        "uploads/1798797780788-ee7bd786.png",
+        "uploads/1798797781010-aec4ba99.png",
+        "uploads/1798797781099-64e39429.png",
+        "uploads/1798797781204-7d44db9e.png"
       ],
       "modalPos": "84% 50%",
       "coverPos": "100% 79%",
@@ -160,7 +160,7 @@
       "title": "Q版",
       "en": "",
       "price": "NT$ 400~800UP",
-      "cover": "uploads/1796306045062-cb85824f.jpg",
+      "cover": "uploads/1796306045062-cb85824f.png",
       "coverPos": "50% 50%",
       "desc": "黑白\n單人NTD 400\n雙人NTD 550\n\n彩色\n單人NTD 500\n雙人NTD 700\n\n背景物件+NTD100 UP\n一人 + NTD 150\n⚠️有製作飯友或立牌需求需要提前告知，製檔費+NTD200(含刀模、白墨)\n⚠️買斷需另外付費",
       "details": [
@@ -168,15 +168,15 @@
         "約莫2-3周"
       ],
       "examples": [
-        "uploads/1796306053511-9f77640d.jpg",
-        "uploads/1796306066884-51e7ae4b.jpg",
-        "uploads/1796306069917-90828014.jpg",
-        "uploads/1796306075577-cbc6af16.jpg",
+        "uploads/1796306053511-9f77640d.png",
+        "uploads/1796306066884-51e7ae4b.png",
+        "uploads/1796306069917-90828014.png",
+        "uploads/1796306075577-cbc6af16.png",
         "uploads/1796306082814-ca8c5c37.png",
-        "uploads/1796306092900-4cc89d0c.jpg",
-        "uploads/1796306101207-12f662b1.jpg",
+        "uploads/1796306092900-4cc89d0c.png",
+        "uploads/1796306101207-12f662b1.png",
         "uploads/1796306106738-9109914e.png",
-        "uploads/1796306113589-6d234e9d.jpg"
+        "uploads/1796306113589-6d234e9d.png"
       ],
       "modalPos": "57% 50%"
     },
@@ -185,7 +185,7 @@
       "title": "全身立繪",
       "en": "",
       "price": "NT$ 1800~3200UP",
-      "cover": "uploads/1796488873157-3eeae80b.jpg",
+      "cover": "uploads/1796488873157-3eeae80b.png",
       "coverPos": "50% 50%",
       "desc": "單人全身 1800UP\n雙人全身 3000UP\n視服裝複雜程度加價\n純人物會提供白背跟去背\n有排版設計額外 ＋NTD 300",
       "details": [
@@ -193,8 +193,8 @@
         "約莫3-4周或一個月"
       ],
       "examples": [
-        "uploads/1796488881869-d310eeed.jpg",
-        "uploads/1796488888409-68fa3233.jpg"
+        "uploads/1796488881869-d310eeed.png",
+        "uploads/1796488888409-68fa3233.png"
       ]
     },
     {
@@ -202,7 +202,7 @@
       "title": "娃稿",
       "en": "",
       "price": "NT$ 500UP",
-      "cover": "uploads/1796489339540-1ec44e6e.jpg",
+      "cover": "uploads/1796489339540-1ec44e6e.png",
       "coverPos": "0% 55%",
       "desc": "不分尺寸娃體\nNTD 500 UP\n**[red]開團私生 NTD 800 UP[/red]**\n\n刺繡 +NTD 100UP\n有拆分髮片+NTD 200",
       "details": [
@@ -210,12 +210,12 @@
         "約莫1-2周"
       ],
       "examples": [
-        "uploads/1796489361495-77d4517f.jpg",
-        "uploads/1796489361507-58fe5134.jpg",
-        "uploads/1796489361520-25b835ad.jpg",
-        "uploads/1796489361531-334d46e9.jpg",
-        "uploads/1796489517685-101fc1d2.jpg",
-        "uploads/1796489517692-4ea3c711.jpg"
+        "uploads/1796489361495-77d4517f.png",
+        "uploads/1796489361507-58fe5134.png",
+        "uploads/1796489361520-25b835ad.png",
+        "uploads/1796489361531-334d46e9.png",
+        "uploads/1796489517685-101fc1d2.png",
+        "uploads/1796489517692-4ea3c711.png"
       ]
     }
   ],
@@ -226,7 +226,7 @@
   "queue": [
     {
       "id": "q1",
-      "client": "(固)雪莉",
+      "client": "(固)_.s****ymei._",
       "item": "雙人Q版+配件",
       "payment": "全額",
       "total": "3000",
@@ -237,7 +237,7 @@
     },
     {
       "id": "q2",
-      "client": "(固)藍蘭",
+      "client": "(固)fe*****114",
       "item": "雙人Q版+立繪",
       "payment": "已付訂",
       "total": "2500",
@@ -248,7 +248,7 @@
     },
     {
       "id": "qmyctintgeq9",
-      "client": "映心",
+      "client": "yi***shin_2.0",
       "item": "",
       "payment": "全額",
       "total": "6000",
@@ -259,7 +259,7 @@
     },
     {
       "id": "qmyctin7gyml",
-      "client": "HH",
+      "client": "bi***_hh",
       "item": "",
       "payment": "已付訂",
       "total": "2500",
@@ -270,7 +270,7 @@
     },
     {
       "id": "qmyctinjliey",
-      "client": "唯禎",
+      "client": "pe***rus",
       "item": "",
       "payment": "全額",
       "total": "2600",
