@@ -187,7 +187,7 @@ a { color: inherit; text-decoration: none; }
   width: 100%;
   display: block;
 }
-.wave-lang {
+.lang-switch.wave-lang {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -195,7 +195,7 @@ a { color: inherit; text-decoration: none; }
   padding: 3px;
   border-radius: 8px;
 }
-.wave-lang .lang-btn {
+.lang-switch.wave-lang .lang-btn {
   padding: 4px 6px;
   border-radius: 5px;
   text-align: center;
