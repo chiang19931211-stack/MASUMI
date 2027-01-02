@@ -13,6 +13,12 @@
   const p = D.profile || {};
   const b = D.banner || { image: 'uploads/samples/banner.svg', noise: 'medium', year: '2026' };
   const pad = n => String(n).padStart(2, '0');
+  const I18N = window.SITE_I18N;
+  const qpLang = new URLSearchParams(location.search).get('lang');
+  let curLang = ['zh', 'ja', 'en'].includes(qpLang)
+    ? qpLang
+    : (['zh', 'ja', 'en'].includes(localStorage.getItem('site_lang')) ? localStorage.getItem('site_lang') : 'zh');
+  const ui = () => I18N ? I18N.getUI(curLang) : null;
 
   const showToast = msg => {
     const t = $('#copyToast');
@@ -24,46 +30,49 @@
 
   /* ---- 個人資料 & 委託狀態 & 橘色直條帶 ---- */
   const brandEn = (p.name || 'CHIANG').toUpperCase();
-  document.title = `${p.nameSub || brandEn} | Commission`;
   $('#avatar').src = assetUrl(p.avatar || 'uploads/samples/avatar.svg');
   $('#pSub').textContent = p.nameSub || p.name || '';
   $('#pName').textContent = brandEn;
-  $('#pRole').textContent = p.role || '';
   const stEl = $('#pStatus');
   const stCode = p.status || 'open';
   const stDefault = { open: 'OPEN', waitlist: 'WAIT', closed: 'CLOSE' }[stCode] || 'OPEN';
   stEl.classList.add(stCode);
-  $('#pStatusText').textContent = p.statusText || stDefault;
-  stEl.title = p.statusText || ({ open: '委託開放中', waitlist: '排單中', closed: '暫停接單' }[stCode] || '');
   $('#ribBrand').textContent = `${brandEn}'S`;
   $('#ribCopy').textContent = `© COPYRIGHT BY ${brandEn}`;
   $('#ribYear').textContent = b.year || new Date().getFullYear();
 
   /* ---- 頂部 LINK 與手機版頭像下方的圓形社群按鈕 ---- */
-  const socialsHTML = (D.socials || []).map(s => {
-    const title = `${(SOCIAL_TYPES[s.type]?.name || '')}${s.label ? ' · ' + s.label : ''}`;
-    let href = (s.url || '').trim();
-    if (s.type === 'email') {
-      const addr = (href.replace(/^mailto:/i, '') || (s.label || '')).trim();
-      if (addr && !/^https?:/i.test(addr)) {
-        href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(addr)}&su=${encodeURIComponent('【委託詢問】')}`;
+  function renderSocials() {
+    const t = ui();
+    const mailSubj = t?.mailSubj || '【委託詢問】';
+    const socialsHTML = (D.socials || []).map(s => {
+      const title = `${(SOCIAL_TYPES[s.type]?.name || '')}${s.label ? ' · ' + s.label : ''}`;
+      let href = (s.url || '').trim();
+      if (s.type === 'email') {
+        const addr = (href.replace(/^mailto:/i, '') || (s.label || '')).trim();
+        if (addr && !/^https?:/i.test(addr)) {
+          href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(addr)}&su=${encodeURIComponent(mailSubj)}`;
+        }
       }
-    }
-    if (href) {
-      return `<li><a href="${esc(href)}" target="_blank" rel="noopener" title="${esc(title)}" aria-label="${esc(title)}">${socialIcon(s.type)}</a></li>`;
-    }
-    return `<li><button type="button" data-copy="${esc(s.label || '')}" data-name="${esc(SOCIAL_TYPES[s.type]?.name || '帳號')}" title="${esc(title)}（點擊複製）" aria-label="${esc(title)}">${socialIcon(s.type)}</button></li>`;
-  }).join('');
-
+      if (href) {
+        return `<li><a href="${esc(href)}" target="_blank" rel="noopener" title="${esc(title)}" aria-label="${esc(title)}">${socialIcon(s.type)}</a></li>`;
+      }
+      return `<li><button type="button" data-copy="${esc(s.label || '')}" data-name="${esc(SOCIAL_TYPES[s.type]?.name || 'ID')}" title="${esc(title)}" aria-label="${esc(title)}">${socialIcon(s.type)}</button></li>`;
+    }).join('');
+    ['#socials', '#socialsDock'].forEach(sel => {
+      const ul = $(sel);
+      if (ul) ul.innerHTML = socialsHTML;
+    });
+  }
   ['#socials', '#socialsDock'].forEach(sel => {
     const ul = $(sel);
     if (!ul) return;
-    ul.innerHTML = socialsHTML;
     ul.addEventListener('click', e => {
       const btn = e.target.closest('button[data-copy]');
       if (!btn || !btn.dataset.copy) return;
+      const t = ui();
       navigator.clipboard?.writeText(btn.dataset.copy).then(
-        () => showToast(`已複製 ${btn.dataset.name}：${btn.dataset.copy}`),
+        () => showToast(t?.copied ? t.copied(btn.dataset.name, btn.dataset.copy) : `已複製 ${btn.dataset.name}：${btn.dataset.copy}`),
         () => showToast(`${btn.dataset.name}：${btn.dataset.copy}`)
       );
     });
@@ -76,29 +85,28 @@
   const drawerBody = $('#drawerBody');
   let openKey = null;
 
-  const INFO_MAP = {
-    notices: { tag: 'NOTICE', title: '委託注意事項', list: () => D.notices || [], empty: '尚未填寫委託注意事項' },
-    process: { tag: 'PROCESS', title: '流程與付款方式', list: () => D.process || [], empty: '請至後台「流程與付款方式」填寫內容' },
-    queue: { tag: 'QUEUE', title: '委託排單進度' },
-  };
-
   function renderQueueTable() {
+    const t = ui();
     const list = D.queue || [];
-    if (!list.length) return '<p style="color:#8a9099;font-size:15px">目前尚無排單紀錄。</p>';
+    if (!list.length) return `<p style="color:#8a9099;font-size:15px">${esc(t?.drawer?.queue?.empty || '目前尚無排單紀錄。')}</p>`;
     const stCls = s => s === '完成' ? 'q-st-done' : s === '進行中' ? 'q-st-doing' : 'q-st-todo';
     const stageCls = s => s === '草圖' ? 's-sketch' : s === '線稿+底色' ? 's-line' : s === '上色' ? 's-color' : s === '完稿' ? 's-finish' : '';
     const payCls = s => s === '已結清' ? 'q-pay-paid' : s === '全額' ? 'q-pay-full' : s === '已付訂' ? 'q-pay-dep' : 'q-pay-unpaid';
+    const cols = t?.queueCols || ['順序', '委託人', '進度', '付款狀態'];
+    const trSt = s => (t?.qStatus && t.qStatus[s]) || s || '未開始';
+    const trStage = s => (t?.qStage && t.qStage[s]) || s;
+    const trPay = s => (t?.qPay && t.qPay[s]) || s || '未付';
     return `<table class="q-table">
-      <thead><tr><th>順序</th><th>委託人</th><th>進度</th><th>付款狀態</th></tr></thead>
+      <thead><tr>${cols.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
       <tbody>
         ${list.map((q, i) => `<tr>
           <td class="q-ord">#${pad(i + 1)}</td>
           <td class="q-client">${esc(q.client || '—')}</td>
           <td><span class="q-badges">
-            <span class="q-pill ${stCls(q.status)}"><i class="q-dot"></i>${esc(q.status || '未開始')}</span>
-            ${q.stage ? `<span class="q-stage ${stageCls(q.stage)}">${esc(q.stage)}</span>` : ''}
+            <span class="q-pill ${stCls(q.status)}"><i class="q-dot"></i>${esc(trSt(q.status || '未開始'))}</span>
+            ${q.stage ? `<span class="q-stage ${stageCls(q.stage)}">${esc(trStage(q.stage))}</span>` : ''}
           </span></td>
-          <td><span class="q-pill ${payCls(q.payment)}">${esc(q.payment || '未付')}</span></td>
+          <td><span class="q-pill ${payCls(q.payment)}">${esc(trPay(q.payment || '未付'))}</span></td>
         </tr>`).join('')}
       </tbody>
     </table>`;
@@ -110,9 +118,25 @@
     });
   }
 
+  function renderDrawerContent(key) {
+    const t = ui();
+    const dCfg = t?.drawer?.[key];
+    if (!dCfg) return;
+    drawerTag.textContent = dCfg.tag;
+    drawerTitle.textContent = dCfg.title;
+    if (key === 'queue') {
+      drawerBody.innerHTML = renderQueueTable();
+    } else {
+      const items = key === 'notices'
+        ? (I18N ? I18N.getNotices(D.notices, curLang) : (D.notices || []))
+        : (I18N ? I18N.getProcess(D.process, curLang) : (D.process || []));
+      drawerBody.innerHTML = `<ol class="drawer-list">${items.length
+        ? items.map(n => `<li>${formatRichText(n)}</li>`).join('')
+        : `<li style="color:#9ea4ab">${esc(dCfg.empty)}</li>`}</ol>`;
+    }
+  }
+
   function showDrawer(key) {
-    const cfg = INFO_MAP[key];
-    if (!cfg) return;
     setDockActive(key);
     if (openKey === key && !drawer.hidden) {
       drawer.hidden = true;
@@ -120,16 +144,7 @@
       return;
     }
     openKey = key;
-    drawerTag.textContent = cfg.tag;
-    drawerTitle.textContent = cfg.title;
-    if (key === 'queue') {
-      drawerBody.innerHTML = renderQueueTable();
-    } else {
-      const items = cfg.list();
-      drawerBody.innerHTML = `<ol class="drawer-list">${items.length
-        ? items.map(n => `<li>${formatRichText(n)}</li>`).join('')
-        : `<li style="color:#9ea4ab">${cfg.empty}</li>`}</ol>`;
-    }
+    renderDrawerContent(key);
     drawer.hidden = false;
     syncBannerToDock();
   }
@@ -195,23 +210,6 @@
   /* ---- 第二頁：曲目風格委託卡片＋隨游標移動的橘色進度條 ---- */
   const C = D.commissions || [];
   const grid = $('#menuGrid');
-  grid.innerHTML = C.map((c, i) => {
-    const cPos = c.coverPos || '50% 50%';
-    const cScale = Number(c.coverScale || 1);
-    return `
-    <article class="t-item" tabindex="0" data-i="${i}">
-      <div class="t-label"><i class="t-dot" aria-hidden="true"></i><span>${esc(c.title)}</span></div>
-      <div class="t-card">
-        <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" style="object-position:${esc(cPos)};transform-origin:${esc(cPos)};scale:${cScale}" />
-        <span class="t-play">PLAY</span>
-      </div>
-      <div class="t-track-price">
-        <span class="trk-tag">TRK ${pad(i + 1)}</span>
-        <span>${esc(c.price || '—')}</span>
-      </div>
-    </article>`;
-  }).join('');
-
   const playerTrack = document.querySelector('.player-track');
   const playerFill = $('#playerFill');
   const playerKnob = $('#playerKnob');
@@ -232,11 +230,30 @@
     playerKnob.style.left = `${pct.toFixed(2)}%`;
   }
 
-  grid.querySelectorAll('.t-item').forEach((el, idx) => {
-    el.addEventListener('mouseenter', () => moveProgressTo(idx));
-    el.addEventListener('focus', () => moveProgressTo(idx));
-  });
-  requestAnimationFrame(() => moveProgressTo(0));
+  function renderMenuGrid() {
+    grid.innerHTML = C.map((raw, i) => {
+      const c = I18N ? I18N.getComm(raw, curLang) : raw;
+      const cPos = c.coverPos || '50% 50%';
+      const cScale = Number(c.coverScale || 1);
+      return `
+      <article class="t-item" tabindex="0" data-i="${i}">
+        <div class="t-label"><i class="t-dot" aria-hidden="true"></i><span>${esc(c.title)}</span></div>
+        <div class="t-card">
+          <img src="${esc(assetUrl(c.cover))}" alt="${esc(c.title)}" loading="lazy" style="object-position:${esc(cPos)};transform-origin:${esc(cPos)};scale:${cScale}" />
+          <span class="t-play">PLAY</span>
+        </div>
+        <div class="t-track-price">
+          <span class="trk-tag">TRK ${pad(i + 1)}</span>
+          <span>${esc(c.price || '—')}</span>
+        </div>
+      </article>`;
+    }).join('');
+    grid.querySelectorAll('.t-item').forEach((el, idx) => {
+      el.addEventListener('mouseenter', () => moveProgressTo(idx));
+      el.addEventListener('focus', () => moveProgressTo(idx));
+    });
+    requestAnimationFrame(() => moveProgressTo(activeTrackIdx));
+  }
   window.addEventListener('resize', () => moveProgressTo(activeTrackIdx));
 
   /* ---- 大型透明玻璃音樂播放介面（詳情 Modal：支援放大縮放＋自由拖曳＋3.5秒自動輪播） ---- */
@@ -290,7 +307,9 @@
   }
 
   function openC(i) {
-    const c = C[i]; if (!c) return;
+    const rawC = C[i]; if (!rawC) return;
+    const c = I18N ? I18N.getComm(rawC, curLang) : rawC;
+    const t = ui();
     stopMpPlay();
     mpList = (c.examples && c.examples.length) ? c.examples : (c.cover ? [c.cover] : []);
     mpIdx = 0;
@@ -342,6 +361,7 @@
         </div>
         <p class="mp-desc">${formatRichText(c.desc)}</p>
         ${(c.details || []).length ? `<ul class="mp-details">${c.details.map(d => `<li>${formatRichText(d)}</li>`).join('')}</ul>` : ''}
+        ${t?.modalNote ? `<p class="mp-rate-note">${esc(t.modalNote)}</p>` : ''}
       </div>`;
 
     updateMpStage();
@@ -544,7 +564,36 @@
     drawer.style.top = `${(topPx + padY).toFixed(1)}px`;
     drawer.style.height = `${Math.max(260, dR.height - padY * 2).toFixed(1)}px`;
   }
-  syncBannerToDock();
+  /* ---- 語系切換（中文 / 日本語 JPY / English USD） ---- */
+  function applyLang(lang) {
+    curLang = ['zh', 'ja', 'en'].includes(lang) ? lang : 'zh';
+    try { localStorage.setItem('site_lang', curLang); } catch {}
+    document.documentElement.lang = curLang === 'ja' ? 'ja' : curLang === 'en' ? 'en' : 'zh-Hant';
+    const t = ui();
+    document.title = `${p.nameSub || brandEn} | ${t?.pageTitle || 'Commission'}`;
+    $('#pRole').textContent = (curLang === 'zh' ? p.role : (t?.role || p.role)) || '';
+    $('#pStatusText').textContent = curLang === 'zh' ? (p.statusText || stDefault) : stDefault;
+    stEl.title = (t?.statusMap && t.statusMap[stCode]) || p.statusText || '';
+    if ($('#menuNoticesTxt') && t) $('#menuNoticesTxt').textContent = t.menuNotices;
+    if ($('#menuProcessTxt') && t) $('#menuProcessTxt').textContent = t.menuProcess;
+    if ($('#menuQueueTxt') && t) $('#menuQueueTxt').textContent = t.menuQueue;
+    if ($('#commZh') && t) $('#commZh').textContent = t.commZh;
+    if ($('#scrollDownHint') && t) $('#scrollDownHint').textContent = t.scrollDown;
+    if ($('#scrollTopHint') && t) $('#scrollTopHint').textContent = t.scrollTop;
+    document.querySelectorAll('.lang-btn[data-lang]').forEach(btn => {
+      btn.classList.toggle('on', btn.dataset.lang === curLang);
+    });
+    renderSocials();
+    renderMenuGrid();
+    if (openKey && !drawer.hidden) renderDrawerContent(openKey);
+    syncBannerToDock();
+  }
+
+  document.querySelectorAll('.lang-btn[data-lang]').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+
+  applyLang(curLang);
   window.addEventListener('resize', syncBannerToDock);
   document.fonts?.ready.then(syncBannerToDock);
 })();

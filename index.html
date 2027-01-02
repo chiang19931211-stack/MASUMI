@@ -48,9 +48,23 @@
 
     <!-- ==================== 第一頁：CD 隨身聽主視覺 ==================== -->
     <section class="page page-1" id="page-home">
-      <!-- 頂部深灰列：LINK + 音波 + 圓形社群鈕 -->
+      <!-- 手機版語系切換列（桌機版隱藏） -->
+      <div class="mobile-lang-bar">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn on" data-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <!-- 頂部深灰列：三語切換 + LINK + 音波 + 圓形社群鈕 -->
       <header class="top-band">
         <div class="link-bar">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn on" data-lang="zh">中文</button>
+            <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
           <span class="link-title">LINK</span>
           <svg class="link-wave" viewBox="0 0 180 24" fill="currentColor" aria-hidden="true">
             <rect x="0" y="6" width="2" height="12"/><rect x="5" y="10" width="2" height="8"/><rect x="10" y="3" width="2" height="18"/><rect x="15" y="12" width="2" height="6"/><rect x="20" y="8" width="2" height="10"/><rect x="25" y="2" width="2" height="20"/><rect x="30" y="9" width="2" height="9"/><rect x="35" y="14" width="2" height="4"/><rect x="40" y="6" width="2" height="12"/><rect x="45" y="11" width="2" height="7"/>
@@ -87,7 +101,7 @@
 
       <!-- 底部深灰列 -->
       <footer class="bottom-band">
-        <a href="#page-commissions" class="scroll-hint">COMMISSIONS ↓</a>
+        <a href="#page-commissions" class="scroll-hint" id="scrollDownHint">COMMISSIONS ↓</a>
       </footer>
 
       <!-- 旋轉擬真黑膠唱片（音軌旋轉＋固定光源雙扇形高光反光） -->
@@ -140,15 +154,15 @@
               <nav class="dock-menu" aria-label="委託說明選單">
                 <button type="button" class="dock-btn active" data-info="notices">
                   <span class="tri" aria-hidden="true">▶</span>
-                  <span>委託注意事項</span>
+                  <span id="menuNoticesTxt">委託注意事項</span>
                 </button>
                 <button type="button" class="dock-btn" data-info="process">
                   <span class="tri" aria-hidden="true">▶</span>
-                  <span>流程與付款方式</span>
+                  <span id="menuProcessTxt">流程與付款方式</span>
                 </button>
                 <button type="button" class="dock-btn" data-info="queue">
                   <span class="tri" aria-hidden="true">▶</span>
-                  <span>委託排單進度</span>
+                  <span id="menuQueueTxt">委託排單進度</span>
                 </button>
               </nav>
             </div>
@@ -168,7 +182,7 @@
           <span class="deck-code">DECK // 02</span>
         </div>
         <div class="comm-heading">
-          <h2 class="comm-zh">委託項目</h2>
+          <h2 class="comm-zh" id="commZh">委託項目</h2>
           <div class="comm-en-wrap">
             <div class="comm-line"><span></span><i aria-hidden="true">✦</i></div>
             <span class="comm-en">COMMISSIONS</span>
@@ -206,7 +220,7 @@
       </div>
 
       <footer class="bottom-band">
-        <a href="#page-home" class="scroll-hint">↑ BACK TO TOP</a>
+        <a href="#page-home" class="scroll-hint" id="scrollTopHint">↑ BACK TO TOP</a>
       </footer>
     </section>
   </main>
@@ -286,6 +300,7 @@
   <div class="copy-toast" id="copyToast"></div>
 
   <script src="js/icons.js"></script>
-  <script src="js/v2.js"></script>
+  <script src="js/i18n.js?v=1"></script>
+  <script src="js/v2.js?v=11"></script>
 </body>
 </html>
