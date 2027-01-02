@@ -103,7 +103,7 @@ window.SITE_I18N = (() => {
       menuNotices: 'Terms & Notices',
       menuProcess: 'Process & Payment',
       menuQueue: 'Commission Queue',
-      commZh: 'COMMISSION MENU',
+      commZh: 'MENU',
       commEn: 'COMMISSIONS',
       scrollDown: 'COMMISSIONS ↓',
       scrollTop: '↑ BACK TO TOP',
@@ -207,7 +207,7 @@ window.SITE_I18N = (() => {
     },
     'Q版': {
       ja: {
-        title: 'デフォルメ（ちびキャラ）',
+        title: 'ちびキャラ',
         en: 'CHIBI',
         desc: 'モノクロ\n1人 ¥1,900\n2人 ¥2,600\n\nフルカラー\n1人 ¥2,900\n2人 ¥3,800\n\n背景・小物 +¥500〜\n1人追加 +¥700\n⚠️ アクリルスタンド・キーホルダー等のグッズ印刷データ（カットライン・白版）が必要な場合は事前にお知らせください（+¥1,000）\n⚠️ 買い取り（著作権譲渡）は別途料金となります',
         details: ['納期は順番待ち状況により変動します', '目安：約2〜3週間'],
@@ -227,7 +227,7 @@ window.SITE_I18N = (() => {
         details: ['納期は順番待ち状況により変動します', '目安：約3〜4週間（〜1ヶ月）'],
       },
       en: {
-        title: 'Full-Body Standing',
+        title: 'Full-Body',
         en: 'FULL-BODY CHARACTER',
         desc: '1 Character Full-Body $56+\n2 Characters Full-Body $94+\nAdditional fee applies for intricate outfits\nIncludes both white background & transparent PNG versions\nGraphic layout / sheet design　+$16',
         details: ['Turnaround depends on current queue', 'Approx. 3–4 weeks or 1 month'],
@@ -235,7 +235,7 @@ window.SITE_I18N = (() => {
     },
     '娃稿': {
       ja: {
-        title: 'ぬいぐるみデザイン稿',
+        title: 'ぬいぐるみ稿',
         en: 'PLUSH DOLL DESIGN',
         desc: 'サイズ不問\n¥2,400〜\n**[red]グループ発注・頒布用（私生／開団） ¥3,800〜[/red]**\n\n刺繍データ追加 +¥500〜\n前髪・ヘアパーツ分割 +¥1,000',
         details: ['納期は順番待ち状況により変動します', '目安：約1〜2週間'],
